@@ -37,9 +37,6 @@ jobs:
       contents: read
       actions: write
       packages: write
-    defaults:
-      run:
-        working-directory: ./MadokaMagica
 
     steps:
       # ===== Checkout repository =====
@@ -83,7 +80,7 @@ jobs:
           dotnet: true
           cache: true
 
-      # ===== Configure Android environment (MUST run before Setup Android SDK) =====
+      # ===== Configure Android environment =====
       - name: Configure Android environment
         run: |
           echo "ANDROID_HOME=$ANDROID_SDK_ROOT" >> $GITHUB_ENV
@@ -150,10 +147,12 @@ jobs:
 
       # ===== Restore NuGet packages =====
       - name: Restore NuGet packages
+        working-directory: ./MadokaMagica
         run: dotnet restore
 
       # ===== Build C# project =====
       - name: Build C# project
+        working-directory: ./MadokaMagica
         run: |
           COMPlus_GCHeapHardLimit=536870912 dotnet build -c Release --no-restore
         env:
@@ -163,12 +162,14 @@ jobs:
 
       # ===== Verify Godot project =====
       - name: Verify Godot project
+        working-directory: ./MadokaMagica
         run: |
           godot --headless --check-only
 
       # ===== Decode release keystore (if secrets configured) =====
       - name: Decode release keystore
         if: env.KEYSTORE_BASE64 != ''
+        working-directory: ./MadokaMagica
         run: |
           echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > release.keystore
           echo "✅ Release keystore decoded"
@@ -179,6 +180,7 @@ jobs:
 
       # ===== Export Android APK =====
       - name: Export Android APK
+        working-directory: ./MadokaMagica
         run: |
           mkdir -p build
           BUILD_TYPE="${{ github.event.inputs.build_type || 'release' }}"
@@ -190,6 +192,7 @@ jobs:
 
       # ===== Verify APK =====
       - name: Verify APK
+        working-directory: ./MadokaMagica
         run: |
           APK_PATH="build/MadokaMagica-${{ github.event.inputs.build_type || 'release' }}.apk"
           if [ ! -f "$APK_PATH" ]; then
@@ -237,13 +240,11 @@ jobs:
     runs-on: ubuntu-latest
     needs: build
     if: false
-    defaults:
-      run:
-        working-directory: ./MadokaMagica
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: ${{ env.DOTNET_VERSION }}
       - name: Run tests
+        working-directory: ./MadokaMagica
         run: dotnet test --no-build -c Release
