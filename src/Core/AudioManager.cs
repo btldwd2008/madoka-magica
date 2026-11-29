@@ -77,9 +77,9 @@ public partial class AudioManager : Node
             }
         }
         // 设置总线层级：Master <- BGM/SE/Voice
-        AudioServer.SetBusSend(AudioServer.GetBusIndex("BGM"), AudioServer.GetBusIndex("Master"));
-        AudioServer.SetBusSend(AudioServer.GetBusIndex("SE"), AudioServer.GetBusIndex("Master"));
-        AudioServer.SetBusSend(AudioServer.GetBusIndex("Voice"), AudioServer.GetBusIndex("Master"));
+        AudioServer.SetBusSend(AudioServer.GetBusIndex("BGM"), "Master");
+        AudioServer.SetBusSend(AudioServer.GetBusIndex("SE"), "Master");
+        AudioServer.SetBusSend(AudioServer.GetBusIndex("Voice"), "Master");
     }
     
     // ===== BGM =====
