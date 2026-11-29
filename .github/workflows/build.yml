@@ -65,16 +65,6 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-godot-templates-
 
-      - name: Cache Android SDK
-        uses: actions/cache@v4
-        with:
-          path: |
-            ~/android/sdk
-            ~/.android
-          key: ${{ runner.os }}-android-sdk-${{ env.ANDROID_API_LEVEL }}-${{ env.ANDROID_NDK_VERSION }}-${{ env.ANDROID_BUILD_TOOLS_VERSION }}
-          restore-keys: |
-            ${{ runner.os }}-android-sdk-
-
       # ===== Setup .NET =====
       - name: Setup .NET
         uses: actions/setup-dotnet@v4
@@ -90,18 +80,38 @@ jobs:
           dotnet: true
           cache: true
 
-      # ===== Setup Android SDK (manual, avoid deprecated tools package) =====
+      # ===== Setup Android SDK (manual, avoid deprecated tools) =====
       - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
+        run: |
+          # Install cmdline-tools if not cached
+          if [ ! -d "$ANDROID_SDK_ROOT/cmdline-tools/latest" ]; then
+            mkdir -p "$ANDROID_SDK_ROOT/cmdline-tools"
+            cd "$ANDROID_SDK_ROOT/cmdline-tools"
+            wget -q https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip
+            unzip -q commandlinetools-linux-11076708_latest.zip
+            mv cmdline-tools latest
+            rm commandlinetools-linux-11076708_latest.zip
+          fi
+          
+          # Accept licenses and install required packages
+          yes | "$ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" --licenses
+          "$ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" \
+            "platforms;android-${{ env.ANDROID_API_LEVEL }}" \
+            "build-tools;${{ env.ANDROID_BUILD_TOOLS_VERSION }}" \
+            "ndk;${{ env.ANDROID_NDK_VERSION }}" \
+            "cmake;3.22.1" \
+            "platform-tools"
+
+      # ===== Cache Android SDK =====
+      - name: Cache Android SDK
+        uses: actions/cache@v4
         with:
-          api-level: ${{ env.ANDROID_API_LEVEL }}
-          ndk-version: ${{ env.ANDROID_NDK_VERSION }}
-          build-tools-version: ${{ env.ANDROID_BUILD_TOOLS_VERSION }}
-          cmake-version: '3.22.1'
-          cache: true
-          # Don't install deprecated tools package
-          emulator: false
-          system-images: ''
+          path: |
+            ~/android/sdk
+            ~/.android
+          key: ${{ runner.os }}-android-sdk-${{ env.ANDROID_API_LEVEL }}-${{ env.ANDROID_NDK_VERSION }}-${{ env.ANDROID_BUILD_TOOLS_VERSION }}
+          restore-keys: |
+            ${{ runner.os }}-android-sdk-
 
       # ===== Configure environment =====
       - name: Configure Android environment
