@@ -1,0 +1,13 @@
+{
+  "id": "map_homura_timeline",
+  "type": "map",
+  "character_id": "homura_timeline",
+  "character_name": "焰的时间线",
+  "version": 1,
+  "prompts": {
+    "bg_main": "焰的时间线, 无数轮回交织的异空间, Mitakihara city, magical girl anime background, detailed architecture, atmospheric lighting, game background, 16:9, high resolution, suitable for 2D game",
+    "bg_node": "焰的时间线, 无数轮回交织的异空间, Mitakihara city, magical girl anime background, detailed architecture, atmospheric lighting, zoomed in area, node location marker, clean composition",
+    "minimap": "焰的时间线, minimap icon, top-down view, simplified, symbolic, transparent background"
+  },
+  "created_at": "2024-01-01T00:00:00Z"
+}

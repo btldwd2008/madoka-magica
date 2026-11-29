@@ -1,0 +1,268 @@
+[gd_scene load_steps=3 format=3 uid="//uid://gachascene"]
+
+[ext_resource type="Script" path="res://src/Gacha/GachaScene.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/UI/GachaResultCard.tscn" id="2"]
+[ext_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(0.05, 0.03, 0.08, 0.95)
+border_width_bottom = 1
+border_width_left = 1
+border_width_right = 1
+border_width_top = 1
+border_color = Color(0.6, 0.3, 0.5, 1)
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2"]
+bg_color = Color(0.15, 0.1, 0.2, 0.9)
+border_width_bottom = 2
+border_width_left = 2
+border_width_right = 2
+border_width_top = 2
+border_color = Color(1, 0.7, 0.3, 1)
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+
+[node name="GachaScene" type="Control" layout_mode=3]
+script = ExtResource("1")
+
+[node name="Background" type="TextureRect" parent="." layout_mode=3]
+anchors_preset = 15
+stretch_mode = 2
+
+[node name="TopBar" type="HBoxContainer" parent="." layout_mode=3]
+anchors_preset = 12
+anchor_left = 0.02
+anchor_right = 0.98
+anchor_top = 0.01
+anchor_bottom = 0.08
+offset_left = 10
+offset_right = -10
+offset_top = 5
+offset_bottom = -5
+theme_override_constants/separation = 15
+
+[node name="Title" type="Label" parent="TopBar"]
+text = "祈愿"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 0.9, 0.95, 1)
+theme_override_colors/font_outline_color = Color(0.3, 0.1, 0.2, 1)
+theme_override_constants/outline_size = 2
+
+[node name="CurrencyDisplay" type="HBoxContainer" parent="TopBar"]
+theme_override_constants/separation = 15
+alignment = 2
+
+[node name="GemIcon" type="TextureRect" parent="CurrencyDisplay"]
+custom_minimum_size = Vector2(24, 24)
+
+[node name="GemCount" type="Label" parent="CurrencyDisplay"]
+text = "0"
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 0.8, 0.3, 1)
+
+[node name="TicketIcon" type="TextureRect" parent="CurrencyDisplay"]
+custom_minimum_size = Vector2(24, 24)
+
+[node name="TicketCount" type="Label" parent="CurrencyDisplay"]
+text = "0"
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.7, 0.9, 1, 1)
+
+[node name="BtnBack" type="Button" parent="TopBar"]
+text = "返回"
+custom_styles/normal = SubResource("1")
+theme_override_font_sizes/font_size = 16
+custom_minimum_size = Vector2(80, 40)
+
+[node name="PoolTabs" type="TabContainer" parent="." layout_mode=3]
+anchors_preset = 15
+anchor_left = 0.05
+anchor_right = 0.95
+anchor_top = 0.1
+anchor_bottom = 0.95
+offset_left = 10
+offset_right = -10
+offset_top = 10
+offset_bottom = -10
+
+[node name="BannerContainer" type="VBoxContainer" parent="PoolTabs"]
+title = "常驻"
+
+[node name="BannerImage" type="TextureRect" parent="BannerContainer"]
+custom_minimum_size = Vector2(0, 200)
+stretch_mode = 2
+
+[node name="RateUpInfo" type="Label" parent="BannerContainer"]
+text = "UP: 暂无"
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(1, 0.7, 0.3, 1)
+horizontal_alignment = 1
+
+[node name="PullButtons" type="HBoxContainer" parent="BannerContainer"]
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="BtnSingle" type="Button" parent="PullButtons"]
+text = "单抽\n160"
+custom_styles/normal = SubResource("2")
+theme_override_font_sizes/font_size = 18
+custom_minimum_size = Vector2(120, 80)
+
+[node name="BtnTen" type="Button" parent="PullButtons"]
+text = "十连\n1600"
+custom_styles/normal = SubResource("2")
+theme_override_font_sizes/font_size = 18
+custom_minimum_size = Vector2(120, 80)
+
+[node name="PityInfo" type="HBoxContainer" parent="BannerContainer"]
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="PityLabel" type="Label" parent="PityInfo"]
+text = "保底: 0/90"
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.8, 0.8, 1, 1)
+
+[node name="SoftPityLabel" type="Label" parent="PityInfo"]
+text = "大保底: 0/180"
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(1, 0.6, 0.8, 1)
+
+[node name="BtnHistory" type="Button" parent="BannerContainer"]
+text = "祈愿记录"
+custom_styles/normal = SubResource("1")
+theme_override_font_sizes/font_size = 16
+custom_minimum_size = Vector2(150, 40)
+
+[node name="BtnRates" type="Button" parent="BannerContainer"]
+text = "概率公示"
+custom_styles/normal = SubResource("1")
+theme_override_font_sizes/font_size = 16
+custom_minimum_size = Vector2(150, 40)
+
+[node name="UPBanner1" type="VBoxContainer" parent="PoolTabs"]
+title = "UP 1"
+
+[node name="UPBanner2" type="VBoxContainer" parent="PoolTabs"]
+title = "UP 2"
+
+[node name="EventBanner" type="VBoxContainer" parent="PoolTabs"]
+title = "活动"
+
+[node name="ResultOverlay" type="ColorRect" parent="." layout_mode=3]
+anchors_preset = 15
+color = Color(0, 0, 0, 0.9)
+visible = false
+
+[node name="ResultContainer" type="VBoxContainer" parent="ResultOverlay" layout_mode=3]
+anchors_preset = 5
+anchor_left = 0.1
+anchor_right = 0.9
+anchor_top = 0.1
+anchor_bottom = 0.9
+offset_left = 0
+offset_right = 0
+offset_top = 0
+offset_bottom = 0
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="ResultTitle" type="Label" parent="ResultContainer"]
+text = "祈愿结果"
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(1, 0.9, 0.3, 1)
+
+[node name="ResultGrid" type="GridContainer" parent="ResultContainer"]
+columns = 5
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 10
+
+[node name="BtnSkipAnimation" type="Button" parent="ResultContainer"]
+text = "跳过动画"
+custom_styles/normal = SubResource("1")
+theme_override_font_sizes/font_size = 16
+custom_minimum_size = Vector2(150, 40)
+
+[node name="BtnConfirm" type="Button" parent="ResultContainer"]
+text = "确认"
+custom_styles/normal = SubResource("2")
+theme_override_font_sizes/font_size = 20
+custom_minimum_size = Vector2(200, 60)
+
+[node name="HistoryPanel" type="Panel" parent="." layout_mode=3]
+anchors_preset = 5
+anchor_left = 0.15
+anchor_right = 0.85
+anchor_top = 0.15
+anchor_bottom = 0.85
+offset_left = 0
+offset_right = 0
+offset_top = 0
+offset_bottom = 0
+visible = false
+theme_override_styles/panel = SubResource("1")
+
+[node name="HistoryContent" type="VBoxContainer" parent="HistoryPanel"]
+theme_override_constants/separation = 10
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_bottom = 15
+
+[node name="HistoryTitle" type="Label" parent="HistoryContent"]
+text = "祈愿记录 (最近 100 次)"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 0.9, 0.3, 1)
+
+[node name="HistoryList" type="RichTextLabel" parent="HistoryContent"]
+custom_minimum_size = Vector2(0, 400)
+theme_override_font_sizes/font_size = 14
+bbcode_enabled = true
+scroll_active = true
+
+[node name="BtnHistoryClose" type="Button" parent="HistoryContent"]
+text = "关闭"
+custom_styles/normal = SubResource("1")
+theme_override_font_sizes/font_size = 16
+custom_minimum_size = Vector2(150, 40)
+
+[node name="RatesPanel" type="Panel" parent="." layout_mode=3]
+anchors_preset = 5
+anchor_left = 0.2
+anchor_right = 0.8
+anchor_top = 0.2
+anchor_bottom = 0.8
+offset_left = 0
+offset_right = 0
+offset_top = 0
+offset_bottom = 0
+visible = false
+theme_override_styles/panel = SubResource("1")
+
+[node name="RatesContent" type="VBoxContainer" parent="RatesPanel"]
+theme_override_constants/separation = 10
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_bottom = 15
+
+[node name="RatesTitle" type="Label" parent="RatesContent"]
+text = "概率公示"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 0.9, 0.3, 1)
+
+[node name="RatesList" type="RichTextLabel" parent="RatesContent"]
+custom_minimum_size = Vector2(0, 400)
+theme_override_font_sizes/font_size = 14
+bbcode_enabled = true
+scroll_active = true
+
+[node name="BtnRatesClose" type="Button" parent="RatesContent"]
+text = "关闭"
+custom_styles/normal = SubResource("1")
+theme_override_font_sizes/font_size = 16
+custom_minimum_size = Vector2(150, 40)

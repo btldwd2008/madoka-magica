@@ -1,0 +1,21 @@
+{
+  "id": "char_sayaka",
+  "type": "character",
+  "character_id": "sayaka",
+  "character_name": "美树沙耶香",
+  "version": 1,
+  "prompts": {
+    "portrait_base": "美树沙耶香, 14 years old, 156cm, slender, blue short hair, hair clip, blue eyes, energetic, blue magical girl outfit, cape, knight motif, magical girl, water element, cutlass, knight sword, healing magic, 正义|直率|执着|脆弱|剑/治愈, Mahou Shoujo Madoka Magica, masterpiece, best quality, anime key visual, detailed face, beautiful eyes, blue magical girl outfit, cape, knight motif, standing pose, white background, high resolution",
+    "portrait_broken": "美树沙耶香, 14 years old, 156cm, slender, blue short hair, hair clip, blue eyes, energetic, blue magical girl outfit, cape, knight motif, magical girl, water element, cutlass, knight sword, healing magic, 正义|直率|执着|脆弱|剑/治愈, Mahou Shoujo Madoka Magica, battle damaged, torn clothes, dirt, scratches, determined expression, fighting spirit, white background",
+    "portrait_skill1": "美树沙耶香, 14 years old, 156cm, slender, blue short hair, hair clip, blue eyes, energetic, blue magical girl outfit, cape, knight motif, magical girl, water element, cutlass, knight sword, healing magic, 正义|直率|执着|脆弱|剑/治愈, Mahou Shoujo Madoka Magica, using skill_sword, magical effect, dynamic pose, glowing #4169e1, white background",
+    "portrait_skill2": "美树沙耶香, 14 years old, 156cm, slender, blue short hair, hair clip, blue eyes, energetic, blue magical girl outfit, cape, knight motif, magical girl, water element, cutlass, knight sword, healing magic, 正义|直率|执着|脆弱|剑/治愈, Mahou Shoujo Madoka Magica, using skill_heal, magical effect, dynamic pose, glowing #4169e1, white background",
+    "portrait_ult": "美树沙耶香, 14 years old, 156cm, slender, blue short hair, hair clip, blue eyes, energetic, blue magical girl outfit, cape, knight motif, magical girl, water element, cutlass, knight sword, healing magic, 正义|直率|执着|脆弱|剑/治愈, Mahou Shoujo Madoka Magica, ultimate skill activation, overwhelming magical power, #4169e1 aura, dramatic lighting, white background",
+    "portrait_bond": "美树沙耶香, 14 years old, 156cm, slender, blue short hair, hair clip, blue eyes, energetic, blue magical girl outfit, cape, knight motif, magical girl, water element, cutlass, knight sword, healing magic, 正义|直率|执着|脆弱|剑/治愈, Mahou Shoujo Madoka Magica, casual clothes, gentle smile, warm lighting, slice of life atmosphere, white background",
+    "spine_ref_front": "美树沙耶香, 14 years old, 156cm, slender, blue short hair, hair clip, blue eyes, energetic, blue magical girl outfit, cape, knight motif, magical girl, water element, cutlass, knight sword, healing magic, 正义|直率|执着|脆弱|剑/治愈, Mahou Shoujo Madoka Magica, character design sheet, front view, T-pose, flat colors, separate layers for head/body/arms/legs, white background",
+    "spine_ref_side": "美树沙耶香, 14 years old, 156cm, slender, blue short hair, hair clip, blue eyes, energetic, blue magical girl outfit, cape, knight motif, magical girl, water element, cutlass, knight sword, healing magic, 正义|直率|执着|脆弱|剑/治愈, Mahou Shoujo Madoka Magica, character design sheet, side view, T-pose, flat colors, white background",
+    "spine_ref_back": "美树沙耶香, 14 years old, 156cm, slender, blue short hair, hair clip, blue eyes, energetic, blue magical girl outfit, cape, knight motif, magical girl, water element, cutlass, knight sword, healing magic, 正义|直率|执着|脆弱|剑/治愈, Mahou Shoujo Madoka Magica, character design sheet, back view, T-pose, flat colors, white background",
+    "live2d_layers": "美树沙耶香, 14 years old, 156cm, slender, blue short hair, hair clip, blue eyes, energetic, blue magical girl outfit, cape, knight motif, magical girl, water element, cutlass, knight sword, healing magic, 正义|直率|执着|脆弱|剑/治愈, Mahou Shoujo Madoka Magica, Live2D ready layer separation: head, face parts (eyes, eyebrows, mouth), hair front/back, body, arms, legs, outfit parts, transparent background",
+    "voice_lines": "# 美树沙耶香 语音台词\n# 音色: zh-CN-YunyangNeural\n# 语速: 1.1, 音调: 1.05\n\n## 战斗通用\natk_1: 正义必胜\natk_2: 别小看我\nskill: 斩击波动|治愈之歌\nult: 我才不会输给这种家伙\nhurt: 好痛...\ndown: 恭介...对不起...\nwin: 正义的一方永远不会输\n\n## 日常/羁绊\nhome_1: 听听，这首歌怎么样\nhome_2: 讨厌甜食\nhome_3: ...\ngift_like: 为了想守护的东西，我会变得更强\ngift_dislike: 780\nbond_max: 95\n\n## 剧情专用（按章节生成）\n"
+  },
+  "created_at": "2024-01-01T00:00:00Z"
+}

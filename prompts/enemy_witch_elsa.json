@@ -1,0 +1,14 @@
+{
+  "id": "enemy_witch_elsa",
+  "type": "enemy",
+  "character_id": "witch_elsa",
+  "character_name": "艾尔莎",
+  "version": 1,
+  "prompts": {
+    "portrait_base": "艾尔莎, Witch, Large, snow witch, ice crystals, ice,none element, Mahou Shoujo Madoka Magica, witch familiar / magical beast, dark fantasy, grotesque, 5500, bestiary illustration, white background, detailed texture",
+    "portrait_broken": "艾尔莎, Witch, Large, snow witch, ice crystals, ice,none element, Mahou Shoujo Madoka Magica, witch familiar / magical beast, dark fantasy, grotesque, 5500, defeated, crumbling, magical energy leaking, white background",
+    "spine_ref_front": "艾尔莎, Witch, Large, snow witch, ice crystals, ice,none element, Mahou Shoujo Madoka Magica, witch familiar / magical beast, dark fantasy, grotesque, 5500, front view, T-pose, separate parts for animation, white background",
+    "spine_ref_side": "艾尔莎, Witch, Large, snow witch, ice crystals, ice,none element, Mahou Shoujo Madoka Magica, witch familiar / magical beast, dark fantasy, grotesque, 5500, side view, T-pose, white background"
+  },
+  "created_at": "2024-01-01T00:00:00Z"
+}

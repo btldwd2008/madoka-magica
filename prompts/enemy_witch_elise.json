@@ -1,0 +1,14 @@
+{
+  "id": "enemy_witch_elise",
+  "type": "enemy",
+  "character_id": "witch_elise",
+  "character_name": "艾莉丝",
+  "version": 1,
+  "prompts": {
+    "portrait_base": "艾莉丝, Witch, Medium, clockwork witch, gears, time,none element, Mahou Shoujo Madoka Magica, witch familiar / magical beast, dark fantasy, grotesque, 4800, bestiary illustration, white background, detailed texture",
+    "portrait_broken": "艾莉丝, Witch, Medium, clockwork witch, gears, time,none element, Mahou Shoujo Madoka Magica, witch familiar / magical beast, dark fantasy, grotesque, 4800, defeated, crumbling, magical energy leaking, white background",
+    "spine_ref_front": "艾莉丝, Witch, Medium, clockwork witch, gears, time,none element, Mahou Shoujo Madoka Magica, witch familiar / magical beast, dark fantasy, grotesque, 4800, front view, T-pose, separate parts for animation, white background",
+    "spine_ref_side": "艾莉丝, Witch, Medium, clockwork witch, gears, time,none element, Mahou Shoujo Madoka Magica, witch familiar / magical beast, dark fantasy, grotesque, 4800, side view, T-pose, white background"
+  },
+  "created_at": "2024-01-01T00:00:00Z"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "map_mitakihara",
+  "type": "map",
+  "character_id": "mitakihara",
+  "character_name": "见泷原市",
+  "version": 1,
+  "prompts": {
+    "bg_main": "见泷原市, 魔法少女们生活的城市, Mitakihara city, magical girl anime background, detailed architecture, atmospheric lighting, game background, 16:9, high resolution, suitable for 2D game",
+    "bg_node": "见泷原市, 魔法少女们生活的城市, Mitakihara city, magical girl anime background, detailed architecture, atmospheric lighting, zoomed in area, node location marker, clean composition",
+    "minimap": "见泷原市, minimap icon, top-down view, simplified, symbolic, transparent background"
+  },
+  "created_at": "2024-01-01T00:00:00Z"
+}

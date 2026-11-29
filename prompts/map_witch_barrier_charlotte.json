@@ -1,0 +1,13 @@
+{
+  "id": "map_witch_barrier_charlotte",
+  "type": "map",
+  "character_id": "witch_barrier_charlotte",
+  "character_name": "夏洛特结界",
+  "version": 1,
+  "prompts": {
+    "bg_main": "夏洛特结界, 充满甜点的梦幻空间, Mitakihara city, magical girl anime background, detailed architecture, atmospheric lighting, game background, 16:9, high resolution, suitable for 2D game",
+    "bg_node": "夏洛特结界, 充满甜点的梦幻空间, Mitakihara city, magical girl anime background, detailed architecture, atmospheric lighting, zoomed in area, node location marker, clean composition",
+    "minimap": "夏洛特结界, minimap icon, top-down view, simplified, symbolic, transparent background"
+  },
+  "created_at": "2024-01-01T00:00:00Z"
+}

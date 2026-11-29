@@ -1,0 +1,10 @@
+id,name,description,enemies,bgm,battle_bg
+mitakihara_station,见泷原车站,日常的车站遭遇战,"familiar_pyotr:3:1;familiar_anthony:2:1",res://assets/bgm/battle_normal.ogg,res://assets/backgrounds/battle_station.png
+mitakihara_school,见泷原中学,校园内的使魔,"familiar_pyotr:2:2;familiar_anthony:2:2;familiar_lotte:2:2",res://assets/bgm/battle_normal.ogg,res://assets/backgrounds/battle_school.png
+mitakihara_park,见泷原公园,公园的魔女结界入口,"familiar_pyotr:2:3;familiar_anthony:1:3;familiar_lotte:2:3",res://assets/bgm/battle_tense.ogg,res://assets/backgrounds/battle_park.png
+witch_charlotte_barrier,夏洛特结界,甜点魔女的领域,"witch_charlotte:1:10",res://assets/bgm/battle_boss.ogg,res://assets/backgrounds/battle_charlotte.png
+witch_gertrud_barrier,格特鲁德结界,玫瑰花园魔女,"witch_gertrud:1:12",res://assets/bgm/battle_boss.ogg,res://assets/backgrounds/battle_gertrud.png
+witch_elise_barrier,艾莉丝结界,齿轮魔女的时钟塔,"witch_elise:1:12",res://assets/bgm/battle_boss.ogg,res://assets/backgrounds/battle_elise.png
+mitakihara_elite,见泷原精英区,强化使魔巡逻,"familiar_pyotr_elite:2:15;familiar_anthony_elite:2:15",res://assets/bgm/battle_tense.ogg,res://assets/backgrounds/battle_elite.png
+walpurgisnacht,瓦尔普吉斯之夜,最强魔女降临,"witch_ulrike:1:30",res://assets/bgm/battle_final.ogg,res://assets/backgrounds/battle_walpurgis.png
+event_homura_timeline,焰的时间线,特殊剧情战斗,"familiar_pyotr:1:20;familiar_anthony:1:20;familiar_lotte:1:20;witch_charlotte:1:25",res://assets/bgm/battle_homura.ogg,res://assets/backgrounds/battle_timeline.png

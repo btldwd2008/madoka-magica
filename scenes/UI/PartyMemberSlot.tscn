@@ -1,0 +1,73 @@
+[gd_scene load_steps=2 format=3 uid="//uid://partymemberslot"]
+
+[ext_resource type="Script" path="res://src/UI/PartyMemberSlot.gd" id="1"]
+[ext_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(0.1, 0.05, 0.1, 0.9)
+border_width_bottom = 2
+border_width_left = 2
+border_width_right = 2
+border_width_top = 2
+border_color = Color(0.6, 0.3, 0.5, 1)
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2"]
+bg_color = Color(0.2, 0.1, 0.2, 0.9)
+border_width_bottom = 2
+border_width_left = 2
+border_width_right = 2
+border_width_top = 2
+border_color = Color(1, 0.7, 0.3, 1)
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+
+[node name="PartyMemberSlot" type="Panel" layout_mode=3]
+script = ExtResource("1")
+custom_minimum_size = Vector2(160, 200)
+custom_styles/normal = SubResource("1")
+custom_styles/hover = SubResource("2")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="Portrait" type="TextureRect" parent="VBoxContainer"]
+custom_minimum_size = Vector2(120, 180)
+stretch_mode = 2
+
+[node name="NameLabel" type="Label" parent="VBoxContainer"]
+text = "角色名"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+
+[node name="LevelLabel" type="Label" parent="VBoxContainer"]
+text = "Lv. 1"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(1, 0.8, 0.3, 1)
+
+[node name="BreakthroughLabel" type="Label" parent="VBoxContainer"]
+text = "★0"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(1, 0.7, 0.2, 1)
+
+[node name="ElementIcon" type="TextureRect" parent="VBoxContainer"]
+custom_minimum_size = Vector2(24, 24)
+
+[node name="HPLabel" type="Label" parent="VBoxContainer"]
+text = "HP: 1000"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.8, 0.8, 0.9, 1)
+
+[node name="ATKLabel" type="Label" parent="VBoxContainer"]
+text = "ATK: 100"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.8, 0.8, 0.9, 1)

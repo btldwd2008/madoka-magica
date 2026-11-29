@@ -1,0 +1,61 @@
+# Godot
+.godot/
+*.translation
+*.cfg~
+
+# Build output
+build/
+*.apk
+*.aab
+*.zip
+
+# .NET
+obj/
+bin/
+*.user
+*.suo
+*.userprefs
+*.pidb
+*.booproj
+*.svclog
+*.mdb
+*.pdb
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+install.log
+
+# Android
+local.properties
+gradle.properties
+keystore.properties
+*.keystore
+*.jks
+!debug.keystore
+
+# NuGet
+packages/
+*.nupkg
+
+# Temporary
+tmp/
+temp/
+*.tmp
+*.bak
+
+# Asset pipeline generated
+assets/generated/
+imported/
+
+# Export templates (downloaded by CI)
+export_templates/

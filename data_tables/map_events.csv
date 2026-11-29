@@ -1,0 +1,13 @@
+id,map_id,node_id,title,description,event_type,choices,rewards,conditions,background,background_music
+evt_mitakihara_school_1,map_mitakihara,node_school_rooftop,屋顶的午餐,"阳光洒在屋顶，圆和焰并肩吃着便当。",Story,选择1:陪她们吃午饭|选择2:去别处逛逛,"{bond_madoka:10, bond_homura:5}|{}",,res://assets/bg/bg_school_rooftop.png,bgm_daily
+evt_mitakihara_hospital_1,map_mitakihara,node_hospital,医院探望,"仁美住院了，沙耶香守在床边。",Story,选择1:送花|选择2:说笑话|选择3:默默离开,"{bond_sayaka:15, item:get_well_card:1}|{bond_sayaka:10}|{}",story_flag:sayaka_route,res://assets/bg/bg_hospital.png,bgm_story_sad
+evt_mitakihara_park_1,map_mitakihara,node_park,公园的猫,"丘比坐在长椅上，尾巴轻轻摇摆。",Event,选择1:抚摸它|选择2:询问魔法少女的事|选择3:无视走开,"{item:grief_seed:1}|{story_flag:kyubey_talked:true}|{}",,res://assets/bg/bg_park.png,bgm_daily
+evt_mitakihara_mami_house_1,map_mitakihara,node_mami_house,麻美家的茶会,"麻美泡了红茶，蛋糕是草莓奶油。",Story,选择1:品尝蛋糕|选择2:询问魔法少女前辈的心得|选择3:帮忙洗碗,"{bond_mami:20, item:tea_set:1}|{bond_mami:15, memory:mem_mami_1:1}|{bond_mami:10}",bond_mami:3,res://assets/bg/bg_mami_room.png,bgm_daily
+evt_labyrinth_witch_1,map_witch_charlotte,node_charlotte_boss,甜点魔女的茶会,"奶油与糖果构成的梦境，中心是张开大口的蛋糕。",Battle,,,"{item:grief_seed:1, item:memory_mem_nagisa_1:1}",story_flag:charlotte_encountered,res://assets/bg/bg_charlotte.png,bgm_boss_witch
+evt_labyrinth_gertrud_1,map_witch_gertrud,node_gertrud_boss,玫瑰园魔女,"玫瑰藤蔓缠绕的庭园，蝴蝶在空中飞舞。",Battle,,,"{item:grief_seed:1, item:rose_thorn:3}",,res://assets/bg/bg_gertrud.png,bgm_boss_witch
+evt_labyrinth_elsa_1,map_witch_elsa,node_elsa_boss,影子魔女,"黑白电影般的世界，剪影在舞动。",Battle,,,"{item:grief_seed:1, item:film_strip:2}",,res://assets/bg/bg_elsa.png,bgm_boss_witch
+evt_timeline_homura_1,map_timeline,node_homura_room,焰的房间,"墙上贴满了圆的照片，时钟倒转。",Story,选择1:翻看相册|选择2:询问时间线的事|选择3:拥抱她,"{bond_homura:30, memory:mem_homura_1:1}|{bond_homura:20, story_flag:homura_trust:true}|{bond_homura:50, memory:mem_bond_madoka_homura:1}",bond_homura:5,res://assets/bg/bg_homura_room.png,bgm_story_sad
+evt_timeline_madoka_1,map_timeline,node_goddess_space,圆环之理,"无数灵魂宝石化作星辰，圆在光中微笑。",Story,选择1:与她对话|选择2:请求力量|选择3:道别,"{memory:mem_story_ultimate_madoka:1, item:hope_fragment:5}|{item:ultimate_grief_seed:1}|{story_flag:ending_true:true}",story_flag:reached_goddess,res://assets/bg/bg_goddess.png,bgm_story_hope
+evt_walpurgis_1,map_walpurgis,node_walpurgis_core,最终决战,"巨大的齿轮倒转，风暴吞噬一切。",Battle,,,"{item:walpurgis_core:1, cg:cg_ending_true:1, title:真·救世主:1}",story_flag:walpurgis_final,res://assets/bg/bg_walpurgis.png,bgm_boss_walpurgis
+evt_shop_1,map_mitakihara,node_shop_grief_seed,丘比的交易,"「想要奇迹吗？代价是灵魂。」",Shop,,,,"res://assets/bg/bg_shop.png,bgm_gacha
+evt_rest_1,map_mitakihara,node_home,家的温暖,"见泷原的夜晚，家里亮着灯。",Rest,选择1:好好睡一觉|选择2:复习功课|选择3:给焰发短信,"{hp_full:1, sp_full:1}|{item:study_notes:1}|{bond_homura:5}",,res://assets/bg/bg_madoka_room.png,bgm_daily

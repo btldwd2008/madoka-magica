@@ -1,0 +1,14 @@
+{
+  "id": "enemy_familiar_anthony",
+  "type": "enemy",
+  "character_id": "familiar_anthony",
+  "character_name": "安东尼",
+  "version": 1,
+  "prompts": {
+    "portrait_base": "安东尼, Familiar, Small, mustached gentleman familiar, dark,none element, Mahou Shoujo Madoka Magica, witch familiar / magical beast, dark fantasy, grotesque, 600, bestiary illustration, white background, detailed texture",
+    "portrait_broken": "安东尼, Familiar, Small, mustached gentleman familiar, dark,none element, Mahou Shoujo Madoka Magica, witch familiar / magical beast, dark fantasy, grotesque, 600, defeated, crumbling, magical energy leaking, white background",
+    "spine_ref_front": "安东尼, Familiar, Small, mustached gentleman familiar, dark,none element, Mahou Shoujo Madoka Magica, witch familiar / magical beast, dark fantasy, grotesque, 600, front view, T-pose, separate parts for animation, white background",
+    "spine_ref_side": "安东尼, Familiar, Small, mustached gentleman familiar, dark,none element, Mahou Shoujo Madoka Magica, witch familiar / magical beast, dark fantasy, grotesque, 600, side view, T-pose, white background"
+  },
+  "created_at": "2024-01-01T00:00:00Z"
+}

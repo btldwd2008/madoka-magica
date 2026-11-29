@@ -1,0 +1,258 @@
+[gd_scene load_steps=3 format=3 uid="//uid://albumscene"]
+
+[ext_resource type="Script" path="res://src/Album/AlbumScene.gd" id="1"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(0.08, 0.08, 0.12, 0.95)
+border_width_bottom = 2
+border_width_top = 2
+border_width_right = 2
+border_width_left = 2
+border_color = Color(0.4, 0.3, 0.6, 1)
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+corner_radius_top_right = 12
+corner_radius_top_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2"]
+bg_color = Color(0.12, 0.1, 0.18, 1)
+border_width_bottom = 1
+border_width_top = 1
+border_width_right = 1
+border_width_left = 1
+border_color = Color(0.5, 0.4, 0.7, 0.6)
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_radius_top_right = 8
+corner_radius_top_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3"]
+bg_color = Color(0.15, 0.12, 0.2, 1)
+border_width_bottom = 2
+border_width_top = 2
+border_width_right = 2
+border_width_left = 2
+border_color = Color(0.8, 0.6, 0.9, 1)
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+corner_radius_top_right = 10
+corner_radius_top_left = 10
+
+[node name="AlbumScene" type="Control" layout_mode=3]
+script = ExtResource("1")
+
+[node name="Background" type="TextureRect" parent="." layout_mode=3]
+anchors_preset = 15
+texture = ExtResource("bg_album")
+
+[node name="TopBar" type="HBoxContainer" parent="." layout_mode=3]
+anchors_preset = 9
+offset_left = 20
+offset_top = 20
+offset_right = 20
+offset_bottom = 80
+alignment = 1
+
+[node name="Title" type="Label" parent="TopBar" layout_mode=3]
+text = "图鉴"
+theme_override_font_size = 32
+theme_override_font_color = Color(1, 0.95, 0.9)
+custom_constants/outline_size = 2
+custom_colors/outline_color = Color(0.2, 0.1, 0.3, 1)
+
+[node name="ProgressLabel" type="Label" parent="TopBar" layout_mode=3]
+text = "收集进度: 0/0"
+theme_override_font_size = 18
+theme_override_font_color = Color(0.8, 0.7, 0.9, 1)
+
+[node name="CloseBtn" type="TextureButton" parent="TopBar" layout_mode=3]
+custom_minimum_size = Vector2(50, 50)
+texture_normal = ExtResource("btn_close_n")
+texture_pressed = ExtResource("btn_close_p")
+texture_hover = ExtResource("btn_close_h")
+
+[node name="TabContainer" type="TabContainer" parent="." layout_mode=3]
+anchors_preset = 15
+offset_left = 20
+offset_top = 110
+offset_right = 20
+offset_bottom = 20
+
+[node name="CGTab" type="ScrollContainer" parent="TabContainer" layout_mode=3]
+name = "CG"
+mouse_filter = 1
+
+[node name="CGGrid" type="GridContainer" parent="CGTab" layout_mode=3]
+columns = 4
+cell_size = Vector2(240, 160)
+separation = 15
+
+[node name="MusicTab" type="ScrollContainer" parent="TabContainer" layout_mode=3]
+name = "音乐"
+mouse_filter = 1
+
+[node name="MusicList" type="VBoxContainer" parent="MusicTab" layout_mode=3]
+separation = 8
+
+[node name="MemoryTab" type="ScrollContainer" parent="TabContainer" layout_mode=3]
+name = "记忆"
+mouse_filter = 1
+
+[node name="MemoryGrid" type="GridContainer" parent="MemoryTab" layout_mode=3]
+columns = 4
+cell_size = Vector2(180, 220)
+separation = 12
+
+[node name="EnemyTab" type="ScrollContainer" parent="TabContainer" layout_mode=3]
+name = "敌人图鉴"
+mouse_filter = 1
+
+[node name="EnemyGrid" type="GridContainer" parent="EnemyTab" layout_mode=3]
+columns = 4
+cell_size = Vector2(180, 220)
+separation = 12
+
+[node name="AchievementTab" type="ScrollContainer" parent="TabContainer" layout_mode=3]
+name = "成就"
+mouse_filter = 1
+
+[node name="AchievementList" type="VBoxContainer" parent="AchievementTab" layout_mode=3]
+separation = 8
+
+[node name="DetailPanel" type="Panel" parent="." layout_mode=3]
+anchors_preset = 6
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -420
+offset_top = 110
+offset_right = -20
+offset_bottom = 20
+visible = false
+custom_styles/panel = SubResource("StyleBoxFlat_1")
+
+[node name="DetailContent" type="VBoxContainer" parent="DetailPanel" layout_mode=3]
+anchors_preset = 15
+offset_left = 15
+offset_top = 15
+offset_right = -15
+offset_bottom = -15
+separation = 10
+
+[node name="DetailImage" type="TextureRect" parent="DetailContent" layout_mode=3]
+custom_minimum_size = Vector2(380, 240)
+custom_maximum_size = Vector2(380, 240)
+expand_mode = 2
+stretch_mode = 2
+
+[node name="DetailName" type="Label" parent="DetailContent" layout_mode=3]
+theme_override_font_size = 24
+theme_override_font_color = Color(1, 0.95, 0.9)
+
+[node name="DetailDesc" type="Label" parent="DetailContent" layout_mode=3]
+autowrap_mode = 2
+theme_override_font_size = 16
+theme_override_font_color = Color(0.9, 0.85, 0.95, 1)
+
+[node name="DetailUnlock" type="Label" parent="DetailContent" layout_mode=3]
+theme_override_font_size = 14
+theme_override_font_color = Color(0.7, 1, 0.7, 1)
+
+[node name="AudioPlayer" type="AudioStreamPlayer" parent="DetailContent" layout_mode=3]
+
+[node name="PlayBtn" type="Button" parent="DetailContent" layout_mode=3]
+text = "播放"
+custom_minimum_size = Vector2(120, 44)
+theme_override_font_size = 18
+visible = false
+
+[node name="DetailStats" type="VBoxContainer" parent="DetailContent" layout_mode=3]
+separation = 4
+visible = false
+
+[node name="MusicProgress" type="HSlider" parent="DetailContent" layout_mode=3]
+custom_minimum_size = Vector2(380, 20)
+visible = false
+
+[node name="EnemyDetailPanel" type="Panel" parent="." layout_mode=3]
+anchors_preset = 6
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -420
+offset_top = 110
+offset_right = -20
+offset_bottom = 20
+visible = false
+custom_styles/panel = SubResource("StyleBoxFlat_1")
+
+[node name="EnemyDetailContent" type="VBoxContainer" parent="EnemyDetailPanel" layout_mode=3]
+anchors_preset = 15
+offset_left = 15
+offset_top = 15
+offset_right = -15
+offset_bottom = -15
+separation = 10
+
+[node name="EnemyDetailImage" type="TextureRect" parent="EnemyDetailContent" layout_mode=3]
+custom_minimum_size = Vector2(380, 200)
+custom_maximum_size = Vector2(380, 200)
+expand_mode = 2
+stretch_mode = 2
+
+[node name="EnemyDetailName" type="Label" parent="EnemyDetailContent" layout_mode=3]
+theme_override_font_size = 24
+theme_override_font_color = Color(1, 0.95, 0.9)
+
+[node name="EnemyDetailType" type="Label" parent="EnemyDetailContent" layout_mode=3]
+theme_override_font_size = 16
+theme_override_font_color = Color(0.8, 0.7, 0.9, 1)
+
+[node name="EnemyDetailDesc" type="Label" parent="EnemyDetailContent" layout_mode=3]
+autowrap_mode = 2
+theme_override_font_size = 16
+theme_override_font_color = Color(0.9, 0.85, 0.95, 1)
+
+[node name="EnemyDetailStats" type="GridContainer" parent="EnemyDetailContent" layout_mode=3]
+columns = 2
+cell_size = Vector2(180, 30)
+separation = 5
+
+[node name="EnemyDetailDrops" type="VBoxContainer" parent="EnemyDetailContent" layout_mode=3]
+separation = 4
+
+[node name="AchievementDetailPanel" type="Panel" parent="." layout_mode=3]
+anchors_preset = 6
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -420
+offset_top = 110
+offset_right = -20
+offset_bottom = 20
+visible = false
+custom_styles/panel = SubResource("StyleBoxFlat_1")
+
+[node name="AchievementDetailContent" type="VBoxContainer" parent="AchievementDetailPanel" layout_mode=3]
+anchors_preset = 15
+offset_left = 15
+offset_top = 15
+offset_right = -15
+offset_bottom = -15
+separation = 10
+
+[node name="AchievementDetailIcon" type="TextureRect" parent="AchievementDetailContent" layout_mode=3]
+custom_minimum_size = Vector2(80, 80)
+custom_maximum_size = Vector2(80, 80)
+expand_mode = 2
+stretch_mode = 2
+
+[node name="AchievementDetailName" type="Label" parent="AchievementDetailContent" layout_mode=3]
+theme_override_font_size = 24
+theme_override_font_color = Color(1, 0.95, 0.9)
+
+[node name="AchievementDetailDesc" type="Label" parent="AchievementDetailContent" layout_mode=3]
+autowrap_mode = 2
+theme_override_font_size = 16
+theme_override_font_color = Color(0.9, 0.85, 0.95, 1)
+
+[node name="AchievementDetailReward" type="Label" parent="AchievementDetailContent" layout_mode=3]
+theme_override_font_size = 16
+theme_override_font_color = Color(1, 0.85, 0.3, 1)

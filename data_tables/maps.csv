@@ -1,0 +1,10 @@
+id,display_name,description,background_path,minimap_path,bgm_path,unlock_condition,recommended_level
+mitakihara,见泷原市,魔法少女们生活的城市,res://assets/backgrounds/map_mitakihara.png,res://assets/minimaps/map_mitakihara.png,res://assets/bgm/map_mitakihara.ogg,,1
+mitakihara_school_area,见泷原中学校区,樱花飞舞的校园,res://assets/backgrounds/map_school.png,res://assets/minimaps/map_school.png,res://assets/bgm/map_school.ogg,map:mitakihara,5
+mitakihara_commercial,见泷原商业区,繁华的购物街区,res://assets/backgrounds/map_commercial.png,res://assets/minimaps/map_commercial.png,res://assets/bgm/map_commercial.ogg,map:mitakihara,10
+mitakihara_riverside,见泷原河畔,夕阳下的河边小径,res://assets/backgrounds/map_riverside.png,res://assets/minimaps/map_riverside.png,res://assets/bgm/map_riverside.ogg,map:mitakihara,15
+witch_barrier_charlotte,夏洛特结界,充满甜点的梦幻空间,res://assets/backgrounds/map_charlotte.png,res://assets/minimaps/map_charlotte.png,res://assets/bgm/map_witch.ogg,flag:story_charlotte_unlocked,20
+witch_barrier_gertrud,格特鲁德结界,荆棘玫瑰的花园,res://assets/backgrounds/map_gertrud.png,res://assets/minimaps/map_gertrud.png,res://assets/bgm/map_witch.ogg,flag:story_gertrud_unlocked,25
+witch_barrier_elise,艾莉丝结界,齿轮转动的时钟塔,res://assets/backgrounds/map_elise.png,res://assets/minimaps/map_elise.png,res://assets/bgm/map_witch.ogg,flag:story_elise_unlocked,30
+homura_timeline,焰的时间线,无数轮回交织的异空间,res://assets/backgrounds/map_timeline.png,res://assets/minimaps/map_timeline.png,res://assets/bgm/map_homura.ogg,flag:story_homura_timeline,40
+walpurgisnacht_approach,瓦尔普吉斯之夜逼近,最终决战前夕,res://assets/backgrounds/map_walpurgis.png,res://assets/minimaps/map_walpurgis.png,res://assets/bgm/map_final.ogg,flag:story_final_approach,50

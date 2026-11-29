@@ -1,0 +1,13 @@
+{
+  "id": "map_mitakihara_school_area",
+  "type": "map",
+  "character_id": "mitakihara_school_area",
+  "character_name": "见泷原中学校区",
+  "version": 1,
+  "prompts": {
+    "bg_main": "见泷原中学校区, 樱花飞舞的校园, Mitakihara city, magical girl anime background, detailed architecture, atmospheric lighting, game background, 16:9, high resolution, suitable for 2D game",
+    "bg_node": "见泷原中学校区, 樱花飞舞的校园, Mitakihara city, magical girl anime background, detailed architecture, atmospheric lighting, zoomed in area, node location marker, clean composition",
+    "minimap": "见泷原中学校区, minimap icon, top-down view, simplified, symbolic, transparent background"
+  },
+  "created_at": "2024-01-01T00:00:00Z"
+}

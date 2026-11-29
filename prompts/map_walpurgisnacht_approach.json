@@ -1,0 +1,13 @@
+{
+  "id": "map_walpurgisnacht_approach",
+  "type": "map",
+  "character_id": "walpurgisnacht_approach",
+  "character_name": "瓦尔普吉斯之夜逼近",
+  "version": 1,
+  "prompts": {
+    "bg_main": "瓦尔普吉斯之夜逼近, 最终决战前夕, Mitakihara city, magical girl anime background, detailed architecture, atmospheric lighting, game background, 16:9, high resolution, suitable for 2D game",
+    "bg_node": "瓦尔普吉斯之夜逼近, 最终决战前夕, Mitakihara city, magical girl anime background, detailed architecture, atmospheric lighting, zoomed in area, node location marker, clean composition",
+    "minimap": "瓦尔普吉斯之夜逼近, minimap icon, top-down view, simplified, symbolic, transparent background"
+  },
+  "created_at": "2024-01-01T00:00:00Z"
+}

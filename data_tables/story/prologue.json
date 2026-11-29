@@ -1,0 +1,98 @@
+{
+  "id": "prologue",
+  "title": "序章：见泷原的日常",
+  "description": "鹿目圆的平凡日常即将被打破",
+  "unlock_condition": "",
+  "rewards": ["grief_seed", "magic_gem:10"],
+  "scenes": [
+    {
+      "id": "prologue_1",
+      "background": "res://assets/backgrounds/story_classroom.png",
+      "dialogues": [
+        { "speaker_id": "narrator", "text": "见泷原市，一个普通的早晨。阳光洒在教室里，一切看起来都那么平静。", "expression": "", "voice_line": "", "delay": 1.0 },
+        { "speaker_id": "madoka", "text": "（哈啊...又是普通的一天呢。昨晚做了一个奇怪的梦...）", "expression": "hesitant", "voice_line": "madoka_home_1", "delay": 0.5 },
+        { "speaker_id": "sayaka", "text": "圆！发呆什么呢？上课要迟到了哦！", "expression": "energetic", "voice_line": "sayaka_home_1", "delay": 0.5 },
+        { "speaker_id": "madoka", "text": "啊，沙耶香！对不起，稍微走神了...", "expression": "worried", "voice_line": "madoka_battle_quotes_1", "delay": 0.5 }
+      ],
+      "choices": [
+        { "id": "choice_1", "text": "和沙耶香一起去上课", "next_scene_id": "prologue_2", "condition": "", "flag_changes": {}, "relationship_changes": { "sayaka": 5 } },
+        { "id": "choice_2", "text": "稍微留在教室整理一下心情", "next_scene_id": "prologue_2_alt", "condition": "", "flag_changes": {}, "relationship_changes": { "madoka": 3 } }
+      ],
+      "next_scene_id": "",
+      "flags": { "prologue_started": "true" }
+    },
+    {
+      "id": "prologue_2",
+      "background": "res://assets/backgrounds/story_hallway.png",
+      "dialogues": [
+        { "speaker_id": "narrator", "text": "和沙耶香一起走在走廊上，窗外传来了奇怪的声音。", "expression": "", "voice_line": "", "delay": 1.0 },
+        { "speaker_id": "sayaka", "text": "刚才那声音...是幻觉吗？", "expression": "serious", "voice_line": "sayaka_battle_quotes_1", "delay": 0.5 },
+        { "speaker_id": "madoka", "text": "我也听到了...好像是从旧校舍那边传来的。", "expression": "worried", "voice_line": "madoka_battle_quotes_1", "delay": 0.5 },
+        { "speaker_id": "llm:homura", "text": "不要靠近那里。", "expression": "cold", "voice_line": "", "delay": 1.0 }
+      ],
+      "choices": [
+        { "id": "choice_1", "text": "「你是谁？」", "next_scene_id": "prologue_3", "condition": "", "flag_changes": { "met_homura": 1 }, "relationship_changes": { "homura": -5 } },
+        { "id": "choice_2", "text": "「为什么不能去？」", "next_scene_id": "prologue_3", "condition": "", "flag_changes": { "met_homura": 1 }, "relationship_changes": { "homura": 0 } },
+        { "id": "choice_3", "text": "拉着沙耶香离开", "next_scene_id": "prologue_3_safe", "condition": "", "flag_changes": { "met_homura": 0 }, "relationship_changes": { "sayaka": 10, "homura": -10 } }
+      ],
+      "next_scene_id": "",
+      "flags": {}
+    },
+    {
+      "id": "prologue_3",
+      "background": "res://assets/backgrounds/story_hallway.png",
+      "dialogues": [
+        { "speaker_id": "homura", "text": "我是晓美焰。转学生。你们最好别靠近旧校舍。", "expression": "serious", "voice_line": "homura_home_1", "delay": 0.5 },
+        { "speaker_id": "sayaka", "text": "转学生？什么时候的事？", "expression": "surprised", "voice_line": "sayaka_battle_quotes_1", "delay": 0.5 },
+        { "speaker_id": "madoka", "text": "（她的眼神...好像在拼命守护着什么...）", "expression": "determined", "voice_line": "", "delay": 0.5 }
+      ],
+      "choices": [
+        { "id": "choice_1", "text": "相信她，暂时离开", "next_scene_id": "prologue_4", "condition": "", "flag_changes": { "trust_homura": 1 }, "relationship_changes": { "homura": 10, "madoka": 5 } },
+        { "id": "choice_2", "text": "偷偷跟上去看看", "next_scene_id": "prologue_4_sneak", "condition": "", "flag_changes": { "trust_homura": 0 }, "relationship_changes": { "homura": -5, "sayaka": 5 } }
+      ],
+      "next_scene_id": "",
+      "flags": {}
+    },
+    {
+      "id": "prologue_4",
+      "background": "res://assets/backgrounds/story_classroom.png",
+      "dialogues": [
+        { "speaker_id": "narrator", "text": "虽然听从了焰的建议离开了，但圆的内心始终挥之不去那种不安感。放学后，她还是独自走向了旧校舍。", "expression": "", "voice_line": "", "delay": 1.0 },
+        { "speaker_id": "kyubey", "text": "终于来了呢，鹿目圆。", "expression": "neutral", "voice_line": "kyubey_neutral", "delay": 1.0 },
+        { "speaker_id": "madoka", "text": "你是...？", "expression": "surprised", "voice_line": "madoka_hurt_quote", "delay": 0.5 },
+        { "speaker_id": "kyubey", "text": "我是丘比。想成为魔法少女吗？只要和我订立契约，就能实现一个愿望。", "expression": "persuading", "voice_line": "kyubey_persuading", "delay": 0.5 }
+      ],
+      "choices": [
+        { "id": "choice_1", "text": "「我想拯救大家！」", "next_scene_id": "prologue_5_contract", "condition": "", "flag_changes": { "wish_save_all": 1 }, "relationship_changes": { "madoka": 10 } },
+        { "id": "choice_2", "text": "「我需要考虑一下...」", "next_scene_id": "prologue_5_hesitate", "condition": "", "flag_changes": { "wish_hesitate": 1 }, "relationship_changes": { "madoka": 5, "homura": 10 } },
+        { "id": "choice_3", "text": "「为什么是我？」", "next_scene_id": "prologue_5_question", "condition": "", "flag_changes": { "wish_question": 1 }, "relationship_changes": { "homura": 5 } }
+      ],
+      "next_scene_id": "",
+      "flags": {}
+    },
+    {
+      "id": "prologue_5_contract",
+      "background": "res://assets/backgrounds/story_contract.png",
+      "dialogues": [
+        { "speaker_id": "narrator", "text": "光芒包裹住圆，灵魂宝石从手中诞生。那一刻，命运的齿轮开始转动。", "expression": "", "voice_line": "", "delay": 1.5 },
+        { "speaker_id": "homura", "text": "圆！！", "expression": "vulnerable", "voice_line": "homura_ult_quote", "delay": 0.5 },
+        { "speaker_id": "madoka", "text": "焰...？我...我成为了魔法少女。", "expression": "determined", "voice_line": "madoka_ult_quote", "delay": 0.5 },
+        { "speaker_id": "kyubey", "text": "契约成立。欢迎成为魔法少女，鹿目圆。", "expression": "satisfied", "voice_line": "kyubey_satisfied", "delay": 0.5 }
+      ],
+      "choices": [],
+      "next_scene_id": "prologue_end",
+      "flags": { "madoka_contracted": "true", "prologue_done": "true" }
+    },
+    {
+      "id": "prologue_end",
+      "background": "res://assets/backgrounds/story_rooftop_sunset.png",
+      "dialogues": [
+        { "speaker_id": "madoka", "text": "（虽然很害怕...但我会保护大家的。这就是我的愿望。）", "expression": "determined", "voice_line": "madoka_bond_max_quote", "delay": 1.0 },
+        { "speaker_id": "homura", "text": "...下次，我绝不会让你签订契约。", "expression": "rare_smile", "voice_line": "homura_bond_max_quote", "delay": 1.0 }
+      ],
+      "choices": [],
+      "next_scene_id": "",
+      "flags": { "prologue_complete": "true" }
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "enemy_witch_ulrike",
+  "type": "enemy",
+  "character_id": "witch_ulrike",
+  "character_name": "乌尔丽克",
+  "version": 1,
+  "prompts": {
+    "portrait_base": "乌尔丽克, Witch, Huge, giant witch, multiple faces, dark,none element, Mahou Shoujo Madoka Magica, witch familiar / magical beast, dark fantasy, grotesque, 8000, bestiary illustration, white background, detailed texture",
+    "portrait_broken": "乌尔丽克, Witch, Huge, giant witch, multiple faces, dark,none element, Mahou Shoujo Madoka Magica, witch familiar / magical beast, dark fantasy, grotesque, 8000, defeated, crumbling, magical energy leaking, white background",
+    "spine_ref_front": "乌尔丽克, Witch, Huge, giant witch, multiple faces, dark,none element, Mahou Shoujo Madoka Magica, witch familiar / magical beast, dark fantasy, grotesque, 8000, front view, T-pose, separate parts for animation, white background",
+    "spine_ref_side": "乌尔丽克, Witch, Huge, giant witch, multiple faces, dark,none element, Mahou Shoujo Madoka Magica, witch familiar / magical beast, dark fantasy, grotesque, 8000, side view, T-pose, white background"
+  },
+  "created_at": "2024-01-01T00:00:00Z"
+}

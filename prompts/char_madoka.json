@@ -1,0 +1,21 @@
+{
+  "id": "char_madoka",
+  "type": "character",
+  "character_id": "madoka",
+  "character_name": "鹿目圆",
+  "version": 1,
+  "prompts": {
+    "portrait_base": "鹿目圆, 14 years old, 152cm, petite, pink twintails, hair ribbons, pink eyes, gentle, white pink magical girl dress, frills, soul gem ring, magical girl, light element, pink energy bow, light arrows, 温柔|利他|犹豫|坚定|治愈系, Mahou Shoujo Madoka Magica, masterpiece, best quality, anime key visual, detailed face, beautiful eyes, white pink magical girl dress, frills, soul gem ring, standing pose, white background, high resolution",
+    "portrait_broken": "鹿目圆, 14 years old, 152cm, petite, pink twintails, hair ribbons, pink eyes, gentle, white pink magical girl dress, frills, soul gem ring, magical girl, light element, pink energy bow, light arrows, 温柔|利他|犹豫|坚定|治愈系, Mahou Shoujo Madoka Magica, battle damaged, torn clothes, dirt, scratches, determined expression, fighting spirit, white background",
+    "portrait_skill1": "鹿目圆, 14 years old, 152cm, petite, pink twintails, hair ribbons, pink eyes, gentle, white pink magical girl dress, frills, soul gem ring, magical girl, light element, pink energy bow, light arrows, 温柔|利他|犹豫|坚定|治愈系, Mahou Shoujo Madoka Magica, using skill_connect, magical effect, dynamic pose, glowing #ffb6c1, white background",
+    "portrait_skill2": "鹿目圆, 14 years old, 152cm, petite, pink twintails, hair ribbons, pink eyes, gentle, white pink magical girl dress, frills, soul gem ring, magical girl, light element, pink energy bow, light arrows, 温柔|利他|犹豫|坚定|治愈系, Mahou Shoujo Madoka Magica, using skill_heal, magical effect, dynamic pose, glowing #ffb6c1, white background",
+    "portrait_ult": "鹿目圆, 14 years old, 152cm, petite, pink twintails, hair ribbons, pink eyes, gentle, white pink magical girl dress, frills, soul gem ring, magical girl, light element, pink energy bow, light arrows, 温柔|利他|犹豫|坚定|治愈系, Mahou Shoujo Madoka Magica, ultimate skill activation, overwhelming magical power, #ffb6c1 aura, dramatic lighting, white background",
+    "portrait_bond": "鹿目圆, 14 years old, 152cm, petite, pink twintails, hair ribbons, pink eyes, gentle, white pink magical girl dress, frills, soul gem ring, magical girl, light element, pink energy bow, light arrows, 温柔|利他|犹豫|坚定|治愈系, Mahou Shoujo Madoka Magica, casual clothes, gentle smile, warm lighting, slice of life atmosphere, white background",
+    "spine_ref_front": "鹿目圆, 14 years old, 152cm, petite, pink twintails, hair ribbons, pink eyes, gentle, white pink magical girl dress, frills, soul gem ring, magical girl, light element, pink energy bow, light arrows, 温柔|利他|犹豫|坚定|治愈系, Mahou Shoujo Madoka Magica, character design sheet, front view, T-pose, flat colors, separate layers for head/body/arms/legs, white background",
+    "spine_ref_side": "鹿目圆, 14 years old, 152cm, petite, pink twintails, hair ribbons, pink eyes, gentle, white pink magical girl dress, frills, soul gem ring, magical girl, light element, pink energy bow, light arrows, 温柔|利他|犹豫|坚定|治愈系, Mahou Shoujo Madoka Magica, character design sheet, side view, T-pose, flat colors, white background",
+    "spine_ref_back": "鹿目圆, 14 years old, 152cm, petite, pink twintails, hair ribbons, pink eyes, gentle, white pink magical girl dress, frills, soul gem ring, magical girl, light element, pink energy bow, light arrows, 温柔|利他|犹豫|坚定|治愈系, Mahou Shoujo Madoka Magica, character design sheet, back view, T-pose, flat colors, white background",
+    "live2d_layers": "鹿目圆, 14 years old, 152cm, petite, pink twintails, hair ribbons, pink eyes, gentle, white pink magical girl dress, frills, soul gem ring, magical girl, light element, pink energy bow, light arrows, 温柔|利他|犹豫|坚定|治愈系, Mahou Shoujo Madoka Magica, Live2D ready layer separation: head, face parts (eyes, eyebrows, mouth), hair front/back, body, arms, legs, outfit parts, transparent background",
+    "voice_lines": "# 鹿目圆 语音台词\n# 音色: zh-CN-XiaoxiaoNeural\n# 语速: 1.0, 音调: 1.0\n\n## 战斗通用\natk_1: 为大家而战\natk_2: 不会让任何人受伤\nskill: 连接之光|治愈之手\nult: 我的愿望，是拯救所有人！\nhurt: 呜...\ndown: 对不起...大家...\nwin: 大家都平安就好...\n\n## 日常/羁绊\nhome_1: 今天也要加油呢\nhome_2: 圆香前辈，要一起吃蛋糕吗\nhome_3: 我会保护大家的\ngift_like: 谢谢！这是我最喜欢的|不太喜欢苦的东西呢...\ngift_dislike: 与你相遇，是我最大的奇迹\nbond_max: 800\n\n## 剧情专用（按章节生成）\n"
+  },
+  "created_at": "2024-01-01T00:00:00Z"
+}

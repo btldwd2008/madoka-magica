@@ -1,0 +1,21 @@
+{
+  "id": "char_mami",
+  "type": "character",
+  "character_id": "mami",
+  "character_name": "巴麻美",
+  "version": 1,
+  "prompts": {
+    "portrait_base": "巴麻美, 15 years old, 162cm, average, blonde drill curls, yellow eyes, elegant, yellow magical girl dress, musketeer hat, ribbons, magical girl, holy element, matchlock rifles, ribbons, tiro finale, 优雅|孤独|前辈感|脆弱|火枪/蕾丝, Mahou Shoujo Madoka Magica, masterpiece, best quality, anime key visual, detailed face, beautiful eyes, yellow magical girl dress, musketeer hat, ribbons, standing pose, white background, high resolution",
+    "portrait_broken": "巴麻美, 15 years old, 162cm, average, blonde drill curls, yellow eyes, elegant, yellow magical girl dress, musketeer hat, ribbons, magical girl, holy element, matchlock rifles, ribbons, tiro finale, 优雅|孤独|前辈感|脆弱|火枪/蕾丝, Mahou Shoujo Madoka Magica, battle damaged, torn clothes, dirt, scratches, determined expression, fighting spirit, white background",
+    "portrait_skill1": "巴麻美, 15 years old, 162cm, average, blonde drill curls, yellow eyes, elegant, yellow magical girl dress, musketeer hat, ribbons, magical girl, holy element, matchlock rifles, ribbons, tiro finale, 优雅|孤独|前辈感|脆弱|火枪/蕾丝, Mahou Shoujo Madoka Magica, using skill_ribbon, magical effect, dynamic pose, glowing #ffd700, white background",
+    "portrait_skill2": "巴麻美, 15 years old, 162cm, average, blonde drill curls, yellow eyes, elegant, yellow magical girl dress, musketeer hat, ribbons, magical girl, holy element, matchlock rifles, ribbons, tiro finale, 优雅|孤独|前辈感|脆弱|火枪/蕾丝, Mahou Shoujo Madoka Magica, using skill_tiro, magical effect, dynamic pose, glowing #ffd700, white background",
+    "portrait_ult": "巴麻美, 15 years old, 162cm, average, blonde drill curls, yellow eyes, elegant, yellow magical girl dress, musketeer hat, ribbons, magical girl, holy element, matchlock rifles, ribbons, tiro finale, 优雅|孤独|前辈感|脆弱|火枪/蕾丝, Mahou Shoujo Madoka Magica, ultimate skill activation, overwhelming magical power, #ffd700 aura, dramatic lighting, white background",
+    "portrait_bond": "巴麻美, 15 years old, 162cm, average, blonde drill curls, yellow eyes, elegant, yellow magical girl dress, musketeer hat, ribbons, magical girl, holy element, matchlock rifles, ribbons, tiro finale, 优雅|孤独|前辈感|脆弱|火枪/蕾丝, Mahou Shoujo Madoka Magica, casual clothes, gentle smile, warm lighting, slice of life atmosphere, white background",
+    "spine_ref_front": "巴麻美, 15 years old, 162cm, average, blonde drill curls, yellow eyes, elegant, yellow magical girl dress, musketeer hat, ribbons, magical girl, holy element, matchlock rifles, ribbons, tiro finale, 优雅|孤独|前辈感|脆弱|火枪/蕾丝, Mahou Shoujo Madoka Magica, character design sheet, front view, T-pose, flat colors, separate layers for head/body/arms/legs, white background",
+    "spine_ref_side": "巴麻美, 15 years old, 162cm, average, blonde drill curls, yellow eyes, elegant, yellow magical girl dress, musketeer hat, ribbons, magical girl, holy element, matchlock rifles, ribbons, tiro finale, 优雅|孤独|前辈感|脆弱|火枪/蕾丝, Mahou Shoujo Madoka Magica, character design sheet, side view, T-pose, flat colors, white background",
+    "spine_ref_back": "巴麻美, 15 years old, 162cm, average, blonde drill curls, yellow eyes, elegant, yellow magical girl dress, musketeer hat, ribbons, magical girl, holy element, matchlock rifles, ribbons, tiro finale, 优雅|孤独|前辈感|脆弱|火枪/蕾丝, Mahou Shoujo Madoka Magica, character design sheet, back view, T-pose, flat colors, white background",
+    "live2d_layers": "巴麻美, 15 years old, 162cm, average, blonde drill curls, yellow eyes, elegant, yellow magical girl dress, musketeer hat, ribbons, magical girl, holy element, matchlock rifles, ribbons, tiro finale, 优雅|孤独|前辈感|脆弱|火枪/蕾丝, Mahou Shoujo Madoka Magica, Live2D ready layer separation: head, face parts (eyes, eyebrows, mouth), hair front/back, body, arms, legs, outfit parts, transparent background",
+    "voice_lines": "# 巴麻美 语音台词\n# 音色: zh-CN-XiaoyiNeural\n# 语速: 1.0, 音调: 1.0\n\n## 战斗通用\natk_1: 后辈们，跟上哦\natk_2: 优雅地解决吧\nskill: 蕾丝编织|蒂罗·菲纳ーレ\nult: 为了大家...绝不退缩\nhurt: 痛...\ndown: 对不起...后辈们...\nwin: 茶会还没结束呢\n\n## 日常/羁绊\nhome_1: 红茶配点心最棒了\nhome_2: 不喜欢太苦的东西\nhome_3: ...\ngift_like: 能遇见大家，真是太好了\ngift_dislike: 750\nbond_max: 90\n\n## 剧情专用（按章节生成）\n"
+  },
+  "created_at": "2024-01-01T00:00:00Z"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "map_witch_barrier_gertrud",
+  "type": "map",
+  "character_id": "witch_barrier_gertrud",
+  "character_name": "格特鲁德结界",
+  "version": 1,
+  "prompts": {
+    "bg_main": "格特鲁德结界, 荆棘玫瑰的花园, Mitakihara city, magical girl anime background, detailed architecture, atmospheric lighting, game background, 16:9, high resolution, suitable for 2D game",
+    "bg_node": "格特鲁德结界, 荆棘玫瑰的花园, Mitakihara city, magical girl anime background, detailed architecture, atmospheric lighting, zoomed in area, node location marker, clean composition",
+    "minimap": "格特鲁德结界, minimap icon, top-down view, simplified, symbolic, transparent background"
+  },
+  "created_at": "2024-01-01T00:00:00Z"
+}

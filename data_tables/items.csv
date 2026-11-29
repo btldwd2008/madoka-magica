@@ -1,0 +1,51 @@
+id,name,description,type,rarity,icon_path,max_stack,sell_price,use_effect,use_target,use_params,can_carry_over
+grief_seed,悲叹之种,净化灵魂宝石的黑色种子,Material,4,res://assets/icons/grief_seed.png,99,500,,None,,true
+magic_gem,魔力宝石,蕴含魔力的结晶,Currency,3,res://assets/icons/magic_gem.png,9999,100,,None,,true
+gold,金币,通用货币,Currency,1,res://assets/icons/gold.png,999999,1,,None,,true
+soul_gem_cleaner,灵魂宝石净化器,一次性净化道具,Consumable,3,res://assets/icons/cleaner.png,10,200,heal_soul_gem,Self,heal=100,false
+hp_potion_s,小型魔力药水,恢复 20% HP,Consumable,1,res://assets/icons/hp_potion_s.png,20,50,heal_hp,Ally,hp_percent=0.2,false
+hp_potion_m,中型魔力药水,恢复 50% HP,Consumable,2,res://assets/icons/hp_potion_m.png,20,200,heal_hp,Ally,hp_percent=0.5,false
+hp_potion_l,大型魔力药水,恢复 100% HP,Consumable,3,res://assets/icons/hp_potion_l.png,10,500,heal_hp,Ally,hp_percent=1.0,false
+sp_potion_s,小型魔力恢复药,恢复 20% SP,Consumable,1,res://assets/icons/sp_potion_s.png,20,50,heal_sp,Ally,sp_percent=0.2,false
+sp_potion_m,中型魔力恢复药,恢复 50% SP,Consumable,2,res://assets/icons/sp_potion_m.png,20,200,heal_sp,Ally,sp_percent=0.5,false
+sp_potion_l,大型魔力恢复药,恢复 100% SP,Consumable,3,res://assets/icons/sp_potion_l.png,10,500,heal_sp,Ally,sp_percent=1.0,false
+revive_item,复活药水,复活倒下的队友并恢复 50% HP,Consumable,4,res://assets/icons/revive.png,5,1000,revive,Ally,hp_percent=0.5,false
+breakthrough_material_light,光之突破材料,光属性角色突破所需,Material,4,res://assets/icons/break_light.png,99,1000,,None,,true
+breakthrough_material_dark,暗之突破材料,暗属性角色突破所需,Material,4,res://assets/icons/break_dark.png,99,1000,,None,,true
+breakthrough_material_fire,火之突破材料,火属性角色突破所需,Material,4,res://assets/icons/break_fire.png,99,1000,,None,,true
+breakthrough_material_water,水之突破材料,水属性角色突破所需,Material,4,res://assets/icons/break_water.png,99,1000,,None,,true
+breakthrough_material_wind,风之突破材料,风属性角色突破所需,Material,4,res://assets/icons/break_wind.png,99,1000,,None,,true
+breakthrough_material_holy,圣之突破材料,圣属性角色突破所需,Material,4,res://assets/icons/break_holy.png,99,1000,,None,,true
+breakthrough_material_curse,咒之突破材料,咒属性角色突破所需,Material,4,res://assets/icons/break_curse.png,99,1000,,None,,true
+breakthrough_material_all,万能突破材料,全属性通用突破材料,Material,5,res://assets/icons/break_all.png,99,5000,,None,,true
+skill_book_1,初级技能书,技能升级材料,Material,2,res://assets/icons/skill_book_1.png,99,200,,None,,true
+skill_book_2,中级技能书,技能升级材料,Material,3,res://assets/icons/skill_book_2.png,99,500,,None,,true
+skill_book_3,高级技能书,技能升级材料,Material,4,res://assets/icons/skill_book_3.png,99,1000,,None,,true
+skill_book_4,专家技能书,技能升级材料,Material,5,res://assets/icons/skill_book_4.png,99,2000,,None,,true
+skill_book_5,大师技能书,技能升级材料,Material,5,res://assets/icons/skill_book_5.png,99,5000,,None,,true
+shard_madoka,鹿目圆碎片,用于突破或兑换,Memory,3,res://assets/icons/shard_madoka.png,999,100,,None,,true
+shard_homura,晓美焰碎片,用于突破或兑换,Memory,3,res://assets/icons/shard_homura.png,999,100,,None,,true
+shard_mami,巴麻美碎片,用于突破或兑换,Memory,3,res://assets/icons/shard_mami.png,999,100,,None,,true
+shard_sayaka,美树沙耶香碎片,用于突破或兑换,Memory,3,res://assets/icons/shard_sayaka.png,999,100,,None,,true
+shard_kyoko,佐仓杏子碎片,用于突破或兑换,Memory,3,res://assets/icons/shard_kyoko.png,999,100,,None,,true
+shard_nagisa,百江渚碎片,用于突破或兑换,Memory,3,res://assets/icons/shard_nagisa.png,999,100,,None,,true
+memory_madoka_1,圆的记忆：初次契约,ATK+10,DEF+5,Memory,3,res://assets/icons/mem_madoka_1.png,1,0,equip_memory,Self,atk=10,def=5,true
+memory_madoka_2,圆的记忆：守护之心,HP+100,MAG+15,Memory,4,res://assets/icons/mem_madoka_2.png,1,0,equip_memory,Self,hp=100,mag=15,true
+memory_homura_1,焰的记忆：时间停止,SPD+20,CRT+0.05,Memory,3,res://assets/icons/mem_homura_1.png,1,0,equip_memory,Self,spd=20,crt=0.05,true
+memory_homura_2,焰的记忆：无限轮回,ATK+20,CDMG+0.2,Memory,4,res://assets/icons/mem_homura_2.png,1,0,equip_memory,Self,atk=20,cdmg=0.2,true
+memory_mami_1,麻美的记忆：前辈的教导,CRT+0.1,ATK+10,Memory,3,res://assets/icons/mem_mami_1.png,1,0,equip_memory,Self,crt=0.1,atk=10,true
+memory_mami_2,麻美的记忆：蒂罗·菲纳莱,ATK+30,CDMG+0.15,Memory,4,res://assets/icons/mem_mami_2.png,1,0,equip_memory,Self,atk=30,cdmg=0.15,true
+memory_sayaka_1,沙耶香的记忆：正义之剑,ATK+15,SPD+10,Memory,3,res://assets/icons/mem_sayaka_1.png,1,0,equip_memory,Self,atk=15,spd=10,true
+memory_sayaka_2,沙耶香的记忆：治愈之愿,HP+80,MAG+20,Memory,4,res://assets/icons/mem_sayaka_2.png,1,0,equip_memory,Self,hp=80,mag=20,true
+memory_kyoko_1,杏子的记忆：幻影长矛,ATK+25,CRT+0.08,Memory,3,res://assets/icons/mem_kyoko_1.png,1,0,equip_memory,Self,atk=25,crt=0.08,true
+memory_kyoko_2,杏子的记忆：守护的承诺,DEF+20,HP+120,Memory,4,res://assets/icons/mem_kyoko_2.png,1,0,equip_memory,Self,def=20,hp=120,true
+memory_nagisa_1,渚的记忆：奶酪风暴,MAG+25,SPD+5,Memory,3,res://assets/icons/mem_nagisa_1.png,1,0,equip_memory,Self,mag=25,spd=5,true
+memory_nagisa_2,渚的记忆：贝贝的守护,HP+60,MDF+15,Memory,4,res://assets/icons/mem_nagisa_2.png,1,0,equip_memory,Self,hp=60,mdf=15,true
+gift_cake,草莓蛋糕,圆最爱的甜点,Gift,2,res://assets/icons/gift_cake.png,10,100,bond_exp,Ally,bond=50,character=madoka,false
+gift_coffee,黑咖啡,焰的苦涩最爱,Gift,2,res://assets/icons/gift_coffee.png,10,100,bond_exp,Ally,bond=50,character=homura,false
+gift_tea,红茶套装,麻美的优雅下午茶,Gift,2,res://assets/icons/gift_tea.png,10,100,bond_exp,Ally,bond=50,character=mami,false
+gift_music,古典音乐CD,沙耶香的恭介会喜欢,Gift,2,res://assets/icons/gift_music.png,10,100,bond_exp,Ally,bond=50,character=sayaka,false
+gift_apple,红苹果,杏子最爱的水果,Gift,2,res://assets/icons/gift_apple.png,10,100,bond_exp,Ally,bond=50,character=kyoko,false
+gift_cheese,奶酪拼盘,渚的最爱,Gift,2,res://assets/icons/gift_cheese.png,10,100,bond_exp,Ally,bond=50,character=nagisa,false
+gacha_ticket,抽卡券,单次抽卡凭证,Key,3,res://assets/icons/ticket.png,99,0,use_gacha,None,pool=permanent,false
+gacha_ticket_10,十连抽卡券,十连抽卡凭证,Key,4,res://assets/icons/ticket_10.png,99,0,use_gacha_10,None,pool=permanent,false

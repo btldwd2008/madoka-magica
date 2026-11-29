@@ -1,0 +1,99 @@
+{
+  "char_portrait": {
+    "type": "texture",
+    "ext": [".png"],
+    "max_size": 10485760,
+    "width": 1024,
+    "height": 1536,
+    "pow2": true,
+    "description": "角色立绘 (竖屏 2:3)"
+  },
+  "char_spine": {
+    "type": "spine",
+    "ext": [".spine", ".json", ".skel", ".atlas", ".png"],
+    "max_size": 52428800,
+    "description": "Spine 骨骼动画导出文件"
+  },
+  "char_live2d": {
+    "type": "live2d",
+    "ext": [".model3.json", ".moc3", ".physics3.json", ".png"],
+    "max_size": 104857600,
+    "description": "Cubism 4/5 Live2D 模型"
+  },
+  "enemy_portrait": {
+    "type": "texture",
+    "ext": [".png"],
+    "max_size": 5242880,
+    "width": 1024,
+    "height": 1024,
+    "pow2": true,
+    "description": "敌人立绘 (正方形)"
+  },
+  "enemy_spine": {
+    "type": "spine",
+    "ext": [".spine", ".json", ".skel", ".atlas", ".png"],
+    "max_size": 52428800,
+    "description": "敌人 Spine 动画"
+  },
+  "map_bg": {
+    "type": "texture",
+    "ext": [".png", ".jpg"],
+    "max_size": 20971520,
+    "width": 1920,
+    "height": 1080,
+    "pow2": false,
+    "description": "地图背景图 (16:9)"
+  },
+  "map_minimap": {
+    "type": "texture",
+    "ext": [".png"],
+    "max_size": 2097152,
+    "width": 256,
+    "height": 256,
+    "pow2": true,
+    "description": "小地图图标"
+  },
+  "story_bg": {
+    "type": "texture",
+    "ext": [".png", ".jpg"],
+    "max_size": 10485760,
+    "width": 1920,
+    "height": 1080,
+    "pow2": false,
+    "description": "剧情背景图"
+  },
+  "vfx": {
+    "type": "texture",
+    "ext": [".png"],
+    "max_size": 5242880,
+    "pow2": true,
+    "description": "特效贴图 (用于粒子/Shader)"
+  },
+  "audio_voice": {
+    "type": "audio",
+    "ext": [".ogg"],
+    "max_size": 5242880,
+    "description": "角色语音 (48kHz, 单声道, Vorbis)"
+  },
+  "audio_bgm": {
+    "type": "audio",
+    "ext": [".ogg"],
+    "max_size": 20971520,
+    "description": "背景音乐 (循环点标记在元数据)"
+  },
+  "audio_sfx": {
+    "type": "audio",
+    "ext": [".ogg"],
+    "max_size": 1048576,
+    "description": "音效"
+  },
+  "icon": {
+    "type": "texture",
+    "ext": [".png"],
+    "max_size": 1048576,
+    "width": 128,
+    "height": 128,
+    "pow2": true,
+    "description": "UI 图标"
+  }
+}

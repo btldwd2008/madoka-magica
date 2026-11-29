@@ -1,0 +1,21 @@
+{
+  "id": "char_homura",
+  "type": "character",
+  "character_id": "homura",
+  "character_name": "晓美焰",
+  "version": 1,
+  "prompts": {
+    "portrait_base": "晓美焰, 14 years old, 158cm, slender, black long hair, braided pigtails, purple eyes, cold, black magical girl outfit, shield, time sand, magical girl, dark,#8b00ff,gun,beretta px4 element,  time shield\", 冷静|执着|护短|隐忍|时间操控, Mahou Shoujo Madoka Magica, masterpiece, best quality, anime key visual, detailed face, beautiful eyes, black magical girl outfit, shield, time sand, standing pose, white background, high resolution",
+    "portrait_broken": "晓美焰, 14 years old, 158cm, slender, black long hair, braided pigtails, purple eyes, cold, black magical girl outfit, shield, time sand, magical girl, dark,#8b00ff,gun,beretta px4 element,  time shield\", 冷静|执着|护短|隐忍|时间操控, Mahou Shoujo Madoka Magica, battle damaged, torn clothes, dirt, scratches, determined expression, fighting spirit, white background",
+    "portrait_skill1": "晓美焰, 14 years old, 158cm, slender, black long hair, braided pigtails, purple eyes, cold, black magical girl outfit, shield, time sand, magical girl, dark,#8b00ff,gun,beretta px4 element,  time shield\", 冷静|执着|护短|隐忍|时间操控, Mahou Shoujo Madoka Magica, using skill_time_stop, magical effect, dynamic pose, glowing  grenades, white background",
+    "portrait_skill2": "晓美焰, 14 years old, 158cm, slender, black long hair, braided pigtails, purple eyes, cold, black magical girl outfit, shield, time sand, magical girl, dark,#8b00ff,gun,beretta px4 element,  time shield\", 冷静|执着|护短|隐忍|时间操控, Mahou Shoujo Madoka Magica, using skill_gun, magical effect, dynamic pose, glowing  grenades, white background",
+    "portrait_ult": "晓美焰, 14 years old, 158cm, slender, black long hair, braided pigtails, purple eyes, cold, black magical girl outfit, shield, time sand, magical girl, dark,#8b00ff,gun,beretta px4 element,  time shield\", 冷静|执着|护短|隐忍|时间操控, Mahou Shoujo Madoka Magica, ultimate skill activation, overwhelming magical power,  grenades aura, dramatic lighting, white background",
+    "portrait_bond": "晓美焰, 14 years old, 158cm, slender, black long hair, braided pigtails, purple eyes, cold, black magical girl outfit, shield, time sand, magical girl, dark,#8b00ff,gun,beretta px4 element,  time shield\", 冷静|执着|护短|隐忍|时间操控, Mahou Shoujo Madoka Magica, casual clothes, gentle smile, warm lighting, slice of life atmosphere, white background",
+    "spine_ref_front": "晓美焰, 14 years old, 158cm, slender, black long hair, braided pigtails, purple eyes, cold, black magical girl outfit, shield, time sand, magical girl, dark,#8b00ff,gun,beretta px4 element,  time shield\", 冷静|执着|护短|隐忍|时间操控, Mahou Shoujo Madoka Magica, character design sheet, front view, T-pose, flat colors, separate layers for head/body/arms/legs, white background",
+    "spine_ref_side": "晓美焰, 14 years old, 158cm, slender, black long hair, braided pigtails, purple eyes, cold, black magical girl outfit, shield, time sand, magical girl, dark,#8b00ff,gun,beretta px4 element,  time shield\", 冷静|执着|护短|隐忍|时间操控, Mahou Shoujo Madoka Magica, character design sheet, side view, T-pose, flat colors, white background",
+    "spine_ref_back": "晓美焰, 14 years old, 158cm, slender, black long hair, braided pigtails, purple eyes, cold, black magical girl outfit, shield, time sand, magical girl, dark,#8b00ff,gun,beretta px4 element,  time shield\", 冷静|执着|护短|隐忍|时间操控, Mahou Shoujo Madoka Magica, character design sheet, back view, T-pose, flat colors, white background",
+    "live2d_layers": "晓美焰, 14 years old, 158cm, slender, black long hair, braided pigtails, purple eyes, cold, black magical girl outfit, shield, time sand, magical girl, dark,#8b00ff,gun,beretta px4 element,  time shield\", 冷静|执着|护短|隐忍|时间操控, Mahou Shoujo Madoka Magica, Live2D ready layer separation: head, face parts (eyes, eyebrows, mouth), hair front/back, body, arms, legs, outfit parts, transparent background",
+    "voice_lines": "# 晓美焰 语音台词\n# 音色: zh-CN-YunjianNeural\n# 语速: 0.9, 音调: 0.95\n\n## 战斗通用\natk_1: 无谓的挣扎\natk_2: 结束吧\nskill: 时间停止|无限军火\nult: 只要还能重来，我就会重复多少次\nhurt: ...\ndown: 圆...对不起...\nwin: 又赢了\n\n## 日常/羁绊\nhome_1: 别靠近圆\nhome_2: 我不会让你受伤\nhome_3: 时间...还没结束\ngift_like: 不需要|这是给圆的\ngift_dislike: 为了你，我会跨越无数次时间线\nbond_max: 700\n\n## 剧情专用（按章节生成）\n"
+  },
+  "created_at": "2024-01-01T00:00:00Z"
+}

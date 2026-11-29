@@ -1,0 +1,50 @@
+[gd_scene load_steps=14 format=3 uid="//uid://mainscene"]
+
+[ext_resource type="Script" path="res://src/Main.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/MainMenu.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/MapScene.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/BattleScene.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/StoryScene.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://scenes/PartyScene.tscn" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/GachaScene.tscn" id="7"]
+[ext_resource type="PackedScene" path="res://scenes/BagScene.tscn" id="8"]
+[ext_resource type="PackedScene" path="res://scenes/AlbumScene.tscn" id="9"]
+[ext_resource type="PackedScene" path="res://scenes/SettingsScene.tscn" id="10"]
+[ext_resource type="PackedScene" path="res://scenes/NewGamePlusConfirm.tscn" id="11"]
+[ext_resource type="PackedScene" path="res://scenes/UI/BattleUnitUI.tscn" id="12"]
+[ext_resource type="PackedScene" path="res://scenes/UI/MapNodeUI.tscn" id="13"]
+
+[node name="Main" type="Node" layout_mode=3]
+script = ExtResource("1")
+
+[node name="SceneManager" type="Node" parent="."]
+
+[node name="MainMenu" type="SceneTreeInstance" parent="."]
+scene_file = ExtResource("2")
+
+[node name="MapScene" type="SceneTreeInstance" parent="."]
+scene_file = ExtResource("3")
+
+[node name="BattleScene" type="SceneTreeInstance" parent="."]
+scene_file = ExtResource("4")
+
+[node name="StoryScene" type="SceneTreeInstance" parent="."]
+scene_file = ExtResource("5")
+
+[node name="PartyScene" type="SceneTreeInstance" parent="."]
+scene_file = ExtResource("6")
+
+[node name="GachaScene" type="SceneTreeInstance" parent="."]
+scene_file = ExtResource("7")
+
+[node name="BagScene" type="SceneTreeInstance" parent="."]
+scene_file = ExtResource("8")
+
+[node name="AlbumScene" type="SceneTreeInstance" parent="."]
+scene_file = ExtResource("9")
+
+[node name="SettingsScene" type="SceneTreeInstance" parent="."]
+scene_file = ExtResource("10")
+
+[node name="NewGamePlusConfirm" type="SceneTreeInstance" parent="."]
+scene_file = ExtResource("11")

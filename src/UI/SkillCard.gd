@@ -1,0 +1,40 @@
+extends Button
+
+class_name SkillCard
+
+@onready var icon: TextureRect = %Icon
+@onready var name_label: Label = %NameLabel
+@onready var cost_label: Label = %CostLabel
+@onready var type_label: Label = %TypeLabel
+@onready var target_label: Label = %TargetLabel
+@onready var level_label: Label = %LevelLabel
+
+var skill_data: Dictionary = null
+var skill_inst: Dictionary = null
+
+func setup(skill_inst_data: Dictionary, skill_def: Dictionary):
+	skill_inst = skill_inst_data
+	skill_data = skill_def
+	
+	if skill_data.IconPath:
+		icon.texture = load(skill_data.IconPath)
+	
+	name_label.text = skill_data.Name
+	cost_label.text = "SP %d" % skill_data.Cost
+	
+	var type_names = ["主动", "被动", "奥义", "普攻"]
+	type_label.text = type_names[skill_data.Type] if skill_data.Type < type_names.size() else "未知"
+	
+	var target_names = ["单体敌人", "全体敌人", "指定数量敌人", "单体我方", "全体我方", "自身", "随机"]
+	target_label.text = target_names[skill_data.TargetType] if skill_data.TargetType < target_names.size() else "未知"
+	
+	level_label.text = "Lv. %d" % skill_inst.Level
+	
+	# 根据稀有度/类型设置边框颜色
+	if skill_data.Type == 2: # 奥义
+		get_theme_stylebox("normal").border_color = Color(1, 0.7, 0.2, 1)
+		get_theme_stylebox("hover").border_color = Color(1, 0.9, 0.4, 1)
+
+func set_affordable(can_afford: bool):
+	disabled = not can_afford
+	modulate = Color(1, 1, 1, 1) if can_afford else Color(0.5, 0.5, 0.5, 0.7)

@@ -1,0 +1,228 @@
+[gd_scene load_steps=4 format=3 uid="//uid://bagscene"]
+
+[ext_resource type="Script" path="res://src/Bag/BagScene.gd" id="1"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(0.1, 0.1, 0.15, 0.9)
+border_width_bottom = 2
+border_width_top = 2
+border_width_right = 2
+border_width_left = 2
+border_color = Color(0.4, 0.3, 0.6, 1)
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+corner_radius_top_right = 12
+corner_radius_top_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2"]
+bg_color = Color(0.15, 0.15, 0.2, 0.95)
+border_width_bottom = 1
+border_width_top = 1
+border_width_right = 1
+border_width_left = 1
+border_color = Color(0.5, 0.4, 0.7, 0.8)
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_radius_top_right = 8
+corner_radius_top_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3"]
+bg_color = Color(0.2, 0.15, 0.25, 1)
+border_width_bottom = 2
+border_width_top = 2
+border_width_right = 2
+border_width_left = 2
+border_color = Color(0.8, 0.6, 0.9, 1)
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+corner_radius_top_right = 10
+corner_radius_top_left = 10
+
+[node name="BagScene" type="Control" layout_mode=3]
+script = ExtResource("1")
+
+[node name="Background" type="TextureRect" parent="." layout_mode=3]
+anchors_preset = 15
+texture = ExtResource("bg_bag")
+
+[node name="TopBar" type="HBoxContainer" parent="." layout_mode=3]
+anchors_preset = 9
+offset_left = 20
+offset_top = 20
+offset_right = 20
+offset_bottom = 80
+alignment = 1
+
+[node name="Title" type="Label" parent="TopBar" layout_mode=3]
+text = "背包"
+theme_override_font_size = 32
+theme_override_font_color = Color(1, 0.95, 0.9)
+custom_constants/outline_size = 2
+custom_colors/outline_color = Color(0.2, 0.1, 0.3, 1)
+
+[node name="CurrencyContainer" type="HBoxContainer" parent="TopBar" layout_mode=3]
+separation = 20
+
+[node name="GoldIcon" type="TextureRect" parent="CurrencyContainer" layout_mode=3]
+custom_minimum_size = Vector2(28, 28)
+texture = ExtResource("icon_gold")
+
+[node name="GoldLabel" type="Label" parent="CurrencyContainer" layout_mode=3]
+text = "0"
+theme_override_font_size = 20
+theme_override_font_color = Color(1, 0.85, 0.3, 1)
+
+[node name="GemIcon" type="TextureRect" parent="CurrencyContainer" layout_mode=3]
+custom_minimum_size = Vector2(28, 28)
+texture = ExtResource("icon_gem")
+
+[node name="GemLabel" type="Label" parent="CurrencyContainer" layout_mode=3]
+text = "0"
+theme_override_font_size = 20
+theme_override_font_color = Color(0.5, 0.8, 1, 1)
+
+[node name="GriefSeedIcon" type="TextureRect" parent="CurrencyContainer" layout_mode=3]
+custom_minimum_size = Vector2(28, 28)
+texture = ExtResource("icon_grief_seed")
+
+[node name="GriefSeedLabel" type="Label" parent="CurrencyContainer" layout_mode=3]
+text = "0"
+theme_override_font_size = 20
+theme_override_font_color = Color(0.8, 0.4, 0.9, 1)
+
+[node name="CloseBtn" type="TextureButton" parent="TopBar" layout_mode=3]
+custom_minimum_size = Vector2(50, 50)
+texture_normal = ExtResource("btn_close_n")
+texture_pressed = ExtResource("btn_close_p")
+texture_hover = ExtResource("btn_close_h")
+
+[node name="TabContainer" type="TabContainer" parent="." layout_mode=3]
+anchors_preset = 15
+offset_left = 20
+offset_top = 110
+offset_right = 20
+offset_bottom = 20
+
+[node name="MaterialsTab" type="ScrollContainer" parent="TabContainer" layout_mode=3]
+name = "材料"
+mouse_filter = 1
+
+[node name="MaterialGrid" type="GridContainer" parent="MaterialsTab" layout_mode=3]
+columns = 5
+cell_size = Vector2(120, 120)
+separation = 10
+
+[node name="ConsumablesTab" type="ScrollContainer" parent="TabContainer" layout_mode=3]
+name = "消耗品"
+mouse_filter = 1
+
+[node name="ConsumableGrid" type="GridContainer" parent="ConsumablesTab" layout_mode=3]
+columns = 5
+cell_size = Vector2(120, 120)
+separation = 10
+
+[node name="GiftsTab" type="ScrollContainer" parent="TabContainer" layout_mode=3]
+name = "礼物"
+mouse_filter = 1
+
+[node name="GiftGrid" type="GridContainer" parent="GiftsTab" layout_mode=3]
+columns = 5
+cell_size = Vector2(120, 120)
+separation = 10
+
+[node name="MemoriesTab" type="ScrollContainer" parent="TabContainer" layout_mode=3]
+name = "记忆"
+mouse_filter = 1
+
+[node name="MemoryList" type="VBoxContainer" parent="MemoriesTab" layout_mode=3]
+separation = 8
+
+[node name="KeyItemsTab" type="ScrollContainer" parent="TabContainer" layout_mode=3]
+name = "重要道具"
+mouse_filter = 1
+
+[node name="KeyItemList" type="VBoxContainer" parent="KeyItemsTab" layout_mode=3]
+separation = 8
+
+[node name="ItemDetailPanel" type="Panel" parent="." layout_mode=3]
+anchors_preset = 6
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -420
+offset_top = 110
+offset_right = -20
+offset_bottom = 20
+visible = false
+custom_styles/panel = SubResource("StyleBoxFlat_1")
+
+[node name="DetailContent" type="VBoxContainer" parent="ItemDetailPanel" layout_mode=3]
+anchors_preset = 15
+offset_left = 15
+offset_top = 15
+offset_right = -15
+offset_bottom = -15
+separation = 10
+
+[node name="DetailIcon" type="TextureRect" parent="DetailContent" layout_mode=3]
+custom_minimum_size = Vector2(80, 80)
+custom_maximum_size = Vector2(80, 80)
+expand_mode = 2
+stretch_mode = 2
+
+[node name="DetailName" type="Label" parent="DetailContent" layout_mode=3]
+theme_override_font_size = 24
+theme_override_font_color = Color(1, 0.95, 0.9)
+
+[node name="DetailRarity" type="HBoxContainer" parent="DetailContent" layout_mode=3]
+separation = 4
+
+[node name="DetailType" type="Label" parent="DetailContent" layout_mode=3]
+theme_override_font_size = 16
+theme_override_font_color = Color(0.8, 0.7, 0.9, 1)
+
+[node name="DetailDesc" type="Label" parent="DetailContent" layout_mode=3]
+autowrap_mode = 2
+theme_override_font_size = 16
+theme_override_font_color = Color(0.9, 0.85, 0.95, 1)
+
+[node name="DetailCount" type="Label" parent="DetailContent" layout_mode=3]
+theme_override_font_size = 18
+theme_override_font_color = Color(0.7, 1, 0.7, 1)
+
+[node name="DetailActions" type="HBoxContainer" parent="DetailContent" layout_mode=3]
+separation = 10
+alignment = 1
+
+[node name="UseBtn" type="Button" parent="DetailActions" layout_mode=3]
+text = "使用"
+custom_minimum_size = Vector2(120, 44)
+theme_override_font_size = 18
+
+[node name="GiveBtn" type="Button" parent="DetailActions" layout_mode=3]
+text = "赠送"
+custom_minimum_size = Vector2(120, 44)
+theme_override_font_size = 18
+
+[node name="DiscardBtn" type="Button" parent="DetailActions" layout_mode=3]
+text = "丢弃"
+custom_minimum_size = Vector2(120, 44)
+theme_override_font_size = 18
+
+[node name="ItemTooltip" type="Panel" parent="." layout_mode=3]
+visible = false
+custom_styles/panel = SubResource("StyleBoxFlat_2")
+
+[node name="TooltipContent" type="VBoxContainer" parent="ItemTooltip" layout_mode=3]
+anchors_preset = 15
+offset_left = 12
+offset_top = 12
+offset_right = -12
+offset_bottom = -12
+separation = 6
+
+[node name="TooltipName" type="Label" parent="TooltipContent" layout_mode=3]
+theme_override_font_size = 18
+
+[node name="TooltipDesc" type="Label" parent="TooltipContent" layout_mode=3]
+autowrap_mode = 2
+theme_override_font_size = 14

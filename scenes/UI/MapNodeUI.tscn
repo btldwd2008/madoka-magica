@@ -1,0 +1,47 @@
+[gd_scene load_steps=2 format=3 uid="//uid://mapnodeui"]
+
+[ext_resource type="Script" path="res://src/UI/MapNodeUI.gd" id="1"]
+[ext_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(0, 0, 0, 0)
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+
+[node name="MapNodeUI" type="Panel" layout_mode=3]
+script = ExtResource("1")
+custom_minimum_size = Vector2(80, 80)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+theme_override_constants/separation = 2
+alignment = 1
+
+[node name="Icon" type="TextureRect" parent="VBoxContainer"]
+custom_minimum_size = Vector2(50, 50)
+stretch_mode = 2
+
+[node name="NameLabel" type="Label" parent="VBoxContainer"]
+text = "节点"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+autowrap_mode = 1
+
+[node name="TypeIndicator" type="Label" parent="VBoxContainer"]
+text = "●"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+
+[node name="CompletionMark" type="TextureRect" parent="." layout_mode=3]
+anchors_preset = 9
+anchor_left = 0.7
+anchor_right = 1.0
+anchor_top = 0.0
+anchor_bottom = 0.3
+offset_left = 0
+offset_right = -2
+offset_top = 2
+offset_bottom = 0
+custom_minimum_size = Vector2(20, 20)
+visible = false

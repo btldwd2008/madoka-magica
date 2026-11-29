@@ -1,0 +1,39 @@
+id,name,description,type,target_type,target_count,cost_type,cost,element,multiplier,scaling_stat,crit_bonus,crit_dmg_bonus,energy_gain,heal_multiplier,buffs,debuffs,animation_trigger,vfx_path,sfx_path,camera_shake,hit_stop_frames
+skill_connect,连接之光,用光之箭攻击单体敌人,Attack,SingleEnemy,1,SP,2,light,1.5,ATK,0,0,10,0,,,attack_bow,res://assets/vfx/light_arrow.vfx,res://assets/sfx/bow_shot.ogg,0.2,5
+skill_heal,治愈之手,治疗单体队友,Heal,SingleAlly,1,SP,3,light,0,MAG,0,0,15,1.2,,,skill_heal,res://assets/vfx/heal_light.vfx,res://assets/sfx/heal.ogg,0,0
+skill_time_stop,时间停止,短暂停止时间,使敌方全体无法行动1回合,Debuff,AllEnemies,0,SP,4,dark,0,ATK,0,0,20,0,,debuff_time_stop:时间停止:1:1.0:Stun:,skill_time_stop,res://assets/vfx/time_stop.vfx,res://assets/sfx/time_stop.ogg,0.5,10
+skill_gun,无限军火,向敌方全体倾泻火力,Attack,AllEnemies,0,SP,3,dark,1.2,ATK,0.05,0.2,15,0,,,skill_gun,res://assets/vfx/bullet_rain.vfx,res://assets/sfx/gunfire.ogg,0.3,8
+skill_ribbon,蕾丝编织,用蕾丝束缚单体敌人并造成伤害,Attack,SingleEnemy,1,SP,2,holy,1.8,ATK,0.1,0.15,15,0,,debuff_bind:蕾丝束缚:2:0.8:StatDown:def=-0.3,spd=-0.2,skill_ribbon,res://assets/vfx/ribbon_bind.vfx,res://assets/sfx/ribbon.ogg,0.2,6
+skill_tiro,蒂罗·菲纳莱,发射巨大火枪炮击单体敌人,Attack,SingleEnemy,1,SP,4,holy,3.0,ATK,0.2,0.3,25,0,,,skill_tiro,res://assets/vfx/tiro_finale.vfx,res://assets/sfx/cannon.ogg,0.6,12
+skill_sword,斩击波动,挥剑释放波动攻击单体,Attack,SingleEnemy,1,SP,2,water,1.6,ATK,0.1,0.15,12,0,,,skill_sword,res://assets/vfx/sword_wave.vfx,res://assets/sfx/sword_slash.ogg,0.2,5
+skill_spear,幻影长矛,长矛突刺攻击单体敌人,Attack,SingleEnemy,1,SP,2,fire,1.7,ATK,0.15,0.2,12,0,,,skill_spear,res://assets/vfx/spear_thrust.vfx,res://assets/sfx/spear.ogg,0.2,5
+skill_phantom,幻影分身,召唤分身协助攻击,Buff,Self,1,SP,3,fire,0,ATK,0,0,15,0,buff_phantom:幻影分身:3:true:atk=0.3,crt=0.15:,skill_phantom,res://assets/vfx/phantom.vfx,res://assets/sfx/phantom.ogg,0,0
+skill_cheese,奶酪风暴,召唤奶酪攻击范围内敌人,Attack,AllEnemies,0,SP,3,curse,1.3,MAG,0,0,15,0,,,skill_cheese,res://assets/vfx/cheese_storm.vfx,res://assets/sfx/cheese.ogg,0.1,4
+skill_trumpet,贝贝的喇叭,用喇叭音波攻击并降低防御,Attack,SingleEnemy,1,SP,2,curse,1.4,MAG,0,0,10,0,,debuff_def_down:音波震慑:2:1.0:StatDown:mdf=-0.25,skill_trumpet,res://assets/vfx/trumpet.vfx,res://assets/sfx/trumpet.ogg,0.1,3
+ult_hope,我的愿望是拯救所有人,全体队友大幅回复HP并获得护盾,Heal,AllAllies,0,Energy,100,light,0,MAG,0,0,0,2.5,buff_shield:希望之盾:3:true:def=0.5,mdf=0.5:,ult_hope,res://assets/vfx/ult_hope.vfx,res://assets/sfx/ult_hope.ogg,1.0,20
+ult_rewind,时间回溯,倒转时间，复活倒下的队友并全体回满HP,Heal,AllAllies,0,Energy,100,dark,0,MAG,0,0,0,3.0,buff_revive:时间回溯:1:true:hp=1.0:,ult_rewind,res://assets/vfx/ult_rewind.vfx,res://assets/sfx/ult_rewind.ogg,1.5,30
+ult_tiro_finale,蒂罗·菲纳莱·终焉,超大型火枪炮击全体敌人,Attack,AllEnemies,0,Energy,100,holy,4.5,ATK,0.3,0.5,0,0,,,ult_tiro,res://assets/vfx/ult_tiro.vfx,res://assets/sfx/ult_cannon.ogg,1.2,25
+ult_sword_rain,剑之雨,无数圣剑降下攻击全体敌人,Attack,AllEnemies,0,Energy,100,water,4.0,ATK,0.25,0.4,0,0,,,ult_sword_rain,res://assets/vfx/ult_sword_rain.vfx,res://assets/sfx/ult_sword.ogg,1.0,20
+ult_rosso_fantasma,红色幻影,幻影长矛终极形态，贯穿一切,Attack,SingleEnemy,1,Energy,100,fire,5.5,ATK,0.4,0.6,0,0,,debuff_shred:幻影撕裂:3:1.0:StatDown:def=-0.5,mdf=-0.3,ult_rosso,res://assets/vfx/ult_rosso.vfx,res://assets/sfx/ult_spear.ogg,1.3,30
+ult_cheese_festival,奶酪狂欢节,巨大奶酪落下治疗全队并伤害全敌,Heal,AllAllies,0,Energy,100,curse,2.0,MAG,0,0,0,2.0,buff_cheese:奶酪护佑:3:true:hp_regen=0.1:,debuff_slow:奶酪黏连:2:1.0:StatDown:spd=-0.4,ult_cheese,res://assets/vfx/ult_cheese.vfx,res://assets/sfx/ult_cheese.ogg,0.8,15
+ult_erase_all,概念消除,抹除敌方存在的概念,Attack,AllEnemies,0,Energy,100,light,10.0,MAG,0.5,1.0,0,0,,debuff_erase:概念消除:999:1.0:StatDown:atk=-1.0,def=-1.0,mag=-1.0,ult_erase,res://assets/vfx/ult_erase.vfx,res://assets/sfx/ult_erase.ogg,2.0,60
+ult_rewrite_world,世界重写,重写世界法则，我方全体属性大幅提升,Buff,AllAllies,0,Energy,100,dark,0,ATK,0,0,0,0,buff_rewrite:世界重写:5:true:atk=1.0,def=0.5,mag=0.5,spd=0.3,crt=0.3:,ult_rewrite,res://assets/vfx/ult_rewrite.vfx,res://assets/sfx/ult_rewrite.ogg,1.5,40
+ult_charlotte_feast,夏洛特的盛宴,魔女形态全体攻击并吸血,Attack,AllEnemies,0,Energy,100,holy,4.2,ATK,0.2,0.3,0,0,buff_lifesteal:盛宴之血:3:true:lifesteal=0.3:,ult_charlotte,res://assets/vfx/ult_charlotte.vfx,res://assets/sfx/ult_charlotte.ogg,1.1,22
+ult_octavia,奥克塔维娅的交响曲,水之魔女力量全体攻击附带冻结,Attack,AllEnemies,0,Energy,100,water,4.0,MAG,0.2,0.3,0,0,,debuff_freeze:冻结之音:2:0.7:Freeze:,ult_octavia,res://assets/vfx/ult_octavia.vfx,res://assets/sfx/ult_octavia.ogg,1.0,20
+ult_ophelia_garden,奥菲利亚的花园,火之魔女力量单体核爆附带灼烧,Attack,SingleEnemy,1,Energy,100,fire,5.8,ATK,0.35,0.5,0,0,,debuff_burn:奥菲利亚之火:4:1.0:DOT:,ult_ophelia,res://assets/vfx/ult_ophelia.vfx,res://assets/sfx/ult_ophelia.ogg,1.4,28
+passive_hope,希望之光,治疗效果提升 20%,Buff,Self,1,None,0,light,0,MAG,0,0,0,0.2,,,,
+passive_heal_boost,治愈加护,受到治疗时额外获得护盾,Buff,Self,1,None,0,light,0,MAG,0,0,0,0,,,,
+passive_concept,概念存在,免疫即死、封印、时间停止,Buff,Self,1,None,0,light,0,MAG,0,0,0,0,,,,
+passive_omnipresent,全知全能,每回合开始恢复 5% HP/SP,Buff,Self,1,None,0,light,0,MAG,0,0,0,0,,,,
+passive_time,时间操控,行动顺序优先 +20%,Buff,Self,1,None,0,dark,0,SPD,0,0,0,0,,,,
+passive_arsenal,军火库,普攻有 30% 几率触发额外攻击,Buff,Self,1,None,0,dark,0,ATK,0,0,0,0,,,,
+passive_shield_madoka,守护圆香,圆香在队时 DEF/MDF +50%,Buff,Self,1,None,0,dark,0,DEF,0,0,0,0.5,,,,
+passive_mentor,前辈的指引,队伍中其他角色暴击率 +10%,Buff,AllAllies,0,None,0,holy,0,CRT,0,0,0,0.1,,,,
+passive_ribbon_master,蕾丝大师,蕾丝类技能倍率 +30%,Buff,Self,1,None,0,holy,0,ATK,0,0,0,0.3,,,,
+passive_witch_power,魔女之力,HP 低于 30% 时 ATK/MAG +50%,Buff,Self,1,None,0,holy,0,ATK,0,0,0,0.5,,,,
+passive_justice,正义之心,HP 越低伤害越高(最高 +50%),Buff,Self,1,None,0,water,0,ATK,0,0,0,0.5,,,,
+passive_self_heal,自我治愈,回合结束恢复 5% HP,Buff,Self,1,None,0,water,0,MAG,0,0,0,0,,,,
+passive_survivor,生存者,受到致死伤害时以 1 HP 生存(每战 1 次),Buff,Self,1,None,0,fire,0,HP,0,0,0,0,,,,
+passive_foodie,美食家,使用回复道具效果 +50%,Buff,Self,1,None,0,fire,0,MAG,0,0,0,0,,,,
+passive_cheese,奶酪爱好者,奶酪类技能无消耗,Buff,Self,1,None,0,curse,0,SP,0,0,0,0,,,,
+passive_mami_guard,守护麻美,麻美在队时获得护盾,Buff,Self,1,None,0,curse,0,DEF,0,0,0,0.3,,,,

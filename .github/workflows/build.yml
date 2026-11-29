@@ -1,0 +1,242 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:
+    inputs:
+      build_type:
+        description: 'Build type'
+        required: true
+        default: 'release'
+        type: choice
+        options:
+          - release
+          - debug
+
+env:
+  GODOT_VERSION: '4.3'
+  DOTNET_VERSION: '8.0.x'
+  ANDROID_API_LEVEL: '36'
+  ANDROID_NDK_VERSION: 'r27b'
+  ANDROID_BUILD_TOOLS_VERSION: '36.0.0'
+  # 发布密钥库 (可选，在 GitHub Secrets 配置)
+  KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+  KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+  KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+  KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+
+jobs:
+  build:
+    name: Build ${{ github.event.inputs.build_type || 'release' }} APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      actions: write
+      packages: write
+
+    steps:
+      # ===== 检出代码 =====
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+          submodules: recursive
+
+      # ===== 缓存依赖 =====
+      - name: Cache .NET packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.nuget/packages
+          key: ${{ runner.os }}-nuget-${{ hashFiles('**/*.csproj') }}
+          restore-keys: |
+            ${{ runner.os }}-nuget-
+
+      - name: Cache Godot export templates
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.local/share/godot/export_templates
+            ~/.cache/godot
+          key: ${{ runner.os }}-godot-templates-${{ env.GODOT_VERSION }}
+          restore-keys: |
+            ${{ runner.os }}-godot-templates-
+
+      - name: Cache Android SDK
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/android/sdk
+            ~/.android
+          key: ${{ runner.os }}-android-sdk-${{ env.ANDROID_API_LEVEL }}-${{ env.ANDROID_NDK_VERSION }}-${{ env.ANDROID_BUILD_TOOLS_VERSION }}
+          restore-keys: |
+            ${{ runner.os }}-android-sdk-
+
+      # ===== 安装 .NET =====
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: ${{ env.DOTNET_VERSION }}
+
+      # ===== 安装 Godot =====
+      - name: Setup Godot
+        uses: chickensoft-games/setup-godot@v2
+        with:
+          version: ${{ env.GODOT_VERSION }}
+          channel: stable
+          dotnet: true
+          cache: true
+
+      # ===== 安装 Android SDK =====
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          api-level: ${{ env.ANDROID_API_LEVEL }}
+          ndk-version: ${{ env.ANDROID_NDK_VERSION }}
+          build-tools-version: ${{ env.ANDROID_BUILD_TOOLS_VERSION }}
+          cmake-version: '3.22.1'
+          cache: true
+
+      # ===== 设置环境变量 =====
+      - name: Configure Android environment
+        run: |
+          echo "ANDROID_HOME=$ANDROID_SDK_ROOT" >> $GITHUB_ENV
+          echo "ANDROID_SDK_ROOT=$ANDROID_SDK_ROOT" >> $GITHUB_ENV
+          echo "JAVA_HOME=${{ env.JAVA_HOME_17_X64 }}" >> $GITHUB_ENV
+          # Godot 需要这些
+          echo "GODOT_ANDROID_SDK_PATH=$ANDROID_SDK_ROOT" >> $GITHUB_ENV
+          echo "GODOT_ANDROID_NDK_PATH=$ANDROID_NDK_HOME" >> $GITHUB_ENV
+          echo "GODOT_ANDROID_JAVA_PATH=${{ env.JAVA_HOME_17_X64 }}" >> $GITHUB_ENV
+
+      # ===== 安装 Java 17 (Godot 4.3 需要) =====
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+          cache: 'gradle'
+
+      # ===== 验证环境 =====
+      - name: Verify environment
+        run: |
+          echo "=== .NET ==="
+          dotnet --version
+          echo "=== Godot ==="
+          godot --version
+          echo "=== Android SDK ==="
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          echo "ANDROID_NDK_HOME=$ANDROID_NDK_HOME"
+          echo "JAVA_HOME=$JAVA_HOME"
+          $ANDROID_HOME/platform-tools/adb version
+          $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --list | head -20
+
+      # ===== 还原 NuGet 包 =====
+      - name: Restore NuGet packages
+        working-directory: ./MadokaMagica
+        run: dotnet restore
+
+      # ===== 编译 C# 项目 =====
+      - name: Build C# project
+        working-directory: ./MadokaMagica
+        run: |
+          COMPlus_GCHeapHardLimit=536870912 dotnet build -c Release --no-restore
+        env:
+          COMPlus_GCHeapHardLimit: 536870912
+          COMPlus_GCServer: 0
+          COMPlus_GCRetainVM: 0
+
+      # ===== 验证 Godot 项目 =====
+      - name: Verify Godot project
+        working-directory: ./MadokaMagica
+        run: |
+          godot --headless --check-only
+
+      # ===== 解码发布密钥库 (如果配置了 Secrets) =====
+      - name: Decode release keystore
+        if: env.KEYSTORE_BASE64 != ''
+        working-directory: ./MadokaMagica
+        run: |
+          echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > release.keystore
+          echo "✅ Release keystore decoded"
+          # 更新 export_presets.cfg 使用 release keystore
+          sed -i 's|android/release_keystore="release.keystore"|android/release_keystore="release.keystore"|' export_presets.cfg
+          sed -i "s|android/release_keystore_pass=.*|android/release_keystore_pass=\"${{ secrets.KEYSTORE_PASSWORD }}\"|" export_presets.cfg
+          sed -i "s|android/release_key_alias=.*|android/release_key_alias=\"${{ secrets.KEY_ALIAS }}\"|" export_presets.cfg
+          sed -i "s|android/release_key_pass=.*|android/release_key_pass=\"${{ secrets.KEY_PASSWORD }}\"|" export_presets.cfg
+
+      # ===== 导出 Android APK =====
+      - name: Export Android APK
+        working-directory: ./MadokaMagica
+        run: |
+          mkdir -p build
+          BUILD_TYPE="${{ github.event.inputs.build_type || 'release' }}"
+          if [ "$BUILD_TYPE" = "debug" ]; then
+            godot --headless --export-debug "Android" build/MadokaMagica-debug.apk
+          else
+            godot --headless --export-release "Android" build/MadokaMagica-release.apk
+          fi
+
+      # ===== 验证 APK =====
+      - name: Verify APK
+        working-directory: ./MadokaMagica
+        run: |
+          APK_PATH="build/MadokaMagica-${{ github.event.inputs.build_type || 'release' }}.apk"
+          if [ ! -f "$APK_PATH" ]; then
+            echo "❌ APK not found at $APK_PATH"
+            ls -la build/
+            exit 1
+          fi
+          echo "✅ APK found: $APK_PATH"
+          ls -lh "$APK_PATH"
+          # 验证 APK 结构
+          unzip -l "$APK_PATH" | head -30
+          # 验证签名
+          $ANDROID_HOME/build-tools/${{ env.ANDROID_BUILD_TOOLS_VERSION }}/apksigner verify --print-certs "$APK_PATH" || echo "⚠️ APK signature verification failed (debug keystore expected)"
+
+      # ===== 上传 APK 为构建产物 =====
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: MadokaMagica-${{ github.event.inputs.build_type || 'release' }}-apk
+          path: MadokaMagica/build/MadokaMagica-${{ github.event.inputs.build_type || 'release' }}.apk
+          retention-days: 30
+          compression-level: 6
+
+      # ===== 创建 Release (仅 tag 推送时) =====
+      - name: Create Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v1
+        with:
+          files: MadokaMagica/build/MadokaMagica-release.apk
+          generate_release_notes: true
+          draft: false
+          prerelease: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      # ===== 上传到 GitHub Packages (可选) =====
+      - name: Upload to GitHub Packages
+        if: github.event_name == 'workflow_dispatch' && github.event.inputs.build_type == 'release'
+        uses: actions/upload-artifact@v4
+        with:
+          name: MadokaMagica-release-apk-latest
+          path: MadokaMagica/build/MadokaMagica-release.apk
+          retention-days: 90
+
+  # ===== 可选：单元测试 =====
+  test:
+    name: Run Tests
+    runs-on: ubuntu-latest
+    needs: build
+    if: false  # 设置为 true 启用测试
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: ${{ env.DOTNET_VERSION }}
+      - name: Run tests
+        working-directory: ./MadokaMagica
+        run: dotnet test --no-build -c Release

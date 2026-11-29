@@ -1,0 +1,11 @@
+id,title,description,unlock_condition,rewards,order
+prologue,序章：见泷原的日常,鹿目圆的平凡日常即将被打破,,grief_seed:1;magic_gem:10,1
+charlotte,第一章：甜点魔女,初次面对魔女的战斗,story:prologue,grief_seed:2;magic_gem:20;breakthrough_material_holy:2,2
+gertrud,第二章：玫瑰花园,荆棘中的美丽与羁绊,story:charlotte,grief_seed:2;magic_gem:30;breakthrough_material_curse:2,3
+elise,第三章：齿轮与时钟,焰的孤独奋斗与时间线的真相,story:gertrud,grief_seed:2;magic_gem:40;breakthrough_material_dark:2,4
+patricia,第四章：校园的魔女,白色魔女的教室,story:elise,grief_seed:2;magic_gem:50;breakthrough_material_light:2,5
+elsa,第五章：永恒的冬日,冰雪魔女的结界,story:patricia,grief_seed:2;magic_gem:60;breakthrough_material_water:2,6
+karla,第六章：炉火的魔女,燃烧的幻影,story:elsa,grief_seed:2;magic_gem:70;breakthrough_material_fire:2,7
+homura_timeline,第七章：无限的轮回,晓美焰的近百次时间线,story:karla,grief_seed:3;magic_gem:100;breakthrough_material_all:5,8
+walpurgisnacht,终章：瓦尔普吉斯之夜,最终决战，希望与绝望的交锋,story:homura_timeline,grief_seed:5;magic_gem:200;breakthrough_material_all:10,9
+post_game,后日谈：见泷原的新早晨,没有魔女的世界，少女们继续前行,story:walpurgisnacht,magic_gem:500;cg_ending_1:1;cg_ending_2:1;cg_ending_3:1,10

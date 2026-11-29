@@ -1,0 +1,17 @@
+id,name,description,image_path,unlock_condition,category
+cg_prologue_1,契约之刻,"丘比在月光下伸出手，圆即将做出改变命运的选择。",res://assets/cg/prologue_1.png,story_flag:prologue_done,Story
+cg_madoka_transform,圆的变身,"粉色光芒包裹娇小的身躯，希望之弓初次显现。",res://assets/cg/madoka_transform.png,story_flag:madoka_transform,Story
+cg_homura_timeline,焰的时间线,"无数沙漏破碎，焰独自站在时间尽头。",res://assets/cg/homura_timeline.png,story_flag:homura_reveal,Story
+cg_mami_tea,麻美的茶会,"阳光洒在茶杯上，麻美难得露出安心的笑容。",res://assets/cg/mami_tea.png,bond_mami:5,Character
+cg_sayaka_kyoko,红蓝对决,"蓝色与红色的轨迹在废弃工厭交织，从敌对到并肩。",res://assets/cg/sayaka_kyoko.png,bond_sayaka:5 AND bond_kyoko:5,Character
+cg_walpurgis_arrival,瓦尔普吉斯降临,"倒置的魔女在风暴中狂笑，城市在尖叫中崩塌。",res://assets/cg/walpurgis_arrival.png,story_flag:walpurgis_phase2,Story
+cg_ultimate_madoka,圆环之理,"粉发长裙的神女张开双臂，净化所有绝望。",res://assets/cg/ultimate_madoka.png,story_flag:ultimate_madoka,Ending
+cg_homura_devil,恶魔焰,"黑紫色羽翼展开，焰重写世界只为圆的微笑。",res://assets/cg/homura_devil.png,story_flag:devil_homura,Ending
+cg_daily_1,见泷原午后,"四人围坐屋顶，便当盒打开的瞬间定格幸福。",res://assets/cg/daily_1.png,bond_madoka:3 AND bond_homura:3 AND bond_mami:3 AND bond_sayaka:3,Daily
+cg_daily_2,魔法少女的睡衣派对,"五人挤在被窝里讲恐怖故事，手电筒光晃动。",res://assets/cg/daily_2.png,event:pajama_party,Daily
+cg_event_halloween,万圣夜的魔法,"圆扮幽灵，焰扮吸血鬼，麻美分发南瓜派。",res://assets/cg/event_halloween.png,event:halloween,Event
+cg_event_christmas,圣夜奇迹,"雪花落在圆的睫毛上，焰递上围巾的瞬间。",res://assets/cg/event_christmas.png,event:christmas,Event
+cg_event_valentine,情人节巧克力,"圆亲手做的歪歪扭扭巧克力，焰珍藏多年。",res://assets/cg/event_valentine.png,event:valentine,Event
+cg_ending_true,真结局·圆环,"两人站在世界尽头，手牵手望向新的黎明。",res://assets/cg/ending_true.png,story_flag:ending_true,Ending
+cg_ending_homura,焰结局·恶魔,"焰独自守护着圆的日常，即使代价是孤独。",res://assets/cg/ending_homura.png,story_flag:ending_homura,Ending
+cg_ending_normal,普通结局·日常,"魔法少女们继续战斗，见泷原的夜空依然平静。",res://assets/cg/ending_normal.png,story_flag:ending_normal,Ending

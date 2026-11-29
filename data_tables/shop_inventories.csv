@@ -1,0 +1,9 @@
+shop_id,shop_name,category,items,refresh_type,refresh_interval_hours,unlock_condition
+shop_grief_seed,丘比的奇迹商店,GriefSeed,"grief_seed:999:1|magic_gem:99:10|hope_fragment:5:50|ultimate_grief_seed:1:500",Manual,,story_flag:met_kyubey
+shop_mitakihara_daily,见泷原日用品店,Daily,"heal_potion_s:10:50|heal_potion_m:5:200|heal_potion_l:2:500|sp_potion_s:10:50|sp_potion_m:5:200|stamina_drink:3:300|study_notes:5:100",Daily,24,
+shop_mami_sweets,麻美的甜点屋,Gift,"cake_strawberry:3:300|cake_chocolate:3:300|macaron_set:5:200|tea_set:2:500|pudding:3:150",Weekly,168,bond_mami:3
+shop_kyoko_food,杏子的零食摊,Gift,"apple:10:20|melon_bread:5:50|meat_bun:5:80|instant_noodles:10:30|grilled_squid:3:200",Daily,24,bond_kyoko:3
+shop_witch_materials,魔女材料商,Material,"grief_seed_fragment:20:20|witch_rose:10:50|witch_cotton:10:50|witch_glass:5:100|witch_clockwork:5:200",Weekly,168,story_flag:first_witch_defeated
+shop_memory,记忆回廊,Memory,"mem_daily_1:1:1000|mem_daily_2:1:1000|mem_event_1:1:2000|mem_event_2:1:2000",Manual,,story_flag:memory_system_unlocked
+shop_event_halloween,万圣节特卖,Event,"pumpkin_cookie:10:50|ghost_candy:20:20|witch_hat:1:5000|vampire_cape:1:8000",Event,,event:halloween
+shop_event_christmas,圣夜市集,Event,"christmas_cake:1:2000|santa_hat:1:3000|reindeer_horn:1:3000|warm_scarf:1:1500",Event,,event:christmas

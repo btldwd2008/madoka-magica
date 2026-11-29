@@ -1,0 +1,29 @@
+id,name,description,category,condition_type,condition_value,rewards,hidden,icon_path
+ach_first_battle,初战告捷,完成第一场战斗,Battle,battle_count,1,"{magic_gem:10}",false,res://assets/ui/ach/ach_first_battle.png
+ach_10_battles,百战百胜,累计完成 10 场战斗,Battle,battle_count,10,"{magic_gem:50}",false,res://assets/ui/ach/ach_10_battles.png
+ach_100_battles,战神,累计完成 100 场战斗,Battle,battle_count,100,"{magic_gem:500, title:战神:1}",false,res://assets/ui/ach/ach_100_battles.png
+ach_first_gacha,初次许愿,进行第一次抽卡,Gacha,gacha_count,1,"{magic_gem:10}",false,res://assets/ui/ach/ach_first_gacha.png
+ach_100_gacha,许愿池常客,累计抽卡 100 次,Gacha,gacha_count,100,"{magic_gem:200}",false,res://assets/ui/ach/ach_100_gacha.png
+ach_first_5star,初获五星,获得第一个 5★ 角色,Gacha,first_5star,1,"{magic_gem:100, title:幸运儿:1}",false,res://assets/ui/ach/ach_first_5star.png
+ach_all_characters,全员集合,收集所有 6 位基础角色,Gacha,collect_characters,6,"{magic_gem:1000, title:魔法少女全员:1}",false,res://assets/ui/ach/ach_all_characters.png
+ach_madoka_max_bond,圆的守护者,圆好感度达到 Lv.10,Bond,bond_level_madoka,10,"{memory:mem_madoka_3:1, cg:cg_daily_1:1}",false,res://assets/ui/ach/ach_madoka_max_bond.png
+ach_homura_max_bond,跨越时空,焰好感度达到 Lv.10,Bond,bond_level_homura,10,"{memory:mem_homura_3:1, cg:cg_daily_1:1}",false,res://assets/ui/ach/ach_homura_max_bond.png
+ach_mami_max_bond,前辈的骄傲,麻美好感度达到 Lv.10,Bond,bond_level_mami,10,"{memory:mem_mami_3:1, cg:cg_mami_tea:1}",false,res://assets/ui/ach/ach_mami_max_bond.png
+ach_sayaka_max_bond,蓝色的正义,沙耶香好感度达到 Lv.10,Bond,bond_level_sayaka,10,"{memory:mem_sayaka_3:1, cg:cg_sayaka_kyoko:1}",false,res://assets/ui/ach/ach_sayaka_max_bond.png
+ach_kyoko_max_bond,红色的旅人,杏子好感度达到 Lv.10,Bond,bond_level_kyoko,10,"{memory:mem_kyoko_3:1, cg:cg_sayaka_kyoko:1}",false,res://assets/ui/ach/ach_kyoko_max_bond.png
+ach_nagisa_max_bond,甜点魔女,渚好感度达到 Lv.10,Bond,bond_level_nagisa,10,"{memory:mem_nagisa_3:1}",false,res://assets/ui/ach/ach_nagisa_max_bond.png
+ach_all_max_bond,羁绊满满,所有角色好感度达到 Lv.10,Bond,all_bond_max,1,"{magic_gem:2000, title:见泷原的守护者:1, cg:cg_ending_true:1}",false,res://assets/ui/ach/ach_all_max_bond.png
+ach_chapter_1,序章·契约,完成序章,Story,chapter_clear,prologue,"{magic_gem:50}",false,res://assets/ui/ach/ach_chapter_1.png
+ach_chapter_10,终章·圆环,完成第 10 章,Story,chapter_clear,chapter_10,"{magic_gem:1000, title:圆环之理:1}",true,res://assets/ui/ach/ach_chapter_10.png
+ach_walpurgis_defeated,击溃瓦尔普吉斯,击败瓦尔普吉斯之夜,Battle,boss_defeat,walpurgis,"{magic_gem:500, cg:cg_walpurgis_arrival:1}",false,res://assets/ui/ach/ach_walpurgis_defeated.png
+ach_all_witches,魔女猎手,击败所有种类的魔女,Battle,witch_types_defeated,7,"{magic_gem:300, title:魔女猎手:1}",false,res://assets/ui/ach/ach_all_witches.png
+ach_level_50,半吊子魔法师,任意角色达到 Lv.50,Growth,character_level,50,"{magic_gem:100}",false,res://assets/ui/ach/ach_level_50.png
+ach_level_80,资深魔法师,任意角色达到 Lv.80,Growth,character_level,80,"{magic_gem:300}",false,res://assets/ui/ach/ach_level_80.png
+ach_max_breakthrough,完全体,任意角色突破至 6 阶,Growth,character_breakthrough,6,"{magic_gem:500, title:完全体:1}",false,res://assets/ui/ach/ach_max_breakthrough.png
+ach_all_memories,记忆收集者,收集所有记忆,Collection,memories_collected,30,"{magic_gem:1000, title:记忆编织者:1}",false,res://assets/ui/ach/ach_all_memories.png
+ach_all_cgs,CG大师,解锁所有 CG,Collection,cgs_unlocked,16,"{magic_gem:2000, title:视觉小说大师:1}",true,res://assets/ui/ach/ach_all_cgs.png
+ach_all_music,音乐鉴赏家,解锁所有 BGM,Collection,music_unlocked,12,"{magic_gem:500}",false,res://assets/ui/ach/ach_all_music.png
+ach_new_game_plus,轮回的旅人,开启新游戏+,System,ng_plus_count,1,"{magic_gem:1000, item:ng_plus_token:1}",false,res://assets/ui/ach/ach_new_game_plus.png
+ach_ng_plus_5,无限轮回,完成 5 周目,System,ng_plus_count,5,"{magic_gem:5000, title:时间旅行者:1}",true,res://assets/ui/ach/ach_ng_plus_5.png
+ach_daily_login_30,坚持的力量,累计登录 30 天,System,login_days,30,"{magic_gem:200}",false,res://assets/ui/ach/ach_daily_login_30.png
+ach_daily_login_365,岁月的见证,累计登录 365 天,System,login_days,365,"{magic_gem:2000, title:见泷原的见证者:1}",false,res://assets/ui/ach/ach_daily_login_365.png

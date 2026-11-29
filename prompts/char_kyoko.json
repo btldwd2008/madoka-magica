@@ -1,0 +1,21 @@
+{
+  "id": "char_kyoko",
+  "type": "character",
+  "character_id": "kyoko",
+  "character_name": "佐仓杏子",
+  "version": 1,
+  "prompts": {
+    "portrait_base": "佐仓杏子, 15 years old, 159cm, athletic, red long hair, ponytail, red eyes, sharp, red magical girl outfit, spear, casual jacket, magical girl, fire element, long spear, phantom spear, food lover, 利己|重义|吃货|长矛|幻影, Mahou Shoujo Madoka Magica, masterpiece, best quality, anime key visual, detailed face, beautiful eyes, red magical girl outfit, spear, casual jacket, standing pose, white background, high resolution",
+    "portrait_broken": "佐仓杏子, 15 years old, 159cm, athletic, red long hair, ponytail, red eyes, sharp, red magical girl outfit, spear, casual jacket, magical girl, fire element, long spear, phantom spear, food lover, 利己|重义|吃货|长矛|幻影, Mahou Shoujo Madoka Magica, battle damaged, torn clothes, dirt, scratches, determined expression, fighting spirit, white background",
+    "portrait_skill1": "佐仓杏子, 15 years old, 159cm, athletic, red long hair, ponytail, red eyes, sharp, red magical girl outfit, spear, casual jacket, magical girl, fire element, long spear, phantom spear, food lover, 利己|重义|吃货|长矛|幻影, Mahou Shoujo Madoka Magica, using skill_spear, magical effect, dynamic pose, glowing #ff4500, white background",
+    "portrait_skill2": "佐仓杏子, 15 years old, 159cm, athletic, red long hair, ponytail, red eyes, sharp, red magical girl outfit, spear, casual jacket, magical girl, fire element, long spear, phantom spear, food lover, 利己|重义|吃货|长矛|幻影, Mahou Shoujo Madoka Magica, using skill_phantom, magical effect, dynamic pose, glowing #ff4500, white background",
+    "portrait_ult": "佐仓杏子, 15 years old, 159cm, athletic, red long hair, ponytail, red eyes, sharp, red magical girl outfit, spear, casual jacket, magical girl, fire element, long spear, phantom spear, food lover, 利己|重义|吃货|长矛|幻影, Mahou Shoujo Madoka Magica, ultimate skill activation, overwhelming magical power, #ff4500 aura, dramatic lighting, white background",
+    "portrait_bond": "佐仓杏子, 15 years old, 159cm, athletic, red long hair, ponytail, red eyes, sharp, red magical girl outfit, spear, casual jacket, magical girl, fire element, long spear, phantom spear, food lover, 利己|重义|吃货|长矛|幻影, Mahou Shoujo Madoka Magica, casual clothes, gentle smile, warm lighting, slice of life atmosphere, white background",
+    "spine_ref_front": "佐仓杏子, 15 years old, 159cm, athletic, red long hair, ponytail, red eyes, sharp, red magical girl outfit, spear, casual jacket, magical girl, fire element, long spear, phantom spear, food lover, 利己|重义|吃货|长矛|幻影, Mahou Shoujo Madoka Magica, character design sheet, front view, T-pose, flat colors, separate layers for head/body/arms/legs, white background",
+    "spine_ref_side": "佐仓杏子, 15 years old, 159cm, athletic, red long hair, ponytail, red eyes, sharp, red magical girl outfit, spear, casual jacket, magical girl, fire element, long spear, phantom spear, food lover, 利己|重义|吃货|长矛|幻影, Mahou Shoujo Madoka Magica, character design sheet, side view, T-pose, flat colors, white background",
+    "spine_ref_back": "佐仓杏子, 15 years old, 159cm, athletic, red long hair, ponytail, red eyes, sharp, red magical girl outfit, spear, casual jacket, magical girl, fire element, long spear, phantom spear, food lover, 利己|重义|吃货|长矛|幻影, Mahou Shoujo Madoka Magica, character design sheet, back view, T-pose, flat colors, white background",
+    "live2d_layers": "佐仓杏子, 15 years old, 159cm, athletic, red long hair, ponytail, red eyes, sharp, red magical girl outfit, spear, casual jacket, magical girl, fire element, long spear, phantom spear, food lover, 利己|重义|吃货|长矛|幻影, Mahou Shoujo Madoka Magica, Live2D ready layer separation: head, face parts (eyes, eyebrows, mouth), hair front/back, body, arms, legs, outfit parts, transparent background",
+    "voice_lines": "# 佐仓杏子 语音台词\n# 音色: zh-CN-YunxiNeural\n# 语速: 1.0, 音调: 1.0\n\n## 战斗通用\natk_1: 别碍事\natk_2: 看招\nskill: 幻影长矛| Rosso Fantasma\nult: 喂，别碍事\nhurt: 痛...浪费粮食...\ndown: 沙耶香...\nwin: 赢了就行\n\n## 日常/羁绊\nhome_1: 苹果真好吃\nhome_2: 喂，那是我的\nhome_3: 只有弱者才谈正义\ngift_like: 讨厌浪费食物的人\ngift_dislike: 我想守护的东西，已经不只苹果了\nbond_max: 850\n\n## 剧情专用（按章节生成）\n"
+  },
+  "created_at": "2024-01-01T00:00:00Z"
+}

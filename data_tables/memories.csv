@@ -1,0 +1,28 @@
+id,name,description,category,icon_path,attribute_text,rarity,unlock_condition
+mem_madoka_1,圆的愿望,"「我不要让任何魔法少女哭泣」——圆的核心愿望，化作力量守护着你。",Character,res://assets/ui/icons/mem_madoka_1.png,"MAG+15, HP+50",3,bond_madoka:3
+mem_madoka_2,圆的丝带,"粉色丝带随风飘舞，象征着不变的羁绊与希望。",Character,res://assets/ui/icons/mem_madoka_2.png,"CRT+5%, HP+100",4,bond_madoka:6
+mem_madoka_3,究极圆香,"概念级的存在，超越因果律的希望之力。",Character,res://assets/ui/icons/mem_madoka_3.png,"MAG+30, CRT+10%, CDMG+20%",5,bond_madoka:10
+mem_homura_1,焰的盾牌,"无数次时间回溯积累的经验，化作守护的屏障。",Character,res://assets/ui/icons/mem_homura_1.png,"DEF+15, SPD+10",3,bond_homura:3
+mem_homura_2,焰的眼镜,"摘下眼镜的那一刻，是下定决心的开始。",Character,res://assets/ui/icons/mem_homura_2.png,"ATK+10, CRT+8%",4,bond_homura:6
+mem_homura_3,恶魔焰,"为了守护圆，即使成为全世界的敌人也在所不惜。",Character,res://assets/ui/icons/mem_homura_3.png,"ATK+25, SPD+15, CRT+10%",5,bond_homura:10
+mem_mami_1,麻美的茶会,"优雅的下午茶时光，治愈孤独的良药。",Character,res://assets/ui/icons/mem_mami_1.png,"HP+80, MDF+10",3,bond_mami:3
+mem_mami_2,提洛的丝带,"金色的丝带编织出无数枪械，守护后辈的誓言。",Character,res://assets/ui/icons/mem_mami_2.png,"ATK+15, CRT+5%",4,bond_mami:6
+mem_mami_3,不倒的学姐,"即使知道真相，依然选择站在最前线的背影。",Character,res://assets/ui/icons/mem_mami_3.png,"ATK+20, DEF+15, HP+150",5,bond_mami:10
+mem_sayaka_1,沙耶香的正义,"为了心爱的人挥剑，哪怕代价是灵魂也无怨无悔。",Character,res://assets/ui/icons/mem_sayaka_1.png,"ATK+12, SPD+8",3,bond_sayaka:3
+mem_sayaka_2,蓝色的奇迹,"治愈与破坏并存，蓝色魔法少女的宿命。",Character,res://assets/ui/icons/mem_sayaka_2.png,"MAG+10, HP+60",4,bond_sayaka:6
+mem_sayaka_3,人鱼魔女,"即使化为魔女，也要守护重要的东西——那个愿望永不熄灭。",Character,res://assets/ui/icons/mem_sayaka_3.png,"ATK+20, MAG+15, SPD+10",5,bond_sayaka:10
+mem_kyoko_1,杏子的苹果,"「吃饱了才有力气战斗」——朴素而真实的生存哲学。",Character,res://assets/ui/icons/mem_kyoko_1.png,"HP+100, DEF+8",3,bond_kyoko:3
+mem_kyoko_2,长矛的舞者,"红色的轨迹划破空气，为了不再失去而战。",Character,res://assets/ui/icons/mem_kyoko_2.png,"ATK+18, CRT+6%",4,bond_kyoko:6
+mem_kyoko_3,不屈的红,"孤独的旅人终于找到归宿，长矛指向的方向是羁绊。",Character,res://assets/ui/icons/mem_kyoko_3.png,"ATK+25, HP+120, SPD+8",5,bond_kyoko:10
+mem_nagisa_1,渚的蛋糕,"奶油与草莓的甜蜜，是苦涩世界中唯一的慰藉。",Character,res://assets/ui/icons/mem_nagisa_1.png,"MDF+15, HP+60",3,bond_nagisa:3
+mem_nagisa_2,芭贝多的诱惑,"吹响号角的时刻，甜点与炸弹共舞。",Character,res://assets/ui/icons/mem_nagisa_2.png,"MAG+12, DEF+10",4,bond_nagisa:6
+mem_nagisa_3,甜点魔女,"即使是魔女，也想分享快乐的味道。",Character,res://assets/ui/icons/mem_nagisa_3.png,"MAG+20, MDF+15, HP+100",5,bond_nagisa:10
+mem_bond_madoka_homura,跨越时空的约定,"无论多少次轮回，我们的羁绊永不断裂。",Bond,res://assets/ui/icons/mem_bond_madoka_homura.png,"全属性+5%, 羁绊经验获取+20%",4,"bond_madoka:5 AND bond_homura:5"
+mem_bond_mami_madoka,前辈与后辈,"「以后也要一起喝茶呢」——温柔的约定。",Bond,res://assets/ui/icons/mem_bond_mami_madoka.png,"HP+100, 受治疗量+15%",4,"bond_mami:5 AND bond_madoka:5"
+mem_bond_sayaka_kyoko,红蓝的羁绊,"从对立到理解，最后并肩作战的伙伴。",Bond,res://assets/ui/icons/mem_bond_sayaka_kyoko.png,"ATK+10%, 暴击伤害+10%",4,"bond_sayaka:5 AND bond_kyoko:5"
+mem_story_walpurgis,瓦尔普吉斯之夜的真相,"见证了最终之战的记忆，刻印着希望与绝望的交织。",Story,res://assets/ui/icons/mem_story_walpurgis.png,"全抗性+10%, 对Boss伤害+15%",5,story_flag:walpurgis_defeated
+mem_story_ultimate_madoka,圆环之理,"成为概念的瞬间，重写了所有魔法少女的命运。",Story,res://assets/ui/icons/mem_story_ultimate_madoka.png,"MAG+50, 所有元素伤害+20%",5,story_flag:ultimate_madoka
+mem_daily_1,见泷原的日常,"平凡的上学路、午餐时光、放学后的闲聊——最珍贵的宝藏。",Daily,res://assets/ui/icons/mem_daily_1.png,"HP+30, 全属性+2%",2,
+mem_daily_2,魔法少女的休息日,"没有战斗的一天，只是普通女孩子的欢笑。",Daily,res://assets/ui/icons/mem_daily_2.png,"SPD+5, 羁绊经验+10%",2,
+mem_event_1,万圣节的恶作剧,"焰穿上南瓜装，圆笑得像个孩子。",Event,res://assets/ui/icons/mem_event_1.png,"全属性+3%",3,event:halloween
+mem_event_2,圣夜的祈愿,"烛光下许下的愿望，一定会传达给某人。",Event,res://assets/ui/icons/mem_event_2.png,"MAG+10, CRT+3%",3,event:christmas

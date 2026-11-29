@@ -1,0 +1,165 @@
+[gd_scene load_steps=3 format=3 uid="//uid://mapscene"]
+
+[ext_resource type="Script" path="res://src/Map/MapScene.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/UI/MapNodeUI.tscn" id="2"]
+[ext_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(0.1, 0.05, 0.08, 0.9)
+border_width_bottom = 2
+border_width_left = 2
+border_width_right = 2
+border_width_top = 2
+border_color = Color(0.8, 0.4, 0.5, 1)
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+
+[node name="MapScene" type="Node2D" layout_mode=3]
+script = ExtResource("1")
+
+[node name="Background" type="TextureRect" parent="." layout_mode=3]
+anchors_preset = 15
+stretch_mode = 2
+
+[node name="MapContainer" type="Node2D" parent="."]
+position = Vector2(540, 960)
+
+[node name="NodePaths" type="Node2D" parent="MapContainer"]
+# 连线由代码绘制
+
+[node name="Nodes" type="Node2D" parent="MapContainer"]
+# 节点实例化在代码中
+
+[node name="PlayerMarker" type="Node2D" parent="MapContainer"]
+position = Vector2(0, 0)
+
+[node name="PlayerSprite" type="AnimatedSprite2D" parent="PlayerMarker"]
+animation = "idle"
+frame = 0
+
+[node name="UILayer" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="TopBar" type="HBoxContainer" parent="UILayer" layout_mode=3]
+anchors_preset = 12
+anchor_left = 0.02
+anchor_right = 0.98
+anchor_top = 0.01
+anchor_bottom = 0.08
+offset_left = 10
+offset_right = -10
+offset_top = 5
+offset_bottom = -5
+theme_override_constants/separation = 15
+
+[node name="MapName" type="Label" parent="TopBar"]
+text = "见泷原市"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 0.9, 0.95, 1)
+theme_override_colors/font_outline_color = Color(0.3, 0.1, 0.2, 1)
+theme_override_constants/outline_size = 2
+
+[node name="APDisplay" type="HBoxContainer" parent="TopBar"]
+theme_override_constants/separation = 5
+alignment = 2
+
+[node name="APLabel" type="Label" parent="APDisplay"]
+text = "行动力:"
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 0.7, 0.3, 1)
+
+[node name="APValue" type="Label" parent="APDisplay"]
+text = "10/10"
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 0.9, 0.4, 1)
+
+[node name="APBar" type="ProgressBar" parent="APDisplay"]
+min_value = 0
+max_value = 10
+value = 10
+size = Vector2(150, 20)
+
+[node name="MinimapBtn" type="Button" parent="TopBar"]
+text = "小地图"
+custom_styles/normal = SubResource("1")
+theme_override_font_sizes/font_size = 16
+custom_minimum_size = Vector2(80, 40)
+
+[node name="BottomBar" type="HBoxContainer" parent="UILayer" layout_mode=3]
+anchors_preset = 15
+anchor_left = 0.02
+anchor_right = 0.98
+anchor_top = 0.88
+anchor_bottom = 0.98
+offset_left = 10
+offset_right = -10
+offset_top = 5
+offset_bottom = -5
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="BtnParty" type="Button" parent="BottomBar"]
+text = "队伍"
+custom_styles/normal = SubResource("1")
+theme_override_font_sizes/font_size = 18
+custom_minimum_size = Vector2(100, 50)
+
+[node name="BtnBag" type="Button" parent="BottomBar"]
+text = "背包"
+custom_styles/normal = SubResource("1")
+theme_override_font_sizes/font_size = 18
+custom_minimum_size = Vector2(100, 50)
+
+[node name="BtnGacha" type="Button" parent="BottomBar"]
+text = "祈愿"
+custom_styles/normal = SubResource("1")
+theme_override_font_sizes/font_size = 18
+custom_minimum_size = Vector2(100, 50)
+
+[node name="BtnMenu" type="Button" parent="BottomBar"]
+text = "菜单"
+custom_styles/normal = SubResource("1")
+theme_override_font_sizes/font_size = 18
+custom_minimum_size = Vector2(100, 50)
+
+[node name="NodeInfoPanel" type="Panel" parent="UILayer" layout_mode=3]
+anchors_preset = 5
+anchor_left = 0.6
+anchor_right = 0.95
+anchor_top = 0.15
+anchor_bottom = 0.55
+offset_left = 0
+offset_right = 0
+offset_top = 0
+offset_bottom = 0
+visible = false
+theme_override_styles/panel = SubResource("1")
+
+[node name="NodeInfoContent" type="VBoxContainer" parent="NodeInfoPanel"]
+theme_override_constants/separation = 10
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_bottom = 15
+
+[node name="NodeName" type="Label" parent="NodeInfoContent"]
+text = "节点名称"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 0.9, 0.95, 1)
+
+[node name="NodeType" type="Label" parent="NodeInfoContent"]
+text = "类型: 战斗"
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.8, 0.8, 0.9, 1)
+
+[node name="NodeDesc" type="Label" parent="NodeInfoContent"]
+text = "节点描述..."
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.7, 0.7, 0.8, 1)
+autowrap_mode = 1
+
+[node name="BtnMove" type="Button" parent="NodeInfoContent"]
+text = "前往 (消耗 1 AP)"
+custom_styles/normal = SubResource("1")
+theme_override_font_sizes/font_size = 18
+custom_minimum_size = Vector2(0, 50)

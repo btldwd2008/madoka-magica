@@ -1,0 +1,195 @@
+[gd_scene load_steps=2 format=3 uid="//uid://mainmenu"]
+
+[ext_resource type="Script" path="res://src/MainMenu/MainMenu.gd" id="1"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(0.1, 0.1, 0.15, 0.9)
+border_width_bottom = 2
+border_width_left = 2
+border_width_right = 2
+border_width_top = 2
+border_color = Color(0.8, 0.4, 0.6, 1)
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2"]
+bg_color = Color(0.2, 0.1, 0.15, 0.9)
+border_width_bottom = 2
+border_width_left = 2
+border_width_right = 2
+border_width_top = 2
+border_color = Color(1, 0.6, 0.3, 1)
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3"]
+bg_color = Color(0.15, 0.15, 0.2, 0.9)
+border_width_bottom = 1
+border_width_left = 1
+border_width_right = 1
+border_width_top = 1
+border_color = Color(0.6, 0.6, 0.7, 1)
+corner_radius_bottom_left = 6
+corner_radius_bottom_right = 6
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+
+[node name="MainMenu" type="Control" layout_mode=3]
+script = ExtResource("1")
+
+[node name="Background" type="TextureRect" parent="." layout_mode=3]
+anchors_preset = 15
+texture = ExtResource("2")
+stretch_mode = 2
+
+[node name="Vignette" type="ColorRect" parent="." layout_mode=3]
+anchors_preset = 15
+color = Color(0, 0, 0, 0.4)
+
+[node name="TitleContainer" type="VBoxContainer" parent="." layout_mode=3]
+anchors_preset = 9
+anchor_left = 0.1
+anchor_right = 0.9
+anchor_top = 0.12
+anchor_bottom = 0.32
+offset_left = 20
+offset_right = -20
+offset_top = 20
+offset_bottom = -20
+alignment = 1
+
+[node name="Title" type="Label" parent="TitleContainer"]
+text = "魔法少女小圆\n单机重制版"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 1
+theme_override_font_sizes/font_size = 48
+theme_override_colors/font_color = Color(1, 0.9, 0.95, 1)
+theme_override_colors/font_outline_color = Color(0.3, 0.1, 0.2, 1)
+theme_override_constants/outline_size = 2
+
+[node name="Subtitle" type="Label" parent="TitleContainer"]
+text = "Madoka Magica Solo - Offline RPG"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.8, 0.6, 0.7, 1)
+
+[node name="MenuButtons" type="VBoxContainer" parent="." layout_mode=3]
+anchors_preset = 9
+anchor_left = 0.25
+anchor_right = 0.75
+anchor_top = 0.4
+anchor_bottom = 0.88
+offset_left = 20
+offset_right = -20
+offset_top = 20
+offset_bottom = -20
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="BtnContinue" type="Button" parent="MenuButtons"]
+text = "继续游戏"
+custom_styles/normal = SubResource("1")
+custom_styles/hover = SubResource("2")
+custom_styles/pressed = SubResource("3")
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 0.9, 0.95, 1)
+
+[node name="BtnNewGame" type="Button" parent="MenuButtons"]
+text = "新游戏"
+custom_styles/normal = SubResource("1")
+custom_styles/hover = SubResource("2")
+custom_styles/pressed = SubResource("3")
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 0.9, 0.95, 1)
+
+[node name="BtnNewGamePlus" type="Button" parent="MenuButtons"]
+text = "新游戏+ (周目继承)"
+custom_styles/normal = SubResource("1")
+custom_styles/hover = SubResource("2")
+custom_styles/pressed = SubResource("3")
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 0.85, 0.9, 1)
+theme_override_colors/font_hover_color = Color(1, 0.95, 1, 1)
+
+[node name="BtnGacha" type="Button" parent="MenuButtons"]
+text = "祈愿 (抽卡)"
+custom_styles/normal = SubResource("1")
+custom_styles/hover = SubResource("2")
+custom_styles/pressed = SubResource("3")
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 0.9, 0.95, 1)
+
+[node name="BtnParty" type="Button" parent="MenuButtons"]
+text = "队伍与养成"
+custom_styles/normal = SubResource("1")
+custom_styles/hover = SubResource("2")
+custom_styles/pressed = SubResource("3")
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 0.9, 0.95, 1)
+
+[node name="BtnBag" type="Button" parent="MenuButtons"]
+text = "背包"
+custom_styles/normal = SubResource("1")
+custom_styles/hover = SubResource("2")
+custom_styles/pressed = SubResource("3")
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 0.9, 0.95, 1)
+
+[node name="BtnAlbum" type="Button" parent="MenuButtons"]
+text = "图鉴与回忆"
+custom_styles/normal = SubResource("1")
+custom_styles/hover = SubResource("2")
+custom_styles/pressed = SubResource("3")
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 0.9, 0.95, 1)
+
+[node name="BtnSettings" type="Button" parent="MenuButtons"]
+text = "设置"
+custom_styles/normal = SubResource("1")
+custom_styles/hover = SubResource("2")
+custom_styles/pressed = SubResource("3")
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 0.9, 0.95, 1)
+
+[node name="VersionLabel" type="Label" parent="." layout_mode=3]
+anchors_preset = 7
+anchor_left = 0.02
+anchor_right = 0.2
+anchor_top = 0.95
+anchor_bottom = 0.99
+offset_left = 10
+offset_right = -10
+offset_top = -30
+offset_bottom = -10
+horizontal_alignment = 0
+text = "v1.0.0 | Godot 4.3 | Offline"
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.6, 0.5, 0.6, 1)
+
+[node name="CreditsLabel" type="Label" parent="." layout_mode=3]
+anchors_preset = 8
+anchor_left = 0.8
+anchor_right = 0.98
+anchor_top = 0.95
+anchor_bottom = 0.99
+offset_left = 10
+offset_right = -10
+offset_top = -30
+offset_bottom = -10
+horizontal_alignment = 2
+text = "原作为 Magia Record / Magia Exedra\n单机重制版 by Solo Dev"
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.5, 0.4, 0.5, 1)
+autowrap_mode = 1

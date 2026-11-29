@@ -1,0 +1,21 @@
+{
+  "id": "char_nagisa",
+  "type": "character",
+  "character_id": "nagisa",
+  "character_name": "百江渚",
+  "version": 1,
+  "prompts": {
+    "portrait_base": "百江渚, 10 years old, 140cm, petite, white short hair, horn clips, brown eyes, innocent, white magical girl dress, cheese motifs, trumpet, magical girl, curse element, cheese trumpet, bite attacks, 天真|奶酪|依赖|魔女化身|喇叭, Mahou Shoujo Madoka Magica, masterpiece, best quality, anime key visual, detailed face, beautiful eyes, white magical girl dress, cheese motifs, trumpet, standing pose, white background, high resolution",
+    "portrait_broken": "百江渚, 10 years old, 140cm, petite, white short hair, horn clips, brown eyes, innocent, white magical girl dress, cheese motifs, trumpet, magical girl, curse element, cheese trumpet, bite attacks, 天真|奶酪|依赖|魔女化身|喇叭, Mahou Shoujo Madoka Magica, battle damaged, torn clothes, dirt, scratches, determined expression, fighting spirit, white background",
+    "portrait_skill1": "百江渚, 10 years old, 140cm, petite, white short hair, horn clips, brown eyes, innocent, white magical girl dress, cheese motifs, trumpet, magical girl, curse element, cheese trumpet, bite attacks, 天真|奶酪|依赖|魔女化身|喇叭, Mahou Shoujo Madoka Magica, using skill_cheese, magical effect, dynamic pose, glowing #ff69b4, white background",
+    "portrait_skill2": "百江渚, 10 years old, 140cm, petite, white short hair, horn clips, brown eyes, innocent, white magical girl dress, cheese motifs, trumpet, magical girl, curse element, cheese trumpet, bite attacks, 天真|奶酪|依赖|魔女化身|喇叭, Mahou Shoujo Madoka Magica, using skill_trumpet, magical effect, dynamic pose, glowing #ff69b4, white background",
+    "portrait_ult": "百江渚, 10 years old, 140cm, petite, white short hair, horn clips, brown eyes, innocent, white magical girl dress, cheese motifs, trumpet, magical girl, curse element, cheese trumpet, bite attacks, 天真|奶酪|依赖|魔女化身|喇叭, Mahou Shoujo Madoka Magica, ultimate skill activation, overwhelming magical power, #ff69b4 aura, dramatic lighting, white background",
+    "portrait_bond": "百江渚, 10 years old, 140cm, petite, white short hair, horn clips, brown eyes, innocent, white magical girl dress, cheese motifs, trumpet, magical girl, curse element, cheese trumpet, bite attacks, 天真|奶酪|依赖|魔女化身|喇叭, Mahou Shoujo Madoka Magica, casual clothes, gentle smile, warm lighting, slice of life atmosphere, white background",
+    "spine_ref_front": "百江渚, 10 years old, 140cm, petite, white short hair, horn clips, brown eyes, innocent, white magical girl dress, cheese motifs, trumpet, magical girl, curse element, cheese trumpet, bite attacks, 天真|奶酪|依赖|魔女化身|喇叭, Mahou Shoujo Madoka Magica, character design sheet, front view, T-pose, flat colors, separate layers for head/body/arms/legs, white background",
+    "spine_ref_side": "百江渚, 10 years old, 140cm, petite, white short hair, horn clips, brown eyes, innocent, white magical girl dress, cheese motifs, trumpet, magical girl, curse element, cheese trumpet, bite attacks, 天真|奶酪|依赖|魔女化身|喇叭, Mahou Shoujo Madoka Magica, character design sheet, side view, T-pose, flat colors, white background",
+    "spine_ref_back": "百江渚, 10 years old, 140cm, petite, white short hair, horn clips, brown eyes, innocent, white magical girl dress, cheese motifs, trumpet, magical girl, curse element, cheese trumpet, bite attacks, 天真|奶酪|依赖|魔女化身|喇叭, Mahou Shoujo Madoka Magica, character design sheet, back view, T-pose, flat colors, white background",
+    "live2d_layers": "百江渚, 10 years old, 140cm, petite, white short hair, horn clips, brown eyes, innocent, white magical girl dress, cheese motifs, trumpet, magical girl, curse element, cheese trumpet, bite attacks, 天真|奶酪|依赖|魔女化身|喇叭, Mahou Shoujo Madoka Magica, Live2D ready layer separation: head, face parts (eyes, eyebrows, mouth), hair front/back, body, arms, legs, outfit parts, transparent background",
+    "voice_lines": "# 百江渚 语音台词\n# 音色: zh-CN-XiaoxiaoNeural\n# 语速: 1.2, 音调: 1.15\n\n## 战斗通用\natk_1: 奶酪～\natk_2: 贝贝会保护麻美的\nskill: 奶酪风暴|贝贝的喇叭\nult: 渚不要...\nhurt: 麻美...救救渚...\ndown: 奶酪获胜\nwin: 奶酪奶酪～|麻美麻美～|不喜欢苦的\n\n## 日常/羁绊\nhome_1: 奶酪！\nhome_2: ...\nhome_3: ...\ngift_like: 麻美，永远在一起\ngift_dislike: 650\nbond_max: 60\n\n## 剧情专用（按章节生成）\n"
+  },
+  "created_at": "2024-01-01T00:00:00Z"
+}

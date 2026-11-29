@@ -1,0 +1,14 @@
+{
+  "id": "enemy_familiar_pyotr_elite",
+  "type": "enemy",
+  "character_id": "familiar_pyotr_elite",
+  "character_name": "皮奥特尔·精英",
+  "version": 1,
+  "prompts": {
+    "portrait_base": "皮奥特尔·精英, Familiar, Small, red feathers, glowing eyes, fire,none element, Mahou Shoujo Madoka Magica, witch familiar / magical beast, dark fantasy, grotesque, 800, bestiary illustration, white background, detailed texture",
+    "portrait_broken": "皮奥特尔·精英, Familiar, Small, red feathers, glowing eyes, fire,none element, Mahou Shoujo Madoka Magica, witch familiar / magical beast, dark fantasy, grotesque, 800, defeated, crumbling, magical energy leaking, white background",
+    "spine_ref_front": "皮奥特尔·精英, Familiar, Small, red feathers, glowing eyes, fire,none element, Mahou Shoujo Madoka Magica, witch familiar / magical beast, dark fantasy, grotesque, 800, front view, T-pose, separate parts for animation, white background",
+    "spine_ref_side": "皮奥特尔·精英, Familiar, Small, red feathers, glowing eyes, fire,none element, Mahou Shoujo Madoka Magica, witch familiar / magical beast, dark fantasy, grotesque, 800, side view, T-pose, white background"
+  },
+  "created_at": "2024-01-01T00:00:00Z"
+}
