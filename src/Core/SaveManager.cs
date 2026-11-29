@@ -290,6 +290,7 @@ public partial class SaveManager : Node
     public int GetStoryFlag(string key) => CurrentSave?.StoryFlags.GetValueOrDefault(key) ?? 0;
     public void SetStoryFlag(string key, int value) { if (CurrentSave != null) CurrentSave.StoryFlags[key] = value; }
     public void IncrementStoryFlag(string key) { if (CurrentSave != null) CurrentSave.StoryFlags[key] = GetStoryFlag(key) + 1; }
+    public void DecrementStoryFlag(string key) { if (CurrentSave != null) CurrentSave.StoryFlags[key] = GetStoryFlag(key) - 1; }
     
     public float GetRelationship(string characterId) => CurrentSave?.RelationshipValues.GetValueOrDefault(characterId) ?? 0f;
     public void ModifyRelationship(string characterId, float delta) 

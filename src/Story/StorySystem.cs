@@ -93,7 +93,8 @@ public partial class StorySystem : Node
         // 处理场景标记
         foreach (var kv in scene.Flags)
         {
-            SetFlag(kv.Key, kv.Value);
+            if (bool.TryParse(kv.Value, out var flagValue))
+                SetFlag(kv.Key, flagValue);
         }
         
         OnSceneChange?.Invoke(sceneId);
@@ -188,7 +189,16 @@ public partial class StorySystem : Node
         // 应用标记变更
         foreach (var kv in choice.FlagChanges)
         {
-            IncrementFlag(kv.Key, kv.Value);
+            if (kv.Value > 0)
+            {
+                for (int i = 0; i < kv.Value; i++)
+                    SaveManager.Instance.IncrementStoryFlag(kv.Key);
+            }
+            else if (kv.Value < 0)
+            {
+                for (int i = 0; i < -kv.Value; i++)
+                    SaveManager.Instance.DecrementStoryFlag(kv.Key);
+            }
         }
         
         // 应用好感度变更
@@ -392,7 +402,8 @@ public partial class StorySystem : Node
     
     // ===== 标记/变量系统 =====
     
-    public bool GetFlag(string key) => SaveManager.Instance.GetFlag<bool>(key);
+    public T GetFlag<T>(string key, T defaultValue = default) => SaveManager.Instance.GetFlag(key, defaultValue);
+    public bool GetFlag(string key) => GetFlag<bool>(key);
     public void SetFlag(string key, bool value) => SaveManager.Instance.SetFlag(key, value);
     public int GetStoryFlag(string key) => SaveManager.Instance.GetStoryFlag(key);
     public void SetStoryFlag(string key, int value) => SaveManager.Instance.SetStoryFlag(key, value);
@@ -410,12 +421,12 @@ public partial class StorySystem : Node
             if (trimmed.StartsWith("flag:"))
             {
                 var key = trimmed.Substring(5);
-                if (!GetFlag<bool>(key)) return false;
+                if (!GetFlag(key)) return false;
             }
             else if (trimmed.StartsWith("flag!"))
             {
                 var key = trimmed.Substring(6);
-                if (GetFlag<bool>(key)) return false;
+                if (GetFlag(key)) return false;
             }
             else if (trimmed.StartsWith("level:"))
             {
