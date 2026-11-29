@@ -7,7 +7,7 @@ class_name MapNodeUI
 @onready var type_indicator: Label = %TypeIndicator
 @onready var completion_mark: TextureRect = %CompletionMark
 
-var node_data: Dictionary = null
+var node_data: Dictionary
 
 func setup(node: Dictionary):
 	node_data = node

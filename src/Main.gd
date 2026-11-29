@@ -3,20 +3,20 @@
 
 extends Node
 
-# 自动加载单例引用
-@onready var Game = get_node("/root/Game")
-@onready var Config = get_node("/root/Config")
-@onready var EventBus = get_node("/root/EventBus")
-@onready var AudioManager = get_node("/root/AudioManager")
-@onready var SaveManager = get_node("/root/SaveManager")
-@onready var LLMManager = get_node("/root/LLMManager")
-@onready var AssetManager = get_node("/root/AssetManager")
-@onready var GameData = get_node("/root/GameData")
-@onready var BattleSystem = get_node("/root/BattleSystem")
-@onready var MapSystem = get_node("/root/MapSystem")
-@onready var StorySystem = get_node("/root/StorySystem")
-@onready var GrowthSystem = get_node("/root/GrowthSystem")
-@onready var GachaSystem = get_node("/root/GachaSystem")
+# 自动加载单例引用 (GlobalClass autoloads)
+@onready var Game: Game = Game
+@onready var Config: Config = Config
+@onready var EventBus: EventBus = EventBus
+@onready var AudioManager: AudioManager = AudioManager
+@onready var SaveManager: SaveManager = SaveManager
+@onready var LLMManager: LLMManager = LLMManager
+@onready var AssetManager: AssetManager = AssetManager
+@onready var GameData: GameData = GameData
+@onready var BattleSystem: BattleSystem = BattleSystem
+@onready var MapSystem: MapSystem = MapSystem
+@onready var StorySystem: StorySystem = StorySystem
+@onready var GrowthSystem: GrowthSystem = GrowthSystem
+@onready var GachaSystem: GachaSystem = GachaSystem
 
 # 场景实例引用
 @onready var main_menu = %MainMenu

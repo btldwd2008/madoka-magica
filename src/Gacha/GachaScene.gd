@@ -2,10 +2,10 @@ extends Control
 
 class_name GachaScene
 
-@onready var Game = get_node("/root/Game")
-@onready var GachaSystem = get_node("/root/GachaSystem")
-@onready var GameData = get_node("/root/GameData")
-@onready var AudioManager = get_node("/root/AudioManager")
+@onready var Game: Game = Game
+@onready var GachaSystem: GachaSystem = GachaSystem
+@onready var GameData: GameData = GameData
+@onready var AudioManager: AudioManager = AudioManager
 
 @onready var gem_count: Label = %GemCount
 @onready var ticket_count: Label = %TicketCount
@@ -52,7 +52,7 @@ func _ready():
 	_refresh_pool_info()
 
 func _refresh_currency():
-	var save = get_node("/root/SaveManager").CurrentSave
+	var save = SaveManager.CurrentSave
 	if save:
 		gem_count.text = str(save.Currencies.get("magic_gem", 0))
 		ticket_count.text = str(save.Items.get("gacha_ticket", 0))
@@ -108,7 +108,7 @@ func _execute_pull(count: int):
 	if count == 10:
 		cost = pool.TenCost
 	
-	var save = get_node("/root/SaveManager").CurrentSave
+	var save = SaveManager.CurrentSave
 	if save.Currencies.get("magic_gem", 0) < cost:
 		_show_toast("魔力宝石不足")
 		return

@@ -43,7 +43,7 @@ func update_continue_button():
 
 func format_time(seconds: float) -> String:
     var hours = int(seconds / 3600)
-    var minutes = int((seconds % 3600) / 60)
+    var minutes = int(fmod(seconds, 3600.0) / 60.0)
     return "%d:%02d" % [hours, minutes]
 
 func _on_continue_pressed():

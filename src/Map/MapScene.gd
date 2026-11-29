@@ -2,10 +2,10 @@ extends Node2D
 
 class_name MapScene
 
-@onready var Game = get_node("/root/Game")
-@onready var MapSystem = get_node("/root/MapSystem")
-@onready var AudioManager = get_node("/root/AudioManager")
-@onready var EventBus = get_node("/root/EventBus")
+@onready var Game: Game = Game
+@onready var MapSystem: MapSystem = MapSystem
+@onready var AudioManager: AudioManager = AudioManager
+@onready var EventBus: EventBus = EventBus
 
 @onready var background: TextureRect = %Background
 @onready var node_paths: Node2D = %NodePaths
@@ -72,8 +72,7 @@ func _build_map_nodes():
 	node_instances.clear()
 	connection_lines.clear()
 	
-	var game_data = get_node("/root/GameData")
-	var map_nodes = game_data.GetMapNodes(current_map_id)
+	var map_nodes = GameData.GetMapNodes(current_map_id)
 	
 	for node_data in map_nodes:
 		var ui = _create_node_ui(node_data)
@@ -170,7 +169,8 @@ func _on_move_pressed():
 
 func _get_selected_node() -> Dictionary:
 	# 这里简化：实际应该记录当前选中的节点
-	for node_id, info in node_instances:
+	for node_id in node_instances:
+		var info = node_instances[node_id]
 		if info["ui"].modulate.r > 1.0:
 			return info["data"]
 	return null
@@ -239,7 +239,7 @@ func _show_reward_popup(reward_data: Dictionary):
 	if reward_data.Exp > 0: texts.append("经验 +%d" % reward_data.Exp)
 	if reward_data.Gold > 0: texts.append("金币 +%d" % reward_data.Gold)
 	for item_id, count in reward_data.Items:
-		var item = get_node("/root/GameData").GetItem(item_id)
+		var item = GameData.GetItem(item_id)
 		texts.append("%s x%d" % [item.Name if item else item_id, count])
 	
 	if texts.size() > 0:

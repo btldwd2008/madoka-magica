@@ -2,10 +2,10 @@ extends Control
 
 class_name PartyScene
 
-@onready var Game = get_node("/root/Game")
-@onready var GrowthSystem = get_node("/root/GrowthSystem")
-@onready var GameData = get_node("/root/GameData")
-@onready var AudioManager = get_node("/root/AudioManager")
+@onready var Game: Game = Game
+@onready var GrowthSystem: GrowthSystem = GrowthSystem
+@onready var GameData: GameData = GameData
+@onready var AudioManager: AudioManager = AudioManager
 
 @onready var party_slots: GridContainer = %PartySlots
 @onready var support_slot: Panel = %SupportSlot

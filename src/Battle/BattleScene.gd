@@ -3,10 +3,10 @@ extends Node2D
 class_name BattleScene
 
 # 单例引用
-@onready var Game = get_node("/root/Game")
-@onready var BattleSystem = get_node("/root/BattleSystem")
-@onready var AudioManager = get_node("/root/AudioManager")
-@onready var EventBus = get_node("/root/EventBus")
+@onready var Game: Game = Game
+@onready var BattleSystem: BattleSystem = BattleSystem
+@onready var AudioManager: AudioManager = AudioManager
+@onready var EventBus: EventBus = EventBus
 
 # UI 节点
 @onready var background: Sprite2D = %Background
@@ -69,7 +69,7 @@ func _on_battle_start():
 
 func _setup_background():
 	var bg_path = current_battle.get("enemy_group_id", "")
-	var group = get_node("/root/GameData").GetEnemyGroup(bg_path)
+	var group = GameData.GetEnemyGroup(bg_path)
 	if group and group.BattleBackground:
 		background.texture = load(group.BattleBackground)
 		# 播放 BGM
@@ -164,7 +164,7 @@ func _update_skill_cards():
 	
 	# 创建技能卡牌
 	for skill_inst in acting_unit.Skills:
-		var skill_data = get_node("/root/GameData").GetSkill(skill_inst.SkillId)
+		var skill_data = GameData.GetSkill(skill_inst.SkillId)
 		if not skill_data:
 			continue
 		
@@ -183,7 +183,7 @@ func _update_skill_cards():
 	
 	# 更新奥义按钮
 	if acting_unit.Ultimate:
-		var ult_data = get_node("/root/GameData").GetSkill(acting_unit.Ultimate.SkillId)
+		var ult_data = GameData.GetSkill(acting_unit.Ultimate.SkillId)
 		btn_ultimate.disabled = (current_battle.PlayerEnergy[acting_unit.UnitId] < 100)
 		ultimate_gauge.value = current_battle.PlayerEnergy[acting_unit.UnitId]
 		btn_ultimate.text = "奥义: %s" % ult_data.Name if ult_data else "奥义"
@@ -293,7 +293,7 @@ func _show_rewards(rewards: Dictionary):
 	if rewards.Gold > 0:
 		_add_reward_item("金币: %d" % rewards.Gold)
 	for item_id, count in rewards.Items:
-		var item = get_node("/root/GameData").GetItem(item_id)
+		var item = GameData.GetItem(item_id)
 		_add_reward_item("%s x%d" % [item.Name if item else item_id, count])
 
 func _add_reward_item(text: String):
@@ -320,7 +320,7 @@ func _on_skill_card_pressed(skill_inst: Dictionary, skill_data: Dictionary):
 func _on_ultimate_pressed():
 	var acting_unit = current_battle.ActionOrder[BattleSystem.CurrentActionIndex]
 	if acting_unit.Ultimate and current_battle.PlayerEnergy[acting_unit.UnitId] >= 100:
-		var ult_data = get_node("/root/GameData").GetSkill(acting_unit.Ultimate.SkillId)
+		var ult_data = GameData.GetSkill(acting_unit.Ultimate.SkillId)
 		selected_skill = {"inst": acting_unit.Ultimate, "data": ult_data}
 		_start_target_selection(ult_data)
 

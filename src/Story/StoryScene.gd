@@ -2,10 +2,10 @@ extends Node2D
 
 class_name StoryScene
 
-@onready var Game = get_node("/root/Game")
-@onready var StorySystem = get_node("/root/StorySystem")
-@onready var AudioManager = get_node("/root/AudioManager")
-@onready var EventBus = get_node("/root/EventBus")
+@onready var Game: Game = Game
+@onready var StorySystem: StorySystem = StorySystem
+@onready var AudioManager: AudioManager = AudioManager
+@onready var EventBus: EventBus = EventBus
 
 @onready var background: TextureRect = %Background
 @onready var dialogue_box: Panel = %DialogueBox
@@ -80,7 +80,7 @@ func _on_dialogue(dialogue: Dictionary):
 		speaker_name.visible = true
 		speaker_name.theme_override_colors["font_color"] = Color(0.7, 0.8, 1, 1)
 	else:
-		var char_data = get_node("/root/GameData").GetCharacter(speaker_id)
+		var char_data = GameData.GetCharacter(speaker_id)
 		speaker_name.text = char_data.Name if char_data else speaker_id
 		speaker_name.visible = true
 		speaker_name.theme_override_colors["font_color"] = _get_character_color(speaker_id)
