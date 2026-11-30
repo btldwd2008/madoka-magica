@@ -13,7 +13,7 @@ class_name PartyScene
 @onready var tabs: TabContainer = %Tabs
 @onready var btn_back: Button = %BtnBack
 
-var selected_unit: Dictionary = null
+var selected_unit: Dictionary
 var slot_instances: Array = []
 
 func _ready():

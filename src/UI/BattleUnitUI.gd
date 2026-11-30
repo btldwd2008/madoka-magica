@@ -9,7 +9,7 @@ class_name BattleUnitUI
 @onready var sp_bar: ProgressBar = %SPBar
 @onready var buff_container: HBoxContainer = %BuffContainer
 
-var unit_data: Dictionary = null
+var unit_data: Dictionary
 var is_player: bool = true
 
 func setup(unit: Dictionary, player: bool):

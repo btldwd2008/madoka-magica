@@ -8,7 +8,7 @@ class_name GachaResultCard
 @onready var stars_container: HBoxContainer = %StarsContainer
 @onready var new_tag: Label = %NewTag
 
-var result_data: Dictionary = null
+var result_data: Dictionary
 
 func setup(result: Dictionary):
 	result_data = result
@@ -23,7 +23,10 @@ func setup(result: Dictionary):
 	
 	var sb = get_theme_stylebox("panel")
 	sb.border_color = border_color
-	sb.border_width = 3
+	sb.border_width_left = 3
+	sb.border_width_top = 3
+	sb.border_width_right = 3
+	sb.border_width_bottom = 3
 	
 	# 光效颜色
 	rarity_glow.color = Color(border_color.r, border_color.g, border_color.b, 0.3)

@@ -2,10 +2,10 @@ extends Node2D
 
 class_name StoryScene
 
-@onready var Game: Game = Game
-@onready var StorySystem: StorySystem = StorySystem
-@onready var AudioManager: AudioManager = AudioManager
-@onready var EventBus: EventBus = EventBus
+@onready var Game = get_node("/root/Game")
+@onready var StorySystem = get_node("/root/StorySystem")
+@onready var AudioManager = get_node("/root/AudioManager")
+@onready var EventBus = get_node("/root/EventBus")
 
 @onready var background: TextureRect = %Background
 @onready var dialogue_box: Panel = %DialogueBox
@@ -202,7 +202,7 @@ func _on_llm_complete(character_id: String, full_text: String):
 	llm_input.editable = true
 
 func _on_llm_send():
-	var text = llm_input.text.strip()
+	var text = llm_input.text.strip_edges()
 	if text == "":
 		return
 	

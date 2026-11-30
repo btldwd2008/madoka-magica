@@ -2,22 +2,22 @@ extends Button
 
 class_name SkillCard
 
-@onready var icon: TextureRect = %Icon
+@onready var skill_icon: TextureRect = %Icon
 @onready var name_label: Label = %NameLabel
 @onready var cost_label: Label = %CostLabel
 @onready var type_label: Label = %TypeLabel
 @onready var target_label: Label = %TargetLabel
 @onready var level_label: Label = %LevelLabel
 
-var skill_data: Dictionary = null
-var skill_inst: Dictionary = null
+var skill_data: Dictionary
+var skill_inst: Dictionary
 
 func setup(skill_inst_data: Dictionary, skill_def: Dictionary):
 	skill_inst = skill_inst_data
 	skill_data = skill_def
 	
 	if skill_data.IconPath:
-		icon.texture = load(skill_data.IconPath)
+		skill_icon.texture = load(skill_data.IconPath)
 	
 	name_label.text = skill_data.Name
 	cost_label.text = "SP %d" % skill_data.Cost

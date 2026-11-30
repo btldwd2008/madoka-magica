@@ -3,10 +3,10 @@ extends Node2D
 class_name BattleScene
 
 # 单例引用
-@onready var Game: Game = Game
-@onready var BattleSystem: BattleSystem = BattleSystem
-@onready var AudioManager: AudioManager = AudioManager
-@onready var EventBus: EventBus = EventBus
+@onready var Game = get_node("/root/Game")
+@onready var BattleSystem = get_node("/root/BattleSystem")
+@onready var AudioManager = get_node("/root/AudioManager")
+@onready var EventBus = get_node("/root/EventBus")
 
 # UI 节点
 @onready var background: Sprite2D = %Background
@@ -30,7 +30,7 @@ class_name BattleScene
 
 # 状态
 var current_battle: Dictionary = {}
-var selected_skill: Dictionary = null
+var selected_skill: Dictionary
 var selecting_target: bool = false
 var selected_targets: Array = []
 var skill_card_instances: Array = []
