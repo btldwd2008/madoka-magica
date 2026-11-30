@@ -79,6 +79,7 @@ jobs:
           channel: stable
           dotnet: true
           cache: true
+          export_templates: android_debug,android_release
 
       # ===== Configure Android environment =====
       - name: Configure Android environment
