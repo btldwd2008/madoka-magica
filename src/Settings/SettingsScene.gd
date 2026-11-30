@@ -129,7 +129,7 @@ func _init_options():
 func load_settings():
     var config = Config.Instance
     
-    language_option.select(config.Language == "zh_CN" ? 0 : config.Language == "zh_TW" ? 1 : config.Language == "en" ? 2 : 3)
+    language_option.select(0 if config.Language == "zh_CN" else 1 if config.Language == "zh_TW" else 2 if config.Language == "en" else 3)
     text_speed_slider.value = config.TextSpeed
     text_speed_value.text = "%.2f 秒/字" % config.TextSpeed
     auto_play_slider.value = config.AutoPlayDelay
@@ -172,7 +172,7 @@ func load_settings():
 func save_settings():
     var config = Config.Instance
     
-    config.Language = language_option.get_selected_id() == 0 ? "zh_CN" : language_option.get_selected_id() == 1 ? "zh_TW" : language_option.get_selected_id() == 2 ? "en" : "ja"
+    config.Language = "zh_CN" if language_option.get_selected_id() == 0 else "zh_TW" if language_option.get_selected_id() == 1 else "en" if language_option.get_selected_id() == 2 else "ja"
     config.TextSpeed = text_speed_slider.value
     config.AutoPlayDelay = auto_play_slider.value
     config.SkipReadText = skip_read_check.button_pressed

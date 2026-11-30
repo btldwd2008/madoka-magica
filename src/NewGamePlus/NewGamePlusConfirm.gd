@@ -77,9 +77,9 @@ func start_new_game_plus(old_save):
             new_save.UnlockedCharacters.add(char_id)
     
     # 设置为当前存档并保存
-    save_manager.CurrentSave = new_save
-    save_manager.SaveSlot(new_slot)
-    save_manager.SaveGlobalAsync()
+    SaveManager.CurrentSave = new_save
+    SaveManager.SaveSlot(new_slot)
+    SaveManager.SaveGlobalAsync()
     
     # 重新初始化 GrowthSystem
     GrowthSystem.Instance.LoadAllFromSave()
