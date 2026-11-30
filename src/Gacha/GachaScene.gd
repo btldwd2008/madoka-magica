@@ -131,7 +131,8 @@ func _execute_pull(count: int):
 async func _play_pull_animation(results: Array):
 	var delay_per_card = 0.3
 	
-	for i, result in enumerate(results):
+	for i in range(results.size()):
+		var result = results[i]
 		if not is_animating:
 			break
 		

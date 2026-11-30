@@ -6,17 +6,17 @@ var item_id: String
 var item_data: Dictionary
 var count: int
 
-@onready var icon = TextureRect.new()
+@onready var item_icon = TextureRect.new()
 @onready var count_label = Label.new()
 
 func _init():
-    add_child(icon)
+    add_child(item_icon)
     add_child(count_label)
     
-    icon.custom_minimum_size = Vector2(80, 80)
-    icon.stretch_mode = TextureRect.StretchMode.KEEP_ASPECT_CENTERED
-    icon.anchors_preset = Control.PRESET_CENTER
-    icon.anchor_bottom = 0.6
+    item_icon.custom_minimum_size = Vector2(80, 80)
+    item_icon.stretch_mode = 2
+    item_icon.anchors_preset = Control.PRESET_CENTER
+    item_icon.anchor_bottom = 0.6
     
     count_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
     count_label.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
@@ -34,7 +34,7 @@ func setup(id: String, data: Dictionary, cnt: int):
     count = cnt
     
     if data.IconPath != "":
-        icon.texture = load(data.IconPath)
+        item_icon.texture = load(data.IconPath)
     
     if count > 1:
         count_label.text = "x%d" % count

@@ -105,7 +105,8 @@ func _select_slot(slot_index: int):
 	var char_id = slot.meta["char_id"]
 	
 	# 高亮选中
-	for i, s in enumerate(slot_instances):
+	for i in range(slot_instances.size()):
+		var s = slot_instances[i]
 		s.modulate = Color(1, 1, 1, 1) if i == slot_index else Color(0.8, 0.8, 0.8, 1)
 	
 	if char_id:

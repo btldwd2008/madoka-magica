@@ -13,7 +13,7 @@ func _on_cancel_pressed():
     queue_free()
 
 func _on_confirm_pressed():
-    var save_manager = SaveManager.Instance
+    var save_manager: SaveManager = SaveManager
     var current_save = save_manager.CurrentSave
     
     if not current_save:
@@ -24,8 +24,8 @@ func _on_confirm_pressed():
     start_new_game_plus(current_save)
     queue_free()
 
-func start_new_game_plus(old_save: SaveData):
-    var global = save_manager.GlobalData
+func start_new_game_plus(old_save):
+    var global = SaveManager.GlobalData
     
     # 计算继承物品
     var inherited_items = {}
@@ -36,13 +36,13 @@ func start_new_game_plus(old_save: SaveData):
     
     # 创建新存档
     var new_slot = old_save.Slot
-    var new_save = SaveData.new()
-    new_save.Slot = new_slot
-    new_save.Timestamp = DateTime.now().to_string()
-    new_save.CurrentChapter = "prologue"
-    new_save.CurrentMapNode = "node_start"
-    new_save.PlayTimeSeconds = 0
-    new_save.NewGamePlusCount = old_save.NewGamePlusCount + 1
+    var new_save = {}
+    new_save["Slot"] = new_slot
+    new_save["Timestamp"] = Time.get_unix_time_from_system()
+    new_save["CurrentChapter"] = "prologue"
+    new_save["CurrentMapNode"] = "node_start"
+    new_save["PlayTimeSeconds"] = 0
+    new_save["NewGamePlusCount"] = old_save.NewGamePlusCount + 1
     
     # 继承角色数据
     for char_id in old_save.Characters:

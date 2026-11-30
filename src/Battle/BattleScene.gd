@@ -208,7 +208,8 @@ func _update_ui():
 	_update_unit_hp()
 
 func _update_unit_hp():
-	for unit_id, ui_data in unit_ui_instances:
+	for unit_id in unit_ui_instances:
+		var ui_data = unit_ui_instances[unit_id]
 		var unit = _find_unit_by_id(unit_id)
 		if unit:
 			ui_data["hp_bar"].max_value = unit.MaxHP
@@ -382,7 +383,8 @@ func _on_target_gui_input(event: InputEvent, skill_data: Dictionary):
 	
 	# 检查点击了哪个单位
 	var mouse_pos = target_selector.get_global_mouse_position()
-	for unit_id, ui_data in unit_ui_instances:
+	for unit_id in unit_ui_instances:
+		var ui_data = unit_ui_instances[unit_id]
 		var panel = ui_data["panel"]
 		if panel.get_global_rect().has_point(mouse_pos):
 			_select_target(unit_id, skill_data)
@@ -405,7 +407,8 @@ func _confirm_targets(skill_data: Dictionary):
 	target_selector.gui_input.disconnect(_on_target_gui_input)
 	
 	# 恢复高亮
-	for unit_id, ui_data in unit_ui_instances:
+	for unit_id in unit_ui_instances:
+		var ui_data = unit_ui_instances[unit_id]
 		var unit = _find_unit_by_id(unit_id)
 		ui_data["panel"].modulate = Color(1, 1, 1, 1) if unit.IsAlive else Color(0.5, 0.5, 0.5, 0.7)
 	

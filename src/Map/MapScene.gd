@@ -197,7 +197,8 @@ func _update_node_visuals():
 	var available = MapSystem.GetAvailableNodes()
 	var visited = MapSystem.GetVisitedNodes()
 	
-	for node_id, info in node_instances:
+	for node_id in node_instances:
+		var info = node_instances[node_id]
 		var ui = info["ui"]
 		var data = info["data"]
 		
@@ -277,7 +278,8 @@ func _draw():
 	draw_connection_lines()
 
 func draw_connection_lines():
-	for node_id, info in node_instances:
+	for node_id in node_instances:
+		var info = node_instances[node_id]
 		var data = info["data"]
 		var start_pos = info["ui"].position
 		
