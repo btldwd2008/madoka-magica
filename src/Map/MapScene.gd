@@ -81,7 +81,7 @@ func _build_map_nodes():
 		node_instances[node_data.Id] = {"ui": ui, "data": node_data}
 	
 	# 绘制连线（在 _draw 中处理）
-	update()
+	# update() 调用移除 - Node2D.update() 不影响 _draw
 
 func _create_node_ui(node_data: Dictionary) -> Control:
 	var panel = Panel.new()
@@ -115,11 +115,9 @@ func _create_node_ui(node_data: Dictionary) -> Control:
 	
 	return panel
 
-func _get_default_icon(node_type: int) -> Texture2D:
+func _get_default_icon(node_type: int):
 	# 返回默认图标，实际应该加载资源
-	return null
-
-func _on_node_gui_input(node_id: String, event: InputEvent):
+	return Texture2D.new()
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		_on_node_clicked(node_id)
 	elif event is InputEventMouseMotion:
@@ -173,9 +171,7 @@ func _get_selected_node(): # Dictionary (nullable, no return type annotation)
 		var info = node_instances[node_id]
 		if info["ui"].modulate.r > 1.0:
 			return info["data"]
-	return null
-
-func _on_node_reached(node_data: Dictionary):
+	return {}
 	_update_player_position()
 	_update_ap_display()
 	_update_node_visuals()

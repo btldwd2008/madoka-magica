@@ -332,7 +332,7 @@ func _on_guard_pressed():
 
 func _on_auto_toggled(pressed: bool):
 	current_battle.IsAuto = pressed
-	_add_log("自动战斗: %s" % ["关闭", "开启"][pressed])
+	_add_log("自动战斗: %s" % ["关闭", "开启"][int(pressed)])
 
 func _start_target_selection(skill_data: Dictionary):
 	selecting_target = true

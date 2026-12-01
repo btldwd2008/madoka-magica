@@ -132,7 +132,7 @@ func _hide_all_scenes():
 	ngplus_confirm.visible = false
 
 func _notification(what):
-	if what == MainLoop.NOTIFICATION_WM_QUIT_REQUEST:
+	if what == 1020: # MainLoop.NOTIFICATION_WM_QUIT_REQUEST
 		# 退出前保存
 		if SaveManager.CurrentSave:
 			await SaveManager.SaveSlotAsync(0)
