@@ -13,8 +13,7 @@ func _on_cancel_pressed():
     queue_free()
 
 func _on_confirm_pressed():
-    var save_manager: SaveManager = SaveManager
-    var current_save = save_manager.CurrentSave
+    var current_save = SaveManager.CurrentSave
     
     if not current_save:
         queue_free()

@@ -142,7 +142,7 @@ func create_memory_button(mem_data, count: int) -> Button:
     var icon = TextureRect.new()
     icon.custom_minimum_size = Vector2(50, 50)
     icon.custom_maximum_size = Vector2(50, 50)
-    icon.stretch_mode = TextureRect.StretchMode.KEEP_ASPECT_CENTERED
+    icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
     if mem_data.IconPath != "":
         icon.texture = load(mem_data.IconPath)
     hbox.add_child(icon)
@@ -222,8 +222,8 @@ func show_detail(item_id: String, btn: Button):
         detail_rarity.add_child(star)
     
     # 按钮显示逻辑
-    use_btn.visible = current_item_data.Type in [ItemType.Consumable, ItemType.Material]
-    give_btn.visible = current_item_data.Type == ItemType.Gift
+    use_btn.visible = current_item_data.Type in [1, 0] # ItemType.Consumable, Material
+    give_btn.visible = current_item_data.Type == 4 # ItemType.Gift
     discard_btn.visible = count > 0 and not current_item_data.CanCarryOver
     
     detail_panel.visible = true
@@ -249,7 +249,7 @@ func _on_use_pressed():
     
     # 使用物品逻辑
     var item_data = current_item_data
-    if item_data.Type == ItemType.Consumable:
+    if item_data.Type == 1: # ItemType.Consumable
         apply_item_effect(item_data)
         save.UseItem(current_item_id, 1)
         refresh_current_tab()
@@ -304,13 +304,13 @@ func _on_close_pressed():
 
 func get_type_name(type: int) -> String:
     match type:
-        ItemType.Material: return "材料"
-        ItemType.Consumable: return "消耗品"
-        ItemType.Equipment: return "装备"
-        ItemType.Memory: return "记忆"
-        ItemType.Gift: return "礼物"
-        ItemType.Currency: return "货币"
-        ItemType.Key: return "重要道具"
+        0: return "材料" # ItemType.Material
+        1: return "消耗品" # ItemType.Consumable
+        2: return "装备" # ItemType.Equipment
+        3: return "记忆" # ItemType.Memory
+        4: return "礼物" # ItemType.Gift
+        5: return "货币" # ItemType.Currency
+        6: return "重要道具" # ItemType.Key
     return "未知"
 
 func show_tooltip(text: String, duration: float = 2.0):

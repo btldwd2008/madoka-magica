@@ -225,9 +225,7 @@ func _find_unit_by_id(unit_id: String) -> Dictionary:
 	for unit in current_battle.PlayerUnits + current_battle.EnemyUnits:
 		if unit.UnitId == unit_id:
 			return unit
-	return null
-
-# ===== 事件处理 =====
+	return {}
 
 func _on_turn_changed(turn: int):
 	_update_ui()

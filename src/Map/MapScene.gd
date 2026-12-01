@@ -167,7 +167,7 @@ func _on_move_pressed():
 	if MapSystem.MoveToNode(node_data.Id):
 		node_info_panel.visible = false
 
-func _get_selected_node() -> Dictionary:
+func _get_selected_node(): # Dictionary (nullable, no return type annotation)
 	# 这里简化：实际应该记录当前选中的节点
 	for node_id in node_instances:
 		var info = node_instances[node_id]

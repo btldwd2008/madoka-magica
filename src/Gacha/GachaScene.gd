@@ -225,7 +225,7 @@ func _play_rarity_effect(card: Control, rarity: int):
 	# 简化：闪光效果
 	var tween = card.create_tween()
 	var original_mod = card.modulate
-	for _ in range(3):
+	for i in range(3):
 		tween.tween_property(card, "modulate", Color(1, 1, 0.5, 1), 0.1)
 		tween.tween_property(card, "modulate", original_mod, 0.1)
 
