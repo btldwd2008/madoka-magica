@@ -55,14 +55,14 @@ alignment = 1
 [node name="Title" type="Label" parent="TopBar" layout_mode=3]
 text = "图鉴"
 theme_override_font_size = 32
-theme_override_font_color = Color(1, 0.95, 0.9)
+theme_override_colors/font_color = Color(1, 0.95, 0.9)
 custom_constants/outline_size = 2
 custom_colors/outline_color = Color(0.2, 0.1, 0.3, 1)
 
 [node name="ProgressLabel" type="Label" parent="TopBar" layout_mode=3]
 text = "收集进度: 0/0"
 theme_override_font_size = 18
-theme_override_font_color = Color(0.8, 0.7, 0.9, 1)
+theme_override_colors/font_color = Color(0.8, 0.7, 0.9, 1)
 
 [node name="CloseBtn" type="TextureButton" parent="TopBar" layout_mode=3]
 custom_minimum_size = Vector2(50, 50)
@@ -145,16 +145,16 @@ stretch_mode = 2
 
 [node name="DetailName" type="Label" parent="DetailContent" layout_mode=3]
 theme_override_font_size = 24
-theme_override_font_color = Color(1, 0.95, 0.9)
+theme_override_colors/font_color = Color(1, 0.95, 0.9)
 
 [node name="DetailDesc" type="Label" parent="DetailContent" layout_mode=3]
 autowrap_mode = 2
 theme_override_font_size = 16
-theme_override_font_color = Color(0.9, 0.85, 0.95, 1)
+theme_override_colors/font_color = Color(0.9, 0.85, 0.95, 1)
 
 [node name="DetailUnlock" type="Label" parent="DetailContent" layout_mode=3]
 theme_override_font_size = 14
-theme_override_font_color = Color(0.7, 1, 0.7, 1)
+theme_override_colors/font_color = Color(0.7, 1, 0.7, 1)
 
 [node name="AudioPlayer" type="AudioStreamPlayer" parent="DetailContent" layout_mode=3]
 
@@ -199,16 +199,16 @@ stretch_mode = 2
 
 [node name="EnemyDetailName" type="Label" parent="EnemyDetailContent" layout_mode=3]
 theme_override_font_size = 24
-theme_override_font_color = Color(1, 0.95, 0.9)
+theme_override_colors/font_color = Color(1, 0.95, 0.9)
 
 [node name="EnemyDetailType" type="Label" parent="EnemyDetailContent" layout_mode=3]
 theme_override_font_size = 16
-theme_override_font_color = Color(0.8, 0.7, 0.9, 1)
+theme_override_colors/font_color = Color(0.8, 0.7, 0.9, 1)
 
 [node name="EnemyDetailDesc" type="Label" parent="EnemyDetailContent" layout_mode=3]
 autowrap_mode = 2
 theme_override_font_size = 16
-theme_override_font_color = Color(0.9, 0.85, 0.95, 1)
+theme_override_colors/font_color = Color(0.9, 0.85, 0.95, 1)
 
 [node name="EnemyDetailStats" type="GridContainer" parent="EnemyDetailContent" layout_mode=3]
 columns = 2
@@ -245,13 +245,13 @@ stretch_mode = 2
 
 [node name="AchievementDetailName" type="Label" parent="AchievementDetailContent" layout_mode=3]
 theme_override_font_size = 24
-theme_override_font_color = Color(1, 0.95, 0.9)
+theme_override_colors/font_color = Color(1, 0.95, 0.9)
 
 [node name="AchievementDetailDesc" type="Label" parent="AchievementDetailContent" layout_mode=3]
 autowrap_mode = 2
 theme_override_font_size = 16
-theme_override_font_color = Color(0.9, 0.85, 0.95, 1)
+theme_override_colors/font_color = Color(0.9, 0.85, 0.95, 1)
 
 [node name="AchievementDetailReward" type="Label" parent="AchievementDetailContent" layout_mode=3]
 theme_override_font_size = 16
-theme_override_font_color = Color(1, 0.85, 0.3, 1)
+theme_override_colors/font_color = Color(1, 0.85, 0.3, 1)

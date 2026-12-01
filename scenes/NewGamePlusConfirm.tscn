@@ -54,7 +54,7 @@ separation = 20
 [node name="Title" type="Label" parent="Content" layout_mode=3]
 text = "新游戏+"
 theme_override_font_size = 36
-theme_override_font_color = Color(1, 0.9, 1)
+theme_override_colors/font_color = Color(1, 0.9, 1)
 horizontal_alignment = 2
 custom_constants/outline_size = 2
 custom_colors/outline_color = Color(0.3, 0.1, 0.4, 1)
@@ -62,7 +62,7 @@ custom_colors/outline_color = Color(0.3, 0.1, 0.4, 1)
 [node name="Subtitle" type="Label" parent="Content" layout_mode=3]
 text = "轮回的终点，是新的开始"
 theme_override_font_size = 18
-theme_override_font_color = Color(0.8, 0.7, 0.9)
+theme_override_colors/font_color = Color(0.8, 0.7, 0.9)
 horizontal_alignment = 2
 
 [node name="Separator" type="HSeparator" parent="Content" layout_mode=3]
@@ -83,32 +83,32 @@ separation = 10
 [node name="InfoLabel1" type="Label" parent="InfoContent" layout_mode=3]
 text = "• 继承所有角色等级、突破、技能等级"
 theme_override_font_size = 16
-theme_override_font_color = Color(0.9, 0.85, 0.95)
+theme_override_colors/font_color = Color(0.9, 0.85, 0.95)
 
 [node name="InfoLabel2" type="Label" parent="InfoContent" layout_mode=3]
 text = "• 继承羁绊等级、已解锁形态、记忆收集"
 theme_override_font_size = 16
-theme_override_font_color = Color(0.9, 0.85, 0.95)
+theme_override_colors/font_color = Color(0.9, 0.85, 0.95)
 
 [node name="InfoLabel3" type="Label" parent="InfoContent" layout_mode=3]
 text = "• 继承图鉴进度（CG、音乐、敌人、成就）"
 theme_override_font_size = 16
-theme_override_font_color = Color(0.9, 0.85, 0.95)
+theme_override_colors/font_color = Color(0.9, 0.85, 0.95)
 
 [node name="InfoLabel4" type="Label" parent="InfoContent" layout_mode=3]
 text = "• 继承魔力石、悲叹之种、特定材料"
 theme_override_font_size = 16
-theme_override_font_color = Color(0.9, 0.85, 0.95)
+theme_override_colors/font_color = Color(0.9, 0.85, 0.95)
 
 [node name="InfoLabel5" type="Label" parent="InfoContent" layout_mode=3]
 text = "• 重置剧情进度、地图探索、背包消耗品"
 theme_override_font_size = 16
-theme_override_font_color = Color(0.9, 0.85, 0.95)
+theme_override_colors/font_color = Color(0.9, 0.85, 0.95)
 
 [node name="InfoLabel6" type="Label" parent="InfoContent" layout_mode=3]
 text = "• 周目数 +1，解锁新游戏+ 专属内容"
 theme_override_font_size = 16
-theme_override_font_color = Color(1, 0.85, 0.4)
+theme_override_colors/font_color = Color(1, 0.85, 0.4)
 
 [node name="ButtonContainer" type="HBoxContainer" parent="Content" layout_mode=3]
 alignment = 1
@@ -123,4 +123,4 @@ theme_override_font_size = 20
 text = "开始新游戏+"
 custom_minimum_size = Vector2(200, 50)
 theme_override_font_size = 20
-theme_override_font_color = Color(1, 0.95, 0.9)
+theme_override_colors/font_color = Color(1, 0.95, 0.9)

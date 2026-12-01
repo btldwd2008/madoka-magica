@@ -56,7 +56,7 @@ alignment = 1
 [node name="Title" type="Label" parent="TopBar" layout_mode=3]
 text = "设置"
 theme_override_font_size = 32
-theme_override_font_color = Color(1, 0.95, 0.9)
+theme_override_colors/font_color = Color(1, 0.95, 0.9)
 custom_constants/outline_size = 2
 custom_colors/outline_color = Color(0.2, 0.1, 0.3, 1)
 
@@ -91,7 +91,7 @@ separation = 10
 [node name="LanguageLabel" type="Label" parent="LanguageSection" layout_mode=3]
 text = "语言"
 theme_override_font_size = 22
-theme_override_font_color = Color(1, 0.9, 0.8)
+theme_override_colors/font_color = Color(1, 0.9, 0.8)
 
 [node name="LanguageOption" type="OptionButton" parent="LanguageSection" layout_mode=3]
 custom_minimum_size = Vector2(200, 40)
@@ -103,7 +103,7 @@ separation = 10
 [node name="TextSpeedLabel" type="Label" parent="TextSpeedSection" layout_mode=3]
 text = "文本速度"
 theme_override_font_size = 22
-theme_override_font_color = Color(1, 0.9, 0.8)
+theme_override_colors/font_color = Color(1, 0.9, 0.8)
 
 [node name="TextSpeedSlider" type="HSlider" parent="TextSpeedSection" layout_mode=3]
 min_value = 0.01
@@ -115,7 +115,7 @@ custom_minimum_size = Vector2(300, 30)
 [node name="TextSpeedValue" type="Label" parent="TextSpeedSection" layout_mode=3]
 text = "0.03 秒/字"
 theme_override_font_size = 16
-theme_override_font_color = Color(0.8, 0.7, 0.9)
+theme_override_colors/font_color = Color(0.8, 0.7, 0.9)
 
 [node name="AutoPlaySection" type="VBoxContainer" parent="GameplayContent" layout_mode=3]
 separation = 10
@@ -123,7 +123,7 @@ separation = 10
 [node name="AutoPlayLabel" type="Label" parent="AutoPlaySection" layout_mode=3]
 text = "自动播放延迟"
 theme_override_font_size = 22
-theme_override_font_color = Color(1, 0.9, 0.8)
+theme_override_colors/font_color = Color(1, 0.9, 0.8)
 
 [node name="AutoPlaySlider" type="HSlider" parent="AutoPlaySection" layout_mode=3]
 min_value = 0.5
@@ -135,7 +135,7 @@ custom_minimum_size = Vector2(300, 30)
 [node name="AutoPlayValue" type="Label" parent="AutoPlaySection" layout_mode=3]
 text = "1.5 秒"
 theme_override_font_size = 16
-theme_override_font_color = Color(0.8, 0.7, 0.9)
+theme_override_colors/font_color = Color(0.8, 0.7, 0.9)
 
 [node name="SkipSection" type="VBoxContainer" parent="GameplayContent" layout_mode=3]
 separation = 10
@@ -143,12 +143,12 @@ separation = 10
 [node name="SkipReadText" type="CheckBox" parent="SkipSection" layout_mode=3]
 text = "跳过已读文本"
 theme_override_font_size = 18
-theme_override_font_color = Color(0.9, 0.85, 0.95)
+theme_override_colors/font_color = Color(0.9, 0.85, 0.95)
 
 [node name="SkipSelectedChoices" type="CheckBox" parent="SkipSection" layout_mode=3]
 text = "跳过已选选项"
 theme_override_font_size = 18
-theme_override_font_color = Color(0.9, 0.85, 0.95)
+theme_override_colors/font_color = Color(0.9, 0.85, 0.95)
 
 [node name="BattleSection" type="VBoxContainer" parent="GameplayContent" layout_mode=3]
 separation = 10
@@ -156,12 +156,12 @@ separation = 10
 [node name="BattleLabel" type="Label" parent="BattleSection" layout_mode=3]
 text = "战斗设置"
 theme_override_font_size = 22
-theme_override_font_color = Color(1, 0.9, 0.8)
+theme_override_colors/font_color = Color(1, 0.9, 0.8)
 
 [node name="AutoBattleCheck" type="CheckBox" parent="BattleSection" layout_mode=3]
 text = "默认自动战斗"
 theme_override_font_size = 18
-theme_override_font_color = Color(0.9, 0.85, 0.95)
+theme_override_colors/font_color = Color(0.9, 0.85, 0.95)
 
 [node name="AutoBattleSpeedOption" type="OptionButton" parent="BattleSection" layout_mode=3]
 custom_minimum_size = Vector2(200, 40)
@@ -170,17 +170,17 @@ theme_override_font_size = 18
 [node name="ShowDamageCheck" type="CheckBox" parent="BattleSection" layout_mode=3]
 text = "显示伤害数字"
 theme_override_font_size = 18
-theme_override_font_color = Color(0.9, 0.85, 0.95)
+theme_override_colors/font_color = Color(0.9, 0.85, 0.95)
 
 [node name="ShowEffectivenessCheck" type="CheckBox" parent="BattleSection" layout_mode=3]
 text = "显示属性克制"
 theme_override_font_size = 18
-theme_override_font_color = Color(0.9, 0.85, 0.95)
+theme_override_colors/font_color = Color(0.9, 0.85, 0.95)
 
 [node name="ConfirmPullCheck" type="CheckBox" parent="BattleSection" layout_mode=3]
 text = "抽卡前确认"
 theme_override_font_size = 18
-theme_override_font_color = Color(0.9, 0.85, 0.95)
+theme_override_colors/font_color = Color(0.9, 0.85, 0.95)
 
 [node name="AudioTab" type="ScrollContainer" parent="TabContainer" layout_mode=3]
 name = "音频"
@@ -200,7 +200,7 @@ separation = 10
 [node name="MasterLabel" type="Label" parent="MasterSection" layout_mode=3]
 text = "主音量"
 theme_override_font_size = 22
-theme_override_font_color = Color(1, 0.9, 0.8)
+theme_override_colors/font_color = Color(1, 0.9, 0.8)
 
 [node name="MasterSlider" type="HSlider" parent="MasterSection" layout_mode=3]
 min_value = 0.0
@@ -212,7 +212,7 @@ custom_minimum_size = Vector2(300, 30)
 [node name="MasterValue" type="Label" parent="MasterSection" layout_mode=3]
 text = "100%"
 theme_override_font_size = 16
-theme_override_font_color = Color(0.8, 0.7, 0.9)
+theme_override_colors/font_color = Color(0.8, 0.7, 0.9)
 
 [node name="BGMSection" type="VBoxContainer" parent="AudioContent" layout_mode=3]
 separation = 10
@@ -220,7 +220,7 @@ separation = 10
 [node name="BGMLabel" type="Label" parent="BGMSection" layout_mode=3]
 text = "BGM 音量"
 theme_override_font_size = 22
-theme_override_font_color = Color(1, 0.9, 0.8)
+theme_override_colors/font_color = Color(1, 0.9, 0.8)
 
 [node name="BGMSlider" type="HSlider" parent="BGMSection" layout_mode=3]
 min_value = 0.0
@@ -232,7 +232,7 @@ custom_minimum_size = Vector2(300, 30)
 [node name="BGMValue" type="Label" parent="BGMSection" layout_mode=3]
 text = "80%"
 theme_override_font_size = 16
-theme_override_font_color = Color(0.8, 0.7, 0.9)
+theme_override_colors/font_color = Color(0.8, 0.7, 0.9)
 
 [node name="SESection" type="VBoxContainer" parent="AudioContent" layout_mode=3]
 separation = 10
@@ -240,7 +240,7 @@ separation = 10
 [node name="SELabel" type="Label" parent="SESection" layout_mode=3]
 text = "音效 音量"
 theme_override_font_size = 22
-theme_override_font_color = Color(1, 0.9, 0.8)
+theme_override_colors/font_color = Color(1, 0.9, 0.8)
 
 [node name="SESlider" type="HSlider" parent="SESection" layout_mode=3]
 min_value = 0.0
@@ -252,7 +252,7 @@ custom_minimum_size = Vector2(300, 30)
 [node name="SEValue" type="Label" parent="SESection" layout_mode=3]
 text = "100%"
 theme_override_font_size = 16
-theme_override_font_color = Color(0.8, 0.7, 0.9)
+theme_override_colors/font_color = Color(0.8, 0.7, 0.9)
 
 [node name="VoiceSection" type="VBoxContainer" parent="AudioContent" layout_mode=3]
 separation = 10
@@ -260,7 +260,7 @@ separation = 10
 [node name="VoiceLabel" type="Label" parent="VoiceSection" layout_mode=3]
 text = "语音 音量"
 theme_override_font_size = 22
-theme_override_font_color = Color(1, 0.9, 0.8)
+theme_override_colors/font_color = Color(1, 0.9, 0.8)
 
 [node name="VoiceSlider" type="HSlider" parent="VoiceSection" layout_mode=3]
 min_value = 0.0
@@ -272,12 +272,12 @@ custom_minimum_size = Vector2(300, 30)
 [node name="VoiceValue" type="Label" parent="VoiceSection" layout_mode=3]
 text = "100%"
 theme_override_font_size = 16
-theme_override_font_color = Color(0.8, 0.7, 0.9)
+theme_override_colors/font_color = Color(0.8, 0.7, 0.9)
 
 [node name="MuteBackgroundCheck" type="CheckBox" parent="AudioContent" layout_mode=3]
 text = "后台静音"
 theme_override_font_size = 18
-theme_override_font_color = Color(0.9, 0.85, 0.95)
+theme_override_colors/font_color = Color(0.9, 0.85, 0.95)
 
 [node name="GraphicsTab" type="ScrollContainer" parent="TabContainer" layout_mode=3]
 name = "画面"
@@ -294,7 +294,7 @@ separation = 20
 [node name="VSyncCheck" type="CheckBox" parent="GraphicsContent" layout_mode=3]
 text = "垂直同步"
 theme_override_font_size = 18
-theme_override_font_color = Color(0.9, 0.85, 0.95)
+theme_override_colors/font_color = Color(0.9, 0.85, 0.95)
 
 [node name="FrameRateSection" type="VBoxContainer" parent="GraphicsContent" layout_mode=3]
 separation = 10
@@ -302,7 +302,7 @@ separation = 10
 [node name="FrameRateLabel" type="Label" parent="FrameRateSection" layout_mode=3]
 text = "帧率限制"
 theme_override_font_size = 22
-theme_override_font_color = Color(1, 0.9, 0.8)
+theme_override_colors/font_color = Color(1, 0.9, 0.8)
 
 [node name="FrameRateOption" type="OptionButton" parent="FrameRateSection" layout_mode=3]
 custom_minimum_size = Vector2(200, 40)
@@ -314,7 +314,7 @@ separation = 10
 [node name="RenderScaleLabel" type="Label" parent="RenderScaleSection" layout_mode=3]
 text = "渲染分辨率"
 theme_override_font_size = 22
-theme_override_font_color = Color(1, 0.9, 0.8)
+theme_override_colors/font_color = Color(1, 0.9, 0.8)
 
 [node name="RenderScaleOption" type="OptionButton" parent="RenderScaleSection" layout_mode=3]
 custom_minimum_size = Vector2(200, 40)
@@ -323,7 +323,7 @@ theme_override_font_size = 18
 [node name="BloomCheck" type="CheckBox" parent="GraphicsContent" layout_mode=3]
 text = "Bloom 效果"
 theme_override_font_size = 18
-theme_override_font_color = Color(0.9, 0.85, 0.95)
+theme_override_colors/font_color = Color(0.9, 0.85, 0.95)
 
 [node name="LLMTab" type="ScrollContainer" parent="TabContainer" layout_mode=3]
 name = "LLM"
@@ -343,7 +343,7 @@ separation = 10
 [node name="LLMEndpointLabel" type="Label" parent="LLMEndpointSection" layout_mode=3]
 text = "API 端点"
 theme_override_font_size = 22
-theme_override_font_color = Color(1, 0.9, 0.8)
+theme_override_colors/font_color = Color(1, 0.9, 0.8)
 
 [node name="LLMEndpointInput" type="LineEdit" parent="LLMEndpointSection" layout_mode=3]
 placeholder_text = "http://localhost:11434/v1/chat/completions"
@@ -356,7 +356,7 @@ separation = 10
 [node name="LLMModelLabel" type="Label" parent="LLMModelSection" layout_mode=3]
 text = "模型名称"
 theme_override_font_size = 22
-theme_override_font_color = Color(1, 0.9, 0.8)
+theme_override_colors/font_color = Color(1, 0.9, 0.8)
 
 [node name="LLMModelInput" type="LineEdit" parent="LLMModelSection" layout_mode=3]
 placeholder_text = "qwen2.5:7b-instruct"
@@ -366,7 +366,7 @@ theme_override_font_size = 16
 [node name="UseLocalLLMCheck" type="CheckBox" parent="LLMContent" layout_mode=3]
 text = "使用本地 LLM (Ollama)"
 theme_override_font_size = 18
-theme_override_font_color = Color(0.9, 0.85, 0.95)
+theme_override_colors/font_color = Color(0.9, 0.85, 0.95)
 
 [node name="OpenAIKeySection" type="VBoxContainer" parent="LLMContent" layout_mode=3]
 separation = 10
@@ -374,7 +374,7 @@ separation = 10
 [node name="OpenAIKeyLabel" type="Label" parent="OpenAIKeySection" layout_mode=3]
 text = "OpenAI API Key"
 theme_override_font_size = 22
-theme_override_font_color = Color(1, 0.9, 0.8)
+theme_override_colors/font_color = Color(1, 0.9, 0.8)
 
 [node name="OpenAIKeyInput" type="LineEdit" parent="OpenAIKeySection" layout_mode=3]
 placeholder_text = "sk-..."
@@ -388,7 +388,7 @@ separation = 10
 [node name="OpenAIBaseLabel" type="Label" parent="OpenAIBaseSection" layout_mode=3]
 text = "OpenAI Base URL"
 theme_override_font_size = 22
-theme_override_font_color = Color(1, 0.9, 0.8)
+theme_override_colors/font_color = Color(1, 0.9, 0.8)
 
 [node name="OpenAIBaseInput" type="LineEdit" parent="OpenAIBaseSection" layout_mode=3]
 placeholder_text = "https://api.openai.com/v1"
@@ -401,7 +401,7 @@ separation = 10
 [node name="LLMTempLabel" type="Label" parent="LLMTempSection" layout_mode=3]
 text = "温度"
 theme_override_font_size = 22
-theme_override_font_color = Color(1, 0.9, 0.8)
+theme_override_colors/font_color = Color(1, 0.9, 0.8)
 
 [node name="LLMTempSlider" type="HSlider" parent="LLMTempSection" layout_mode=3]
 min_value = 0.1
@@ -413,7 +413,7 @@ custom_minimum_size = Vector2(300, 30)
 [node name="LLMTempValue" type="Label" parent="LLMTempSection" layout_mode=3]
 text = "0.8"
 theme_override_font_size = 16
-theme_override_font_color = Color(0.8, 0.7, 0.9)
+theme_override_colors/font_color = Color(0.8, 0.7, 0.9)
 
 [node name="LLMMaxTokensSection" type="VBoxContainer" parent="LLMContent" layout_mode=3]
 separation = 10
@@ -421,7 +421,7 @@ separation = 10
 [node name="LLMMaxTokensLabel" type="Label" parent="LLMMaxTokensSection" layout_mode=3]
 text = "最大 Token"
 theme_override_font_size = 22
-theme_override_font_color = Color(1, 0.9, 0.8)
+theme_override_colors/font_color = Color(1, 0.9, 0.8)
 
 [node name="LLMMaxTokensSlider" type="HSlider" parent="LLMMaxTokensSection" layout_mode=3]
 min_value = 128
@@ -433,7 +433,7 @@ custom_minimum_size = Vector2(300, 30)
 [node name="LLMMaxTokensValue" type="Label" parent="LLMMaxTokensSection" layout_mode=3]
 text = "512"
 theme_override_font_size = 16
-theme_override_font_color = Color(0.8, 0.7, 0.9)
+theme_override_colors/font_color = Color(0.8, 0.7, 0.9)
 
 [node name="TestLLMBtn" type="Button" parent="LLMContent" layout_mode=3]
 text = "测试连接"
@@ -455,7 +455,7 @@ separation = 20
 [node name="EncryptionCheck" type="CheckBox" parent="DataContent" layout_mode=3]
 text = "启用存档加密"
 theme_override_font_size = 18
-theme_override_font_color = Color(0.9, 0.85, 0.95)
+theme_override_colors/font_color = Color(0.9, 0.85, 0.95)
 
 [node name="ClearCacheBtn" type="Button" parent="DataContent" layout_mode=3]
 text = "清理缓存"
@@ -476,10 +476,10 @@ theme_override_font_size = 18
 text = "重置所有数据 (危险)"
 custom_minimum_size = Vector2(300, 48)
 theme_override_font_size = 18
-theme_override_font_color = Color(1, 0.5, 0.5)
+theme_override_colors/font_color = Color(1, 0.5, 0.5)
 
 [node name="VersionLabel" type="Label" parent="DataContent" layout_mode=3]
 text = "版本: 1.0.0"
 theme_override_font_size = 16
-theme_override_font_color = Color(0.6, 0.5, 0.7)
+theme_override_colors/font_color = Color(0.6, 0.5, 0.7)
 horizontal_alignment = 2
