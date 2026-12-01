@@ -154,6 +154,7 @@ jobs:
       - name: Build C# project
         run: |
           COMPlus_GCHeapHardLimit=536870912 dotnet build -c Release --no-restore
+          COMPlus_GCHeapHardLimit=536870912 dotnet build -c Debug --no-restore
         env:
           COMPlus_GCHeapHardLimit: 536870912
           COMPlus_GCServer: 0
