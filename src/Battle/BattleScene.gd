@@ -438,7 +438,7 @@ func _play_spine_animation(unit_id: String, anim: String):
 		pass
 
 func _add_log(text: String):
-	var time = Time.get_time_dict()
+	var time = Time.get_datetime_dict_from_system()
 	action_log.append_text("[%s] %s\n" % [str(time["hour"]), text])
 	action_log.scroll_to_bottom()
 
