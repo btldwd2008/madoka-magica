@@ -1,7 +1,7 @@
 [gd_scene load_steps=2 format=3 uid="//uid://gacharesultcard"]
 
 [ext_resource type="Script" path="res://src/UI/GachaResultCard.gd" id="1"]
-[resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(0.08, 0.05, 0.1, 0.95)
 border_width_bottom = 3
 border_width_left = 3
