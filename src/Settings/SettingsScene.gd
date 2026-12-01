@@ -294,17 +294,17 @@ func _on_frame_rate_changed(idx):
 func _on_render_scale_changed(idx):
     Config.Instance.RenderScale = idx
     match idx:
-        0: RenderingServer.set_render_target_size_multiplier(1.0)
-        1: RenderingServer.set_render_target_size_multiplier(0.75)
-        2: RenderingServer.set_render_target_size_multiplier(0.5)
+        0: RenderingServer.set_target_size_multiplier(1.0)
+        1: RenderingServer.set_target_size_multiplier(0.75)
+        2: RenderingServer.set_target_size_multiplier(0.5)
     Config.Instance.Save()
 
 func _on_bloom_toggled(pressed):
     Config.Instance.BloomEnabled = pressed
     # 应用到 WorldEnvironment
     var env = RenderingServer.get_environment()
-    if env:
-        env.bloom_enabled = pressed
+    if env.is_valid():
+        RenderingServer.environment_set_bloom_enabled(env, pressed)
     Config.Instance.Save()
 
 func _on_llm_endpoint_changed(text):

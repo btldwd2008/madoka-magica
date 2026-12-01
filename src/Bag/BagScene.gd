@@ -274,8 +274,9 @@ func _on_discard_pressed():
     hide_detail()
     show_tooltip("丢弃了 1 个物品", 1.5)
 
-func apply_item_effect(item_data: ItemData):
+func apply_item_effect(item_data):
     # 根据 UseEffect 和 UseParams 解析效果
+    var save = SaveManager.Instance.CurrentSave
     var params = item_data.UseParams.split(",")
     match item_data.UseEffect:
         "heal_hp":
