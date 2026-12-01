@@ -440,7 +440,8 @@ func _play_spine_animation(unit_id: String, anim: String):
 		pass
 
 func _add_log(text: String):
-	action_log.append_text("[%s] %s\n" % [Time.get_time_dict()["hour"], text])
+	var time = Time.get_time_dict()
+	action_log.append_text("[%s] %s\n" % [str(time["hour"]), text])
 	action_log.scroll_to_bottom()
 
 func _clear_log():

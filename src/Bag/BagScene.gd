@@ -75,19 +75,19 @@ func update_currency():
 
 func refresh_materials():
     clear_grid(material_grid)
-    var items = get_items_by_type(ItemType.Material)
+    var items = get_items_by_type(0) # ItemType.Material
     for item_data in items:
         create_item_button(material_grid, item_data)
 
 func refresh_consumables():
     clear_grid(consumable_grid)
-    var items = get_items_by_type(ItemType.Consumable)
+    var items = get_items_by_type(1) # ItemType.Consumable
     for item_data in items:
         create_item_button(consumable_grid, item_data)
 
 func refresh_gifts():
     clear_grid(gift_grid)
-    var items = get_items_by_type(ItemType.Gift)
+    var items = get_items_by_type(4) # ItemType.Gift
     for item_data in items:
         create_item_button(gift_grid, item_data)
 
@@ -109,7 +109,7 @@ func refresh_key_items():
     for child in key_item_list.get_children():
         child.queue_free()
     
-    var items = get_items_by_type(ItemType.Key)
+    var items = get_items_by_type(6) # ItemType.Key
     for item_data in items:
         var btn = create_key_item_button(item_data)
         key_item_list.add_child(btn)
@@ -135,7 +135,7 @@ func create_item_button(parent: GridContainer, item_data: Dictionary):
     btn.gui_input.connect(Callable(self, "_on_item_gui_input").bind(item_data["id"], btn))
     parent.add_child(btn)
 
-func create_memory_button(mem_data: MemoryData, count: int) -> Button:
+func create_memory_button(mem_data, count: int) -> Button:
     var hbox = HBoxContainer.new()
     hbox.add_theme_constant_override("separation", 10)
     

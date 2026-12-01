@@ -253,25 +253,25 @@ func _on_confirm_pull_toggled(pressed):
 func _on_master_volume_changed(value):
     master_value.text = "%d%%" % (value * 100)
     Config.Instance.MasterVolume = value
-    var db = 20 * log(value, 10) if value > 0 else -80
+    var db = 20 * (log(value) / log(10)) if value > 0 else -80
     AudioServer.set_bus_volume_db(AudioServer.get_bus_index("Master"), db)
 
 func _on_bgm_volume_changed(value):
     bgm_value.text = "%d%%" % (value * 100)
     Config.Instance.BGMVolume = value
-    var db = 20 * log(value, 10) if value > 0 else -80
+    var db = 20 * (log(value) / log(10)) if value > 0 else -80
     AudioServer.set_bus_volume_db(AudioServer.get_bus_index("BGM"), db)
 
 func _on_se_volume_changed(value):
     se_value.text = "%d%%" % (value * 100)
     Config.Instance.SEVolume = value
-    var db = 20 * log(value, 10) if value > 0 else -80
+    var db = 20 * (log(value) / log(10)) if value > 0 else -80
     AudioServer.set_bus_volume_db(AudioServer.get_bus_index("SE"), db)
 
 func _on_voice_volume_changed(value):
     voice_value.text = "%d%%" % (value * 100)
     Config.Instance.VoiceVolume = value
-    var db = 20 * log(value, 10) if value > 0 else -80
+    var db = 20 * (log(value) / log(10)) if value > 0 else -80
     AudioServer.set_bus_volume_db(AudioServer.get_bus_index("Voice"), db)
 
 func _on_mute_bg_toggled(pressed):
