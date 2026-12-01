@@ -244,6 +244,10 @@ func _on_map_complete(map_id: String):
 	_add_log("[color=#ffff88]地图探索完成: %s[/color]" % map_id)
 	_show_map_complete_popup(map_id)
 
+func _on_node_reached(node_data: Dictionary):
+	# 节点到达回调
+	_update_node_visuals()
+
 func _show_map_complete_popup(map_id: String):
 	# 可以弹出完成界面
 	pass
