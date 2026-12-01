@@ -43,7 +43,6 @@ script = ExtResource("1")
 
 [node name="Background" type="TextureRect" parent="." layout_mode=3]
 anchors_preset = 15
-texture = ExtResource("bg_album")
 
 [node name="TopBar" type="HBoxContainer" parent="." layout_mode=3]
 anchors_preset = 9

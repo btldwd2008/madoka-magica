@@ -2,6 +2,8 @@ extends Control
 
 # 背包场景：材料、消耗品、礼物、记忆、重要道具分标签管理
 
+const ItemButton = preload("res://src/Bag/ItemButton.gd")
+
 @onready var material_grid = $TabContainer/MaterialsTab/MaterialGrid
 @onready var consumable_grid = $TabContainer/ConsumablesTab/ConsumableGrid
 @onready var gift_grid = $TabContainer/GiftsTab/GiftGrid
