@@ -2,7 +2,7 @@
 config/name="魔法少女小圆：见泷原编年史"
 config/icon="res://assets/ui/icon.png"
 config/main_scene="res://scenes/Main.tscn"
-config/features=PackedStringArray("PCKEncryption", "Vulkan")
+config/features=PackedStringArray("Mono", "PCKEncryption", "Vulkan")
 run/main_scene="res://scenes/Main.tscn"
 run/low_processor_usage_mode=false
 run/low_processor_usage_sleep_usec=6900
