@@ -253,22 +253,26 @@ func _on_confirm_pull_toggled(pressed):
 func _on_master_volume_changed(value):
     master_value.text = "%d%%" % (value * 100)
     Config.Instance.MasterVolume = value
-    AudioServer.set_bus_volume_db(AudioServer.get_bus_index("Master"), Mathf.linear_to_db(value))
+    var db = 20 * log(value, 10) if value > 0 else -80
+    AudioServer.set_bus_volume_db(AudioServer.get_bus_index("Master"), db)
 
 func _on_bgm_volume_changed(value):
     bgm_value.text = "%d%%" % (value * 100)
     Config.Instance.BGMVolume = value
-    AudioServer.set_bus_volume_db(AudioServer.get_bus_index("BGM"), Mathf.linear_to_db(value))
+    var db = 20 * log(value, 10) if value > 0 else -80
+    AudioServer.set_bus_volume_db(AudioServer.get_bus_index("BGM"), db)
 
 func _on_se_volume_changed(value):
     se_value.text = "%d%%" % (value * 100)
     Config.Instance.SEVolume = value
-    AudioServer.set_bus_volume_db(AudioServer.get_bus_index("SE"), Mathf.linear_to_db(value))
+    var db = 20 * log(value, 10) if value > 0 else -80
+    AudioServer.set_bus_volume_db(AudioServer.get_bus_index("SE"), db)
 
 func _on_voice_volume_changed(value):
     voice_value.text = "%d%%" % (value * 100)
     Config.Instance.VoiceVolume = value
-    AudioServer.set_bus_volume_db(AudioServer.get_bus_index("Voice"), Mathf.linear_to_db(value))
+    var db = 20 * log(value, 10) if value > 0 else -80
+    AudioServer.set_bus_volume_db(AudioServer.get_bus_index("Voice"), db)
 
 func _on_mute_bg_toggled(pressed):
     Config.Instance.MuteInBackground = pressed
@@ -276,7 +280,7 @@ func _on_mute_bg_toggled(pressed):
 
 func _on_vsync_toggled(pressed):
     Config.Instance.VSyncEnabled = pressed
-    OS.window_vsync_enabled = pressed
+    DisplayServer.window_set_vsync_enabled(pressed)
     Config.Instance.Save()
 
 func _on_frame_rate_changed(idx):
@@ -298,7 +302,7 @@ func _on_render_scale_changed(idx):
 func _on_bloom_toggled(pressed):
     Config.Instance.BloomEnabled = pressed
     # 应用到 WorldEnvironment
-    var env = VisualServer.get_environment()
+    var env = RenderingServer.get_environment()
     if env:
         env.bloom_enabled = pressed
     Config.Instance.Save()

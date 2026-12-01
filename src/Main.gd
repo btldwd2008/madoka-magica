@@ -50,7 +50,7 @@ func _ready():
 	
 	print("=== Madoka Magica Solo - 初始化完成 ===")
 
-async func initialize_async():
+func initialize_async():
 	# 加载游戏数据
 	await GameData.LoadAllAsync()
 	

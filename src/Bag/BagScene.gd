@@ -300,9 +300,7 @@ func _on_close_pressed():
     Game.Instance.ChangeState(Game.GameState.Map)
     hide_detail()
 
-func _on_tab_changed(tab_idx):
-    hide_detail()
-    refresh_current_tab()
+# _on_tab_changed 已在第 50 行定义，此处移除重复定义
 
 func get_type_name(type: int) -> String:
     match type:

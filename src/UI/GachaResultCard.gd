@@ -64,6 +64,6 @@ func play_entrance_animation():
 func play_rarity_effect():
 	var original_mod = modulate
 	var tween = create_tween()
-	for _ in range(3):
+	for i in range(3):
 		tween.tween_property(self, "modulate", Color(1, 1, 0.5, 1), 0.1)
 		tween.tween_property(self, "modulate", original_mod, 0.1)

@@ -293,7 +293,9 @@ func _show_rewards(rewards: Dictionary):
 		_add_reward_item("经验: %d" % rewards.Exp)
 	if rewards.Gold > 0:
 		_add_reward_item("金币: %d" % rewards.Gold)
-	for item_id, count in rewards.Items:
+	for item_pair in rewards.Items:
+		var item_id = item_pair[0]
+		var count = item_pair[1]
 		var item = GameData.GetItem(item_id)
 		_add_reward_item("%s x%d" % [item.Name if item else item_id, count])
 

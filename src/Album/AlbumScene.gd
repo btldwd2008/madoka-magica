@@ -101,15 +101,15 @@ func refresh_cgs():
         var btn = create_cg_button(cg_data, unlocked)
         cg_grid.add_child(btn)
 
-func create_cg_button(cg_data: CGData, unlocked: bool) -> Button:
+func create_cg_button(cg_data, unlocked: bool) -> Button:
     var btn = Button.new()
     btn.custom_minimum_size = Vector2(240, 160)
     btn.flat = false
     
     var texture = TextureRect.new()
     texture.custom_minimum_size = Vector2(240, 160)
-    texture.stretch_mode = TextureRect.StretchMode.KEEP_ASPECT_COVERED
-    texture.expand_mode = TextureRect.ExpandMode.KEEP_SIZE
+    texture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+    texture.expand_mode = TextureRect.EXPAND_KEEP_SIZE
     if unlocked and cg_data.ImagePath != "":
         texture.texture = load(cg_data.ImagePath)
     else:
@@ -169,7 +169,7 @@ func refresh_music():
         var item = create_music_item(track_data, unlocked)
         music_list.add_child(item)
 
-func create_music_item(track_data: MusicTrackData, unlocked: bool) -> HBoxContainer:
+func create_music_item(track_data, unlocked: bool) -> HBoxContainer:
     var hbox = HBoxContainer.new()
     hbox.add_theme_constant_override("separation", 15)
     hbox.custom_minimum_size = Vector2(0, 60)
@@ -254,7 +254,7 @@ func refresh_memories():
         var btn = create_memory_button(mem_data, owned)
         memory_grid.add_child(btn)
 
-func create_memory_button(mem_data: MemoryData, owned: bool) -> Button:
+func create_memory_button(mem_data, owned: bool) -> Button:
     var btn = Button.new()
     btn.custom_minimum_size = Vector2(180, 220)
     btn.flat = false
@@ -264,7 +264,7 @@ func create_memory_button(mem_data: MemoryData, owned: bool) -> Button:
     
     var icon = TextureRect.new()
     icon.custom_minimum_size = Vector2(120, 120)
-    icon.stretch_mode = TextureRect.StretchMode.KEEP_ASPECT_CENTERED
+    icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
     if owned and mem_data.IconPath != "":
         icon.texture = load(mem_data.IconPath)
     else:
@@ -336,7 +336,7 @@ func refresh_enemies():
         var btn = create_enemy_button(enemy_data, defeated, defeated_count)
         enemy_grid.add_child(btn)
 
-func create_enemy_button(enemy_data: EnemyData, defeated: bool, count: int) -> Button:
+func create_enemy_button(enemy_data, defeated: bool, count: int) -> Button:
     var btn = Button.new()
     btn.custom_minimum_size = Vector2(180, 220)
     btn.flat = false
@@ -346,7 +346,7 @@ func create_enemy_button(enemy_data: EnemyData, defeated: bool, count: int) -> B
     
     var icon = TextureRect.new()
     icon.custom_minimum_size = Vector2(120, 120)
-    icon.stretch_mode = TextureRect.StretchMode.KEEP_ASPECT_CENTERED
+    icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
     if defeated and enemy_data.PortraitBase != "":
         icon.texture = load(enemy_data.PortraitBase)
     else:
@@ -465,7 +465,7 @@ func create_achievement_item(ach_data, unlocked: bool) -> HBoxContainer:
     
     var icon = TextureRect.new()
     icon.custom_minimum_size = Vector2(64, 64)
-    icon.stretch_mode = TextureRect.StretchMode.KEEP_ASPECT_CENTERED
+    icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
     if unlocked and ach_data.IconPath != "":
         icon.texture = load(ach_data.IconPath)
     else:

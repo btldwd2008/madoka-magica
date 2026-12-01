@@ -2,10 +2,10 @@ extends Control
 
 class_name GachaScene
 
-@onready var Game: Game = Game
-@onready var GachaSystem: GachaSystem = GachaSystem
-@onready var GameData: GameData = GameData
-@onready var AudioManager: AudioManager = AudioManager
+@onready var Game = get_node("/root/Game")
+@onready var GachaSystem = get_node("/root/GachaSystem")
+@onready var GameData = get_node("/root/GameData")
+@onready var AudioManager = get_node("/root/AudioManager")
 
 @onready var gem_count: Label = %GemCount
 @onready var ticket_count: Label = %TicketCount
@@ -128,7 +128,7 @@ func _execute_pull(count: int):
 	# 播放动画
 	_play_pull_animation(last_results)
 
-async func _play_pull_animation(results: Array):
+func _play_pull_animation(results: Array):
 	var delay_per_card = 0.3
 	
 	for i in range(results.size()):

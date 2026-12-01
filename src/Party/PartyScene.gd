@@ -2,10 +2,10 @@ extends Control
 
 class_name PartyScene
 
-@onready var Game: Game = Game
-@onready var GrowthSystem: GrowthSystem = GrowthSystem
-@onready var GameData: GameData = GameData
-@onready var AudioManager: AudioManager = AudioManager
+@onready var Game = get_node("/root/Game")
+@onready var GrowthSystem = get_node("/root/GrowthSystem")
+@onready var GameData = get_node("/root/GameData")
+@onready var AudioManager = get_node("/root/AudioManager")
 
 @onready var party_slots: GridContainer = %PartySlots
 @onready var support_slot: Panel = %SupportSlot
@@ -13,7 +13,7 @@ class_name PartyScene
 @onready var tabs: TabContainer = %Tabs
 @onready var btn_back: Button = %BtnBack
 
-var selected_unit: Dictionary
+var selected_unit
 var slot_instances: Array = []
 
 func _ready():
@@ -94,7 +94,7 @@ func _clear_slot(slot: Panel):
 	add_label.theme_override_font_sizes["font_size"] = 48
 	add_label.theme_override_colors["font_color"] = Color(0.5, 0.4, 0.5, 1)
 	slot.add_child(add_label)
-	slot.meta = {"char_id": null, "index": slot_instances.find(slot)}
+	slot.meta = {"char_id": "", "index": slot_instances.find(slot)}
 
 func _on_slot_gui_input(slot_index: int, event: InputEvent):
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:

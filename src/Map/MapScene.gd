@@ -2,10 +2,10 @@ extends Node2D
 
 class_name MapScene
 
-@onready var Game: Game = Game
-@onready var MapSystem: MapSystem = MapSystem
-@onready var AudioManager: AudioManager = AudioManager
-@onready var EventBus: EventBus = EventBus
+@onready var Game = get_node("/root/Game")
+@onready var MapSystem = get_node("/root/MapSystem")
+@onready var AudioManager = get_node("/root/AudioManager")
+@onready var EventBus = get_node("/root/EventBus")
 
 @onready var background: TextureRect = %Background
 @onready var node_paths: Node2D = %NodePaths
@@ -239,7 +239,9 @@ func _show_reward_popup(reward_data: Dictionary):
 	var texts = []
 	if reward_data.Exp > 0: texts.append("经验 +%d" % reward_data.Exp)
 	if reward_data.Gold > 0: texts.append("金币 +%d" % reward_data.Gold)
-	for item_id, count in reward_data.Items:
+	for item_pair in reward_data.Items:
+		var item_id = item_pair[0]
+		var count = item_pair[1]
 		var item = GameData.GetItem(item_id)
 		texts.append("%s x%d" % [item.Name if item else item_id, count])
 	
