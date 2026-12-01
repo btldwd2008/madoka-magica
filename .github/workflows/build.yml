@@ -163,6 +163,8 @@ jobs:
       - name: Export Android APK
         run: |
           mkdir -p build
+          # 预热 Godot Mono 目录结构，确保 C# 编译输出可见
+          godot --headless --path . --quit || true
           BUILD_TYPE="${{ github.event.inputs.build_type || 'release' }}"
           if [ "$BUILD_TYPE" = "debug" ]; then
             godot --headless --export-debug "Android" build/MadokaMagica-debug.apk
