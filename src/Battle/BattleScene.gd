@@ -30,7 +30,7 @@ class_name BattleScene
 
 # 状态
 var current_battle: Dictionary = {}
-var selected_skill: Dictionary
+var selected_skill
 var selecting_target: bool = false
 var selected_targets: Array = []
 var skill_card_instances: Array = []

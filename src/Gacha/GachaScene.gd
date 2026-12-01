@@ -87,6 +87,7 @@ func _refresh_pool_info():
 	soft_pity_label.text = "大保底: %d/%d" % [pity.TotalPulls, pool.PityCount * 2]
 	
 	# 更新按钮状态
+	var save = SaveManager.CurrentSave
 	btn_single.disabled = save.Currencies.get("magic_gem", 0) < pool.SingleCost
 	btn_ten.disabled = save.Currencies.get("magic_gem", 0) < pool.TenCost
 

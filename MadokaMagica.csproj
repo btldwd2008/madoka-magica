@@ -1,7 +1,6 @@
 <Project Sdk="Godot.NET.Sdk/4.3.0">
   <PropertyGroup>
     <TargetFramework>net8.0</TargetFramework>
-    <OutputType>Library</OutputType>
     <RootNamespace>MadokaMagica</RootNamespace>
     <AssemblyName>MadokaMagica</AssemblyName>
     <Nullable>enable</Nullable>

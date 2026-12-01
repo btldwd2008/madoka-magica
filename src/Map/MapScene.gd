@@ -118,6 +118,8 @@ func _create_node_ui(node_data: Dictionary) -> Control:
 func _get_default_icon(node_type: int):
 	# 返回默认图标，实际应该加载资源
 	return Texture2D.new()
+
+func _on_node_gui_input(node_id: String, event: InputEvent):
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		_on_node_clicked(node_id)
 	elif event is InputEventMouseMotion:
@@ -172,12 +174,6 @@ func _get_selected_node(): # Dictionary (nullable, no return type annotation)
 		if info["ui"].modulate.r > 1.0:
 			return info["data"]
 	return {}
-	_update_player_position()
-	_update_ap_display()
-	_update_node_visuals()
-	
-	# 自动显示节点信息
-	_show_node_info(node_data)
 
 func _update_player_position():
 	var current = MapSystem.CurrentNode
