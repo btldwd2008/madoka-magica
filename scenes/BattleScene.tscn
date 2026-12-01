@@ -116,13 +116,13 @@ alignment = 1
 
 [node name="BtnSkill" type="Button" parent="ActionButtons"]
 text = "技能"
-custom_styles/normal = SubResource("1")
+custom_styles/normal = SubResource("StyleBoxFlat_1")
 theme_override_font_sizes/font_size = 22
 custom_minimum_size = Vector2(120, 60)
 
 [node name="BtnUltimate" type="Button" parent="ActionButtons"]
 text = "奥义"
-custom_styles/normal = SubResource("1")
+custom_styles/normal = SubResource("StyleBoxFlat_1")
 theme_override_font_sizes/font_size = 22
 custom_minimum_size = Vector2(120, 60)
 disabled = true
@@ -143,13 +143,13 @@ value = 0
 
 [node name="BtnGuard" type="Button" parent="ActionButtons"]
 text = "防御"
-custom_styles/normal = SubResource("1")
+custom_styles/normal = SubResource("StyleBoxFlat_1")
 theme_override_font_sizes/font_size = 22
 custom_minimum_size = Vector2(120, 60)
 
 [node name="BtnAuto" type="Button" parent="ActionButtons"]
 text = "自动"
-custom_styles/normal = SubResource("1")
+custom_styles/normal = SubResource("StyleBoxFlat_1")
 theme_override_font_sizes/font_size = 22
 custom_minimum_size = Vector2(100, 60)
 toggle_mode = true
@@ -169,7 +169,7 @@ offset_right = 0
 offset_top = 0
 offset_bottom = 0
 visible = false
-theme_override_styles/panel = SubResource("1")
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
 
 [node name="ResultContent" type="VBoxContainer" parent="BattleResult"]
 alignment = 1
@@ -185,6 +185,6 @@ theme_override_constants/separation = 10
 
 [node name="BtnContinue" type="Button" parent="ResultContent"]
 text = "继续"
-custom_styles/normal = SubResource("1")
+custom_styles/normal = SubResource("StyleBoxFlat_1")
 theme_override_font_sizes/font_size = 24
 custom_minimum_size = Vector2(200, 60)

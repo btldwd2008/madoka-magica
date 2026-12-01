@@ -74,7 +74,7 @@ theme_override_colors/font_color = Color(0.7, 0.9, 1, 1)
 
 [node name="BtnBack" type="Button" parent="TopBar"]
 text = "返回"
-custom_styles/normal = SubResource("1")
+custom_styles/normal = SubResource("StyleBoxFlat_1")
 theme_override_font_sizes/font_size = 16
 custom_minimum_size = Vector2(80, 40)
 
@@ -108,13 +108,13 @@ alignment = 1
 
 [node name="BtnSingle" type="Button" parent="PullButtons"]
 text = "单抽\n160"
-custom_styles/normal = SubResource("2")
+custom_styles/normal = SubResource("StyleBoxFlat_2")
 theme_override_font_sizes/font_size = 18
 custom_minimum_size = Vector2(120, 80)
 
 [node name="BtnTen" type="Button" parent="PullButtons"]
 text = "十连\n1600"
-custom_styles/normal = SubResource("2")
+custom_styles/normal = SubResource("StyleBoxFlat_2")
 theme_override_font_sizes/font_size = 18
 custom_minimum_size = Vector2(120, 80)
 
@@ -134,13 +134,13 @@ theme_override_colors/font_color = Color(1, 0.6, 0.8, 1)
 
 [node name="BtnHistory" type="Button" parent="BannerContainer"]
 text = "祈愿记录"
-custom_styles/normal = SubResource("1")
+custom_styles/normal = SubResource("StyleBoxFlat_1")
 theme_override_font_sizes/font_size = 16
 custom_minimum_size = Vector2(150, 40)
 
 [node name="BtnRates" type="Button" parent="BannerContainer"]
 text = "概率公示"
-custom_styles/normal = SubResource("1")
+custom_styles/normal = SubResource("StyleBoxFlat_1")
 theme_override_font_sizes/font_size = 16
 custom_minimum_size = Vector2(150, 40)
 
@@ -183,13 +183,13 @@ theme_override_constants/v_separation = 10
 
 [node name="BtnSkipAnimation" type="Button" parent="ResultContainer"]
 text = "跳过动画"
-custom_styles/normal = SubResource("1")
+custom_styles/normal = SubResource("StyleBoxFlat_1")
 theme_override_font_sizes/font_size = 16
 custom_minimum_size = Vector2(150, 40)
 
 [node name="BtnConfirm" type="Button" parent="ResultContainer"]
 text = "确认"
-custom_styles/normal = SubResource("2")
+custom_styles/normal = SubResource("StyleBoxFlat_2")
 theme_override_font_sizes/font_size = 20
 custom_minimum_size = Vector2(200, 60)
 
@@ -204,7 +204,7 @@ offset_right = 0
 offset_top = 0
 offset_bottom = 0
 visible = false
-theme_override_styles/panel = SubResource("1")
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
 
 [node name="HistoryContent" type="VBoxContainer" parent="HistoryPanel"]
 theme_override_constants/separation = 10
@@ -226,7 +226,7 @@ scroll_active = true
 
 [node name="BtnHistoryClose" type="Button" parent="HistoryContent"]
 text = "关闭"
-custom_styles/normal = SubResource("1")
+custom_styles/normal = SubResource("StyleBoxFlat_1")
 theme_override_font_sizes/font_size = 16
 custom_minimum_size = Vector2(150, 40)
 
@@ -241,7 +241,7 @@ offset_right = 0
 offset_top = 0
 offset_bottom = 0
 visible = false
-theme_override_styles/panel = SubResource("1")
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
 
 [node name="RatesContent" type="VBoxContainer" parent="RatesPanel"]
 theme_override_constants/separation = 10
@@ -263,6 +263,6 @@ scroll_active = true
 
 [node name="BtnRatesClose" type="Button" parent="RatesContent"]
 text = "关闭"
-custom_styles/normal = SubResource("1")
+custom_styles/normal = SubResource("StyleBoxFlat_1")
 theme_override_font_sizes/font_size = 16
 custom_minimum_size = Vector2(150, 40)

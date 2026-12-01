@@ -48,7 +48,7 @@ offset_left = 20
 offset_right = -20
 offset_top = 20
 offset_bottom = -20
-theme_override_styles/panel = SubResource("1")
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
 
 [node name="DialogueContent" type="VBoxContainer" parent="DialogueBox"]
 theme_override_constants/separation = 10
@@ -114,7 +114,7 @@ offset_right = -20
 offset_top = 20
 offset_bottom = -20
 visible = false
-theme_override_styles/panel = SubResource("2")
+theme_override_styles/panel = SubResource("StyleBoxFlat_2")
 
 [node name="LLMChatHeader" type="HBoxContainer" parent="LLMChatPanel"]
 theme_override_constants/separation = 10
@@ -165,18 +165,18 @@ placeholder_text = "输入你想对焰说的话..."
 theme_override_font_sizes/font_size = 18
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/caret_color = Color(1, 0.6, 0.7, 1)
-theme_override_styles/normal = SubResource("1")
+theme_override_styles/normal = SubResource("StyleBoxFlat_1")
 custom_minimum_size = Vector2(0, 40)
 
 [node name="LLMSendBtn" type="Button" parent="LLMInputContainer"]
 text = "发送"
-custom_styles/normal = SubResource("1")
+custom_styles/normal = SubResource("StyleBoxFlat_1")
 theme_override_font_sizes/font_size = 18
 custom_minimum_size = Vector2(80, 40)
 
 [node name="LLMEndBtn" type="Button" parent="LLMInputContainer"]
 text = "结束对话"
-custom_styles/normal = SubResource("1")
+custom_styles/normal = SubResource("StyleBoxFlat_1")
 theme_override_font_sizes/font_size = 16
 custom_minimum_size = Vector2(100, 40)
 
@@ -199,19 +199,19 @@ theme_override_colors/font_color = Color(1, 0.9, 0.95, 1)
 
 [node name="BtnSkip" type="Button" parent="TopBar"]
 text = "跳过"
-custom_styles/normal = SubResource("1")
+custom_styles/normal = SubResource("StyleBoxFlat_1")
 theme_override_font_sizes/font_size = 16
 custom_minimum_size = Vector2(70, 35)
 
 [node name="BtnAuto" type="Button" parent="TopBar"]
 text = "自动"
-custom_styles/normal = SubResource("1")
+custom_styles/normal = SubResource("StyleBoxFlat_1")
 theme_override_font_sizes/font_size = 16
 custom_minimum_size = Vector2(70, 35)
 toggle_mode = true
 
 [node name="BtnLog" type="Button" parent="TopBar"]
 text = "回顾"
-custom_styles/normal = SubResource("1")
+custom_styles/normal = SubResource("StyleBoxFlat_1")
 theme_override_font_sizes/font_size = 16
 custom_minimum_size = Vector2(70, 35)

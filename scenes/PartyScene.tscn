@@ -59,7 +59,7 @@ theme_override_constants/outline_size = 2
 
 [node name="BtnBack" type="Button" parent="TopBar"]
 text = "返回"
-custom_styles/normal = SubResource("1")
+custom_styles/normal = SubResource("StyleBoxFlat_1")
 theme_override_font_sizes/font_size = 16
 custom_minimum_size = Vector2(80, 40)
 
@@ -100,31 +100,31 @@ theme_override_constants/v_separation = 10
 
 [node name="Slot1" type="Panel" parent="PartySlots"]
 custom_minimum_size = Vector2(160, 200)
-theme_override_styles/panel = SubResource("2")
+theme_override_styles/panel = SubResource("StyleBoxFlat_2")
 
 [node name="Slot2" type="Panel" parent="PartySlots"]
 custom_minimum_size = Vector2(160, 200)
-theme_override_styles/panel = SubResource("2")
+theme_override_styles/panel = SubResource("StyleBoxFlat_2")
 
 [node name="Slot3" type="Panel" parent="PartySlots"]
 custom_minimum_size = Vector2(160, 200)
-theme_override_styles/panel = SubResource("2")
+theme_override_styles/panel = SubResource("StyleBoxFlat_2")
 
 [node name="Slot4" type="Panel" parent="PartySlots"]
 custom_minimum_size = Vector2(160, 200)
-theme_override_styles/panel = SubResource("2")
+theme_override_styles/panel = SubResource("StyleBoxFlat_2")
 
 [node name="Slot5" type="Panel" parent="PartySlots"]
 custom_minimum_size = Vector2(160, 200)
-theme_override_styles/panel = SubResource("2")
+theme_override_styles/panel = SubResource("StyleBoxFlat_2")
 
 [node name="Slot6" type="Panel" parent="PartySlots"]
 custom_minimum_size = Vector2(160, 200)
-theme_override_styles/panel = SubResource("2")
+theme_override_styles/panel = SubResource("StyleBoxFlat_2")
 
 [node name="SupportSlot" type="Panel" parent="PartyContainer"]
 custom_minimum_size = Vector2(0, 180)
-theme_override_styles/panel = SubResource("1")
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
 
 [node name="SupportLabel" type="Label" parent="SupportSlot"]
 text = "支援位 (好友/助战)"
@@ -142,7 +142,7 @@ offset_left = 10
 offset_right = -10
 offset_top = 10
 offset_bottom = -10
-theme_override_styles/panel = SubResource("1")
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
 
 [node name="DetailScroll" type="ScrollContainer" parent="DetailPanel" layout_mode=3]
 anchors_preset = 15

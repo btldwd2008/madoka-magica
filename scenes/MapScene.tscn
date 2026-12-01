@@ -81,7 +81,7 @@ size = Vector2(150, 20)
 
 [node name="MinimapBtn" type="Button" parent="TopBar"]
 text = "小地图"
-custom_styles/normal = SubResource("1")
+custom_styles/normal = SubResource("StyleBoxFlat_1")
 theme_override_font_sizes/font_size = 16
 custom_minimum_size = Vector2(80, 40)
 
@@ -100,25 +100,25 @@ alignment = 1
 
 [node name="BtnParty" type="Button" parent="BottomBar"]
 text = "队伍"
-custom_styles/normal = SubResource("1")
+custom_styles/normal = SubResource("StyleBoxFlat_1")
 theme_override_font_sizes/font_size = 18
 custom_minimum_size = Vector2(100, 50)
 
 [node name="BtnBag" type="Button" parent="BottomBar"]
 text = "背包"
-custom_styles/normal = SubResource("1")
+custom_styles/normal = SubResource("StyleBoxFlat_1")
 theme_override_font_sizes/font_size = 18
 custom_minimum_size = Vector2(100, 50)
 
 [node name="BtnGacha" type="Button" parent="BottomBar"]
 text = "祈愿"
-custom_styles/normal = SubResource("1")
+custom_styles/normal = SubResource("StyleBoxFlat_1")
 theme_override_font_sizes/font_size = 18
 custom_minimum_size = Vector2(100, 50)
 
 [node name="BtnMenu" type="Button" parent="BottomBar"]
 text = "菜单"
-custom_styles/normal = SubResource("1")
+custom_styles/normal = SubResource("StyleBoxFlat_1")
 theme_override_font_sizes/font_size = 18
 custom_minimum_size = Vector2(100, 50)
 
@@ -133,7 +133,7 @@ offset_right = 0
 offset_top = 0
 offset_bottom = 0
 visible = false
-theme_override_styles/panel = SubResource("1")
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
 
 [node name="NodeInfoContent" type="VBoxContainer" parent="NodeInfoPanel"]
 theme_override_constants/separation = 10
@@ -160,6 +160,6 @@ autowrap_mode = 1
 
 [node name="BtnMove" type="Button" parent="NodeInfoContent"]
 text = "前往 (消耗 1 AP)"
-custom_styles/normal = SubResource("1")
+custom_styles/normal = SubResource("StyleBoxFlat_1")
 theme_override_font_sizes/font_size = 18
 custom_minimum_size = Vector2(0, 50)
