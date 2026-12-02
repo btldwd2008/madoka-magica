@@ -172,6 +172,10 @@ jobs:
           echo "=== Pre-export C# DLL check ==="
           ls -la .godot/mono/temp/bin/Release/ 2>/dev/null || echo "Release dir not found"
           find .godot -name "MadokaMagica.dll" 2>/dev/null || echo "MadokaMagica.dll not found anywhere"
+          echo "=== .NET info for Godot ==="
+          which dotnet
+          dotnet --info 2>&1 | head -20
+          echo "DOTNET_ROOT=$DOTNET_ROOT"
           godot --headless --export-release "Android" build/MadokaMagica-release.apk
 
       # ===== Verify APK =====
