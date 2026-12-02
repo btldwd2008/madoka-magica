@@ -247,11 +247,11 @@ func _on_skill_used(caster: Dictionary, skill_data: Dictionary):
 
 func _on_damage_dealt(target: Dictionary, result: Dictionary):
 	var color = "#44ff44"
-    if result.Damage > 0:
-        color = "#ff4444"
+	if result.Damage > 0:
+		color = "#ff4444"
 	var crit_text = ""
-    if result.IsCritical:
-        crit_text = "[color=#ffff00] 暴击！[/color]"
+	if result.IsCritical:
+		crit_text = "[color=#ffff00] 暴击！[/color]"
 	var eff_text = ""
 	if result.Effectiveness > 1.0:
 		eff_text = " [color=#00ff00]弱点！[/color]"
@@ -404,8 +404,8 @@ func _select_target(unit_id: String, skill_data: Dictionary):
 	
 	# 检查是否选够了目标
 	var required = 1
-    if skill_data.TargetType == 2:
-        required = skill_data.TargetCount
+	if skill_data.TargetType == 2:
+		required = skill_data.TargetCount
 	if skill_data.TargetType in [1, 4]: # 全体
 		required = 999
 	
@@ -422,8 +422,8 @@ func _confirm_targets(skill_data: Dictionary):
 		var ui_data = unit_ui_instances[unit_id]
 		var unit = _find_unit_by_id(unit_id)
 		ui_data["panel"].modulate = Color(0.5, 0.5, 0.5, 0.7)
-    if unit.IsAlive:
-        modulate = Color(1, 1, 1, 1)
+	if unit.IsAlive:
+		ui_data["panel"].modulate = Color(1, 1, 1, 1)
 	
 	# 执行技能
 	var acting_unit = current_battle.ActionOrder[BattleSystem.CurrentActionIndex]

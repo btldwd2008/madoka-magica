@@ -187,7 +187,7 @@ func save_settings():
     else:
         config.Language = "ja"
     if language_option.get_selected_id() == 0:
-        Language = "zh_CN"
+        config.Language = "zh_CN"
     config.TextSpeed = text_speed_slider.value
     config.AutoPlayDelay = auto_play_slider.value
     config.SkipReadText = skip_read_check.button_pressed
@@ -303,10 +303,7 @@ func _on_mute_bg_toggled(pressed):
 
 func _on_vsync_toggled(pressed):
     Config.Instance.VSyncEnabled = pressed
-    if pressed:
-        DisplayServer.set_vsync_mode(DisplayServer.VSYNC_MODE_ENABLED)
-    else:
-        DisplayServer.set_vsync_mode(DisplayServer.VSYNC_MODE_DISABLED)
+    Engine.vsync_enabled = pressed
     Config.Instance.Save()
 
 func _on_frame_rate_changed(idx):
@@ -320,9 +317,9 @@ func _on_frame_rate_changed(idx):
 func _on_render_scale_changed(idx):
     Config.Instance.RenderScale = idx
     match idx:
-        0: RenderingServer.target_size_multiplier = 1.0
-        1: RenderingServer.target_size_multiplier = 0.75
-        2: RenderingServer.target_size_multiplier = 0.5
+        0: RenderingServer.set_target_size_multiplier(1.0)
+        1: RenderingServer.set_target_size_multiplier(0.75)
+        2: RenderingServer.set_target_size_multiplier(0.5)
     Config.Instance.Save()
 
 func _on_bloom_toggled(pressed):
