@@ -208,7 +208,9 @@ func show_detail(item_id: String, btn: Button):
     detail_desc.text = current_item_data.Description
     
     var save = SaveManager.Instance.CurrentSave
-    var count = if save then save.GetItemCount(item_id) else 0
+    var count = 0
+    if save:
+        count = save.GetItemCount(item_id)
     detail_count.text = "持有: %d" % count
     
     if current_item_data.IconPath != "":

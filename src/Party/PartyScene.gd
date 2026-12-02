@@ -34,7 +34,9 @@ func _refresh_party():
 	
 	for i in range(6):
 		var slot = slot_instances[i]
-		var char_id = if i < party.size() then party[i] else null
+		var char_id = null
+		if i < party.size():
+			char_id = party[i]
 		
 		_clear_slot(slot)
 		
@@ -107,7 +109,10 @@ func _select_slot(slot_index: int):
 	# 高亮选中
 	for i in range(slot_instances.size()):
 		var s = slot_instances[i]
-		s.modulate = if i == slot_index then Color(1, 1, 1, 1) else Color(0.8, 0.8, 0.8, 1)
+		var slot_color = Color(0.8, 0.8, 0.8, 1)
+		if i == slot_index:
+			slot_color = Color(1, 1, 1, 1)
+		s.modulate = slot_color
 	
 	if char_id:
 		selected_unit = GameData.GetCharacter(char_id)

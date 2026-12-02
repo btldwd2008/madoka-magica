@@ -186,10 +186,12 @@ func _update_skill_cards():
 		var ult_data = GameData.GetSkill(acting_unit.Ultimate.SkillId)
 		btn_ultimate.disabled = (current_battle.PlayerEnergy[acting_unit.UnitId] < 100)
 		ultimate_gauge.value = current_battle.PlayerEnergy[acting_unit.UnitId]
-		btn_ultimate.text = if ult_data then "奥义: %s" % ult_data.Name else "奥义"
-	else:
-		btn_ultimate.disabled = true
-		btn_ultimate.text = "无奥义"
+		btn_ultimate.text = "奥义"
+		if ult_data:
+			btn_ultimate.text = "奥义: %s" % ult_data.Name
+		else:
+			btn_ultimate.disabled = true
+			btn_ultimate.text = "无奥义"
 
 func _update_ui():
 	if not current_battle:
@@ -197,7 +199,7 @@ func _update_ui():
 	
 	turn_info.text = "第 %d 回合 - %s" % [
 		current_battle.Turn,
-		if current_battle.CurrentTurnOwner == 0 then "我方行动" else "敌方行动"
+		"我方行动" if current_battle.CurrentTurnOwner == 0 else "敌方行动"
 	]
 	
 	sp_label.text = "%d/%d" % [current_battle.PlayerSP, current_battle.MaxSP]
@@ -244,8 +246,12 @@ func _on_skill_used(caster: Dictionary, skill_data: Dictionary):
 			AudioManager.PlaySE(skill_data.SfxPath)
 
 func _on_damage_dealt(target: Dictionary, result: Dictionary):
-	var color = if result.Damage > 0 then "#ff4444" else "#44ff44"
-	var crit_text = if result.IsCritical then "[color=#ffff00] 暴击！[/color]" else ""
+	var color = "#44ff44"
+    if result.Damage > 0:
+        color = = "#ff4444"
+	var crit_text = ""
+    if result.IsCritical:
+        crit_text = = "[color=#ffff00] 暴击！[/color]"
 	var eff_text = ""
 	if result.Effectiveness > 1.0:
 		eff_text = " [color=#00ff00]弱点！[/color]"
@@ -295,7 +301,10 @@ func _show_rewards(rewards: Dictionary):
 		var item_id = item_pair[0]
 		var count = item_pair[1]
 		var item = GameData.GetItem(item_id)
-		_add_reward_item("%s x%d" % [if item then item.Name else item_id, count])
+		var item_name = item_id
+		if item:
+			item_name = item.Name
+		_add_reward_item("%s x%d" % [item_name, count])
 
 func _add_reward_item(text: String):
 	var label = Label.new()
@@ -394,7 +403,9 @@ func _select_target(unit_id: String, skill_data: Dictionary):
 	selected_targets.append(unit_id)
 	
 	# 检查是否选够了目标
-	var required = if skill_data.TargetType == 2 then skill_data.TargetCount else 1
+	var required = 1
+    if skill_data.TargetType == 2:
+        required = = skill_data.TargetCount
 	if skill_data.TargetType in [1, 4]: # 全体
 		required = 999
 	
@@ -410,7 +421,9 @@ func _confirm_targets(skill_data: Dictionary):
 	for unit_id in unit_ui_instances:
 		var ui_data = unit_ui_instances[unit_id]
 		var unit = _find_unit_by_id(unit_id)
-		ui_data["panel"].modulate = if unit.IsAlive then Color(1, 1, 1, 1) else Color(0.5, 0.5, 0.5, 0.7)
+		ui_data["panel"].modulate = Color(0.5, 0.5, 0.5, 0.7)
+    if unit.IsAlive:
+        modulate = = Color(1, 1, 1, 1)
 	
 	# 执行技能
 	var acting_unit = current_battle.ActionOrder[BattleSystem.CurrentActionIndex]

@@ -37,7 +37,9 @@ func update_continue_button():
     if not has_save:
         btn_continue.text = "继续游戏 (无存档)"
     else:
-        var chapter = if save.CurrentChapter != "" then save.CurrentChapter else "序章"
+        var chapter = "序章"
+    if save.CurrentChapter != "":
+        chapter = = save.CurrentChapter
         var playtime = format_time(save.PlayTimeSeconds)
         btn_continue.text = "继续游戏 [%s | %s]" % [chapter, playtime]
 

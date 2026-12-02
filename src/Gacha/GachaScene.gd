@@ -73,7 +73,10 @@ func _refresh_pool_info():
 			if parts.size() >= 2:
 				var char_data = GameData.GetCharacter(parts[0])
 				var form_name = parts[1]
-				names.append("%s (%s)" % [if char_data then char_data.Name else parts[0], form_name])
+				var char_name = parts[0]
+			if char_data:
+				char_name = char_data.Name
+			names.append("%s (%s)" % [char_name, form_name])
 		rateup_text += ", ".join(names)
 	else:
 		rateup_text += "无"
@@ -263,7 +266,7 @@ func _refresh_history():
 		var time_str = Time.get_datetime_string_from_unix_time(entry.Timestamp)
 		var color = _get_rarity_color(entry.Rarity)
 		history_list.append_text("[color=#888888]%s[/color] [color=%s]%s[/color] %s\n" % [
-			time_str, color, entry.Name, if entry.IsNew then "NEW" else ""
+			time_str, color, entry.Name, "NEW" if entry.IsNew else ""
 		])
 
 func _show_rates():
@@ -294,8 +297,11 @@ func _refresh_rates():
 			var parts = ru.split(":")
 			if parts.size() >= 3:
 				var char = GameData.GetCharacter(parts[0])
+				var char_name = parts[0]
+				if char:
+					char_name = char.Name
 				rates_list.append_text("  %s (%s): %.3f%%\n" % [
-					if char then char.Name else parts[0],
+					char_name,
 					parts[1],
 					float(parts[2]) * 100
 				])
@@ -319,7 +325,10 @@ func _refresh_rates():
 			var parts = item_str.split(":")
 			if parts.size() >= 4:
 				var item = GameData.GetItem(parts[0])
-				rates_list.append_text("  %s: %.2f%%\n" % [if item then item.Name else parts[0], float(parts[2]) * 100])
+				var item_name = parts[0]
+				if item:
+					item_name = item.Name
+				rates_list.append_text("  %s: %.2f%%\n" % [item_name, float(parts[2]) * 100])
 
 func _get_rarity_color(rarity: int) -> String:
 	match rarity:
