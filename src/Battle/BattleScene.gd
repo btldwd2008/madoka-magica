@@ -197,10 +197,8 @@ func _update_ui():
 	if not current_battle:
 		return
 	
-	turn_info.text = "第 %d 回合 - %s" % [
-		current_battle.Turn,
-		"我方行动" if current_battle.CurrentTurnOwner == 0 else "敌方行动"
-	]
+	var turn_owner_text = "我方行动" if current_battle.CurrentTurnOwner == 0 else "敌方行动"
+	turn_info.text = "第 %d 回合 - %s" % [current_battle.Turn, turn_owner_text]
 	
 	sp_label.text = "%d/%d" % [current_battle.PlayerSP, current_battle.MaxSP]
 	sp_bar.max_value = current_battle.MaxSP

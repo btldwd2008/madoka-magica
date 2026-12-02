@@ -74,9 +74,9 @@ func _refresh_pool_info():
 				var char_data = GameData.GetCharacter(parts[0])
 				var form_name = parts[1]
 				var char_name = parts[0]
-			if char_data:
-				char_name = char_data.Name
-			names.append("%s (%s)" % [char_name, form_name])
+				if char_data:
+					char_name = char_data.Name
+				names.append("%s (%s)" % [char_name, form_name])
 		rateup_text += ", ".join(names)
 	else:
 		rateup_text += "无"
