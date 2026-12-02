@@ -173,7 +173,10 @@ jobs:
           dotnet build -c Release
           echo "=== Pre-export C# DLL check ==="
           ls -la .godot/mono/temp/bin/Release/MadokaMagica.dll 2>/dev/null || echo "DLL not found!"
-          find .godot -name "MadokaMagica.dll" 2>/dev/null || echo "MadokaMagica.dll not found anywhere"
+          # 再次运行 Godot 以识别新生成的 C# 类
+          godot --headless --path . --quit || true
+          echo "=== Post-warmup C# DLL check ==="
+          ls -la .godot/mono/temp/bin/Release/MadokaMagica.dll 2>/dev/null || echo "DLL not found after warmup!"
           echo "=== .NET info for Godot ==="
           which dotnet
           echo "DOTNET_ROOT=$DOTNET_ROOT"
