@@ -77,9 +77,9 @@ jobs:
         with:
           version: ${{ env.GODOT_VERSION }}
           channel: stable
-          dotnet: true
+          use-dotnet: true
+          include-templates: true
           cache: true
-          export_templates: android_debug,android_release
 
       # ===== Configure Android environment =====
       - name: Configure Android environment
