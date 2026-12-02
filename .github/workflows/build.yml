@@ -167,16 +167,9 @@ jobs:
       - name: Export Android APK
         run: |
           mkdir -p build
-          # 构建 C# 项目（确保 DLL 在 .godot/mono 中）
-          dotnet build -c Release
-          echo "=== Pre-export C# DLL check ==="
-          ls -la .godot/mono/temp/bin/Release/MadokaMagica.dll 2>/dev/null || echo "DLL not found!"
-          # 让 Godot 自己构建 C# 项目，确保类型注册正确
-          export DOTNET_ROOT=/usr/share/dotnet
+          echo "=== .NET info for Godot ==="
+          which dotnet
           echo "DOTNET_ROOT=$DOTNET_ROOT"
-          godot --headless --path . --build --quit || true
-          echo "=== Post-Godot-build C# DLL check ==="
-          ls -la .godot/mono/temp/bin/Release/MadokaMagica.dll 2>/dev/null || echo "DLL not found after Godot build!"
           godot --headless --export-release "Android" build/MadokaMagica-release.apk
 
       # ===== Verify APK =====
