@@ -171,10 +171,6 @@ jobs:
           dotnet build -c Release
           echo "=== Pre-export C# DLL check ==="
           ls -la .godot/mono/temp/bin/Release/MadokaMagica.dll 2>/dev/null || echo "DLL not found!"
-          # 让 Godot 自己处理 C# 构建，确保类型注册正确
-          godot --headless --path . --build
-          echo "=== Post-Godot-build C# DLL check ==="
-          ls -la .godot/mono/temp/bin/Release/MadokaMagica.dll 2>/dev/null || echo "DLL not found after Godot build!"
           echo "=== .NET info for Godot ==="
           which dotnet
           echo "DOTNET_ROOT=$DOTNET_ROOT"
