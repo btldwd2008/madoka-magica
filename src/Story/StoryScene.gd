@@ -81,7 +81,7 @@ func _on_dialogue(dialogue: Dictionary):
 		speaker_name.theme_override_colors["font_color"] = Color(0.7, 0.8, 1, 1)
 	else:
 		var char_data = GameData.GetCharacter(speaker_id)
-		speaker_name.text = char_data.Name if char_data else speaker_id
+		speaker_name.text = if char_data then char_data.Name else speaker_id
 		speaker_name.visible = true
 		speaker_name.theme_override_colors["font_color"] = _get_character_color(speaker_id)
 	

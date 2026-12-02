@@ -129,7 +129,7 @@ func _init_options():
 func load_settings():
     var config = Config.Instance
     
-    language_option.select(0 if config.Language == "zh_CN" else 1 if config.Language == "zh_TW" else 2 if config.Language == "en" else 3)
+    language_option.select(if config.Language == "zh_CN" then 0 else if config.Language == "zh_TW" then 1 else if config.Language == "en" then 2 else 3)
     text_speed_slider.value = config.TextSpeed
     text_speed_value.text = "%.2f 秒/字" % config.TextSpeed
     auto_play_slider.value = config.AutoPlayDelay
@@ -172,7 +172,7 @@ func load_settings():
 func save_settings():
     var config = Config.Instance
     
-    config.Language = "zh_CN" if language_option.get_selected_id() == 0 else "zh_TW" if language_option.get_selected_id() == 1 else "en" if language_option.get_selected_id() == 2 else "ja"
+    config.Language = if language_option.get_selected_id() == 0 then "zh_CN" else if language_option.get_selected_id() == 1 then "zh_TW" else if language_option.get_selected_id() == 2 then "en" else "ja"
     config.TextSpeed = text_speed_slider.value
     config.AutoPlayDelay = auto_play_slider.value
     config.SkipReadText = skip_read_check.button_pressed
@@ -253,25 +253,25 @@ func _on_confirm_pull_toggled(pressed):
 func _on_master_volume_changed(value):
     master_value.text = "%d%%" % (value * 100)
     Config.Instance.MasterVolume = value
-    var db = 20 * (log(value) / log(10)) if value > 0 else -80
+    var db = if value > 0 then 20 * (log(value) / log(10)) else -80
     AudioServer.set_bus_volume_db(AudioServer.get_bus_index("Master"), db)
 
 func _on_bgm_volume_changed(value):
     bgm_value.text = "%d%%" % (value * 100)
     Config.Instance.BGMVolume = value
-    var db = 20 * (log(value) / log(10)) if value > 0 else -80
+    var db = if value > 0 then 20 * (log(value) / log(10)) else -80
     AudioServer.set_bus_volume_db(AudioServer.get_bus_index("BGM"), db)
 
 func _on_se_volume_changed(value):
     se_value.text = "%d%%" % (value * 100)
     Config.Instance.SEVolume = value
-    var db = 20 * (log(value) / log(10)) if value > 0 else -80
+    var db = if value > 0 then 20 * (log(value) / log(10)) else -80
     AudioServer.set_bus_volume_db(AudioServer.get_bus_index("SE"), db)
 
 func _on_voice_volume_changed(value):
     voice_value.text = "%d%%" % (value * 100)
     Config.Instance.VoiceVolume = value
-    var db = 20 * (log(value) / log(10)) if value > 0 else -80
+    var db = if value > 0 then 20 * (log(value) / log(10)) else -80
     AudioServer.set_bus_volume_db(AudioServer.get_bus_index("Voice"), db)
 
 func _on_mute_bg_toggled(pressed):
@@ -280,7 +280,10 @@ func _on_mute_bg_toggled(pressed):
 
 func _on_vsync_toggled(pressed):
     Config.Instance.VSyncEnabled = pressed
-    DisplayServer.set_vsync_mode(if pressed then DisplayServer.VSYNC_MODE_ENABLED else DisplayServer.VSYNC_MODE_DISABLED)
+    if pressed:
+        DisplayServer.set_vsync_mode(DisplayServer.VSYNC_MODE_ENABLED)
+    else:
+        DisplayServer.set_vsync_mode(DisplayServer.VSYNC_MODE_DISABLED)
     Config.Instance.Save()
 
 func _on_frame_rate_changed(idx):

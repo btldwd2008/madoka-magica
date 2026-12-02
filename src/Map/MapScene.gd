@@ -142,7 +142,7 @@ func _show_node_info(node_data: Dictionary):
 	node_info_panel.visible = true
 	node_name_label.text = node_data.NodeName
 	node_type_label.text = "类型: %s" % _get_node_type_name(node_data.NodeType)
-	node_desc_label.text = node_data.EventId if node_data.EventId else "普通节点"
+	node_desc_label.text = if node_data.EventId then node_data.EventId else "普通节点"
 	
 	btn_move.disabled = MapSystem.CurrentActionPoints <= 0
 	btn_move.text = "前往 (消耗 1 AP, 剩余 %d)" % MapSystem.CurrentActionPoints
@@ -212,7 +212,7 @@ func _update_ap_display():
 
 func _on_encounter(encounter_result: Dictionary):
 	# 显示遭遇提示，然后进入战斗
-	var msg = "遭遇敌人！" if not encounter_result.IsBoss else "Boss 战！"
+	var msg = if not encounter_result.IsBoss then "遭遇敌人！" else "Boss 战！"
 	_add_log("[color=#ff8844]%s[/color]" % msg)
 	
 	# 延迟进入战斗场景
@@ -235,7 +235,7 @@ func _show_reward_popup(reward_data: Dictionary):
 		var item_id = item_pair[0]
 		var count = item_pair[1]
 		var item = GameData.GetItem(item_id)
-		texts.append("%s x%d" % [item.Name if item else item_id, count])
+		texts.append("%s x%d" % [if item then item.Name else item_id, count])
 	
 	if texts.size() > 0:
 		_add_log("[color=#88ff88]获得: %s[/color]" % ", ".join(texts))

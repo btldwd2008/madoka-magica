@@ -145,7 +145,7 @@ func show_cg_detail(cg_id: String, unlocked: bool):
     
     cg_detail_name.text = cg_data.Name
     cg_detail_desc.text = cg_data.Description
-    cg_detail_unlock.text = "解锁条件: " + (cg_data.UnlockCondition if cg_data.UnlockCondition != "" else "无")
+    cg_detail_unlock.text = "解锁条件: " + (if cg_data.UnlockCondition != "" then cg_data.UnlockCondition else "无")
     
     if unlocked and cg_data.ImagePath != "":
         cg_detail_image.texture = load(cg_data.ImagePath)
@@ -186,7 +186,7 @@ func create_music_item(track_data, unlocked: bool) -> HBoxContainer:
     var name_label = Label.new()
     name_label.text = track_data.Title
     name_label.add_theme_font_size_override("font_size", 18)
-    name_label.add_theme_color_override("font_color", Color(1, 0.95, 0.9) if unlocked else Color(0.5, 0.5, 0.5))
+    name_label.add_theme_color_override("font_color", if unlocked then Color(1, 0.95, 0.9) else Color(0.5, 0.5, 0.5))
     vbox.add_child(name_label)
     
     var info_label = Label.new()
@@ -197,7 +197,7 @@ func create_music_item(track_data, unlocked: bool) -> HBoxContainer:
     
     if not unlocked:
         var lock_label = Label.new()
-        lock_label.text = "🔒 " + (track_data.UnlockCondition if track_data.UnlockCondition != "" else "未解锁")
+        lock_label.text = "🔒 " + (if track_data.UnlockCondition != "" then track_data.UnlockCondition else "未解锁")
         lock_label.add_theme_font_size_override("font_size", 14)
         lock_label.add_theme_color_override("font_color", Color(0.7, 0.6, 0.8))
         vbox.add_child(lock_label)
@@ -276,7 +276,7 @@ func create_memory_button(mem_data, owned: bool) -> Button:
     name_label.text = mem_data.Name
     name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     name_label.add_theme_font_size_override("font_size", 16)
-    name_label.add_theme_color_override("font_color", Color(1, 0.95, 0.9) if owned else Color(0.5, 0.5, 0.5))
+    name_label.add_theme_color_override("font_color", if owned then Color(1, 0.95, 0.9) else Color(0.5, 0.5, 0.5))
     name_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     vbox.add_child(name_label)
     
@@ -284,7 +284,7 @@ func create_memory_button(mem_data, owned: bool) -> Button:
     attr_label.text = mem_data.AttributeText
     attr_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     attr_label.add_theme_font_size_override("font_size", 12)
-    attr_label.add_theme_color_override("font_color", Color(0.7, 1, 0.7) if owned else Color(0.5, 0.5, 0.5))
+    attr_label.add_theme_color_override("font_color", if owned then Color(0.7, 1, 0.7) else Color(0.5, 0.5, 0.5))
     vbox.add_child(attr_label)
     
     if not owned:
@@ -310,7 +310,7 @@ func show_memory_detail(mem_id: String, owned: bool):
     
     cg_detail_name.text = mem_data.Name
     cg_detail_desc.text = mem_data.Description + "\n\n效果: " + mem_data.AttributeText
-    cg_detail_unlock.text = "解锁条件: " + (mem_data.UnlockCondition if mem_data.UnlockCondition != "" else "无")
+    cg_detail_unlock.text = "解锁条件: " + (if mem_data.UnlockCondition != "" then mem_data.UnlockCondition else "无")
     cg_detail_unlock.visible = not owned
     
     if owned and mem_data.IconPath != "":
@@ -358,7 +358,7 @@ func create_enemy_button(enemy_data, defeated: bool, count: int) -> Button:
     name_label.text = enemy_data.Name
     name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     name_label.add_theme_font_size_override("font_size", 16)
-    name_label.add_theme_color_override("font_color", Color(1, 0.95, 0.9) if defeated else Color(0.5, 0.5, 0.5))
+    name_label.add_theme_color_override("font_color", if defeated then Color(1, 0.95, 0.9) else Color(0.5, 0.5, 0.5))
     vbox.add_child(name_label)
     
     var count_label = Label.new()
@@ -422,7 +422,7 @@ func show_enemy_detail(enemy_id: String, defeated: bool):
     
     for drop in enemy_data.DropTable:
         var item_data = GameData.Instance.GetItem(drop.ItemId)
-        var drop_text = "  %s x%d~%d (%.0f%%)" % [item_data.Name if item_data else drop.ItemId, drop.MinCount, drop.MaxCount, drop.Rate * 100]
+        var drop_text = "  %s x%d~%d (%.0f%%)" % [if item_data then item_data.Name else drop.ItemId, drop.MinCount, drop.MaxCount, drop.Rate * 100]
         var drop_label = Label.new()
         drop_label.text = drop_text
         drop_label.add_theme_font_size_override("font_size", 14)
@@ -477,7 +477,7 @@ func create_achievement_item(ach_data, unlocked: bool) -> HBoxContainer:
     var name_label = Label.new()
     name_label.text = ach_data.Name
     name_label.add_theme_font_size_override("font_size", 18)
-    name_label.add_theme_color_override("font_color", Color(1, 0.95, 0.9) if unlocked else Color(0.5, 0.5, 0.5))
+    name_label.add_theme_color_override("font_color", if unlocked then Color(1, 0.95, 0.9) else Color(0.5, 0.5, 0.5))
     vbox.add_child(name_label)
     
     var desc_label = Label.new()

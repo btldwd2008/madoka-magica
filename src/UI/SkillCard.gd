@@ -23,10 +23,10 @@ func setup(skill_inst_data: Dictionary, skill_def: Dictionary):
 	cost_label.text = "SP %d" % skill_data.Cost
 	
 	var type_names = ["主动", "被动", "奥义", "普攻"]
-	type_label.text = type_names[skill_data.Type] if skill_data.Type < type_names.size() else "未知"
+	type_label.text = if skill_data.Type < type_names.size() then type_names[skill_data.Type] else "未知"
 	
 	var target_names = ["单体敌人", "全体敌人", "指定数量敌人", "单体我方", "全体我方", "自身", "随机"]
-	target_label.text = target_names[skill_data.TargetType] if skill_data.TargetType < target_names.size() else "未知"
+	target_label.text = if skill_data.TargetType < target_names.size() then target_names[skill_data.TargetType] else "未知"
 	
 	level_label.text = "Lv. %d" % skill_inst.Level
 	
@@ -37,4 +37,4 @@ func setup(skill_inst_data: Dictionary, skill_def: Dictionary):
 
 func set_affordable(can_afford: bool):
 	disabled = not can_afford
-	modulate = Color(1, 1, 1, 1) if can_afford else Color(0.5, 0.5, 0.5, 0.7)
+	modulate = if can_afford then Color(1, 1, 1, 1) else Color(0.5, 0.5, 0.5, 0.7)
