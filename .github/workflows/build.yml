@@ -165,6 +165,8 @@ jobs:
 
       # ===== Export Android APK =====
       - name: Export Android APK
+        env:
+          DOTNET_ROOT: /usr/share/dotnet
         run: |
           mkdir -p build
           echo "=== .NET info for Godot ==="
