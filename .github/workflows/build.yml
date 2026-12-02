@@ -165,7 +165,12 @@ jobs:
         run: |
           mkdir -p build
           # 预热 Godot Mono 目录结构，确保 C# 编译输出可见
-          godot --headless --path . --quit || true
+          godot --headless --path . --quit
+          echo "=== Mono directory structure ==="
+          find .godot -name "*.dll" -o -name "*.pdb" 2>/dev/null | head -30 || true
+          echo "=== Godot mono temp bin ==="
+          ls -la .godot/mono/temp/bin/ 2>/dev/null || echo "Directory not found"
+          ls -la .godot/mono/temp/bin/Release/ 2>/dev/null || echo "Release dir not found"
           BUILD_TYPE="${{ github.event.inputs.build_type || 'release' }}"
           if [ "$BUILD_TYPE" = "debug" ]; then
             godot --headless --export-debug "Android" build/MadokaMagica-debug.apk
