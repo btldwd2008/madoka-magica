@@ -167,19 +167,18 @@ jobs:
       - name: Export Android APK
         run: |
           mkdir -p build
-          # 预热 Godot Mono 目录结构，确保 C# 编译输出可见
-          godot --headless --path . --quit
+          # 预热 Godot Mono，确保 C# 支持已初始化
+          echo "=== Warmup 1 ==="
+          godot --headless --path . --quit || true
+          sleep 5
+          echo "=== Warmup 2 ==="
+          godot --headless --path . --quit || true
           echo "=== Mono directory structure ==="
-          find .godot -name "*.dll" -o -name "*.pdb" 2>/dev/null | head -30 || true
+          find .godot -type f 2>/dev/null | head -50 || true
           echo "=== Godot mono temp bin ==="
           ls -la .godot/mono/temp/bin/ 2>/dev/null || echo "Directory not found"
           ls -la .godot/mono/temp/bin/Release/ 2>/dev/null || echo "Release dir not found"
-          BUILD_TYPE="${{ github.event.inputs.build_type || 'release' }}"
-          if [ "$BUILD_TYPE" = "debug" ]; then
-            godot --headless --export-debug "Android" build/MadokaMagica-debug.apk
-          else
-            godot --headless --export-release "Android" build/MadokaMagica-release.apk
-          fi
+          MONO_LOG_LEVEL=debug godot --headless --export-release "Android" build/MadokaMagica-release.apk
 
       # ===== Verify APK =====
       - name: Verify APK
