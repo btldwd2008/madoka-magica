@@ -55,7 +55,7 @@ alignment = 1
 [node name="Title" type="Label" parent="TopBar" layout_mode=3]
 text = "图鉴"
 theme_override_font_size = 32
-theme_override_colors/font_color = Color(1, 0.95, 0.9)
+theme_override_colors/font_color = Color(1, 0.95, 0.9, 1)
 custom_constants/outline_size = 2
 custom_colors/outline_color = Color(0.2, 0.1, 0.3, 1)
 
@@ -145,7 +145,7 @@ stretch_mode = 2
 
 [node name="DetailName" type="Label" parent="DetailContent" layout_mode=3]
 theme_override_font_size = 24
-theme_override_colors/font_color = Color(1, 0.95, 0.9)
+theme_override_colors/font_color = Color(1, 0.95, 0.9, 1)
 
 [node name="DetailDesc" type="Label" parent="DetailContent" layout_mode=3]
 autowrap_mode = 2
@@ -199,7 +199,7 @@ stretch_mode = 2
 
 [node name="EnemyDetailName" type="Label" parent="EnemyDetailContent" layout_mode=3]
 theme_override_font_size = 24
-theme_override_colors/font_color = Color(1, 0.95, 0.9)
+theme_override_colors/font_color = Color(1, 0.95, 0.9, 1)
 
 [node name="EnemyDetailType" type="Label" parent="EnemyDetailContent" layout_mode=3]
 theme_override_font_size = 16
@@ -245,7 +245,7 @@ stretch_mode = 2
 
 [node name="AchievementDetailName" type="Label" parent="AchievementDetailContent" layout_mode=3]
 theme_override_font_size = 24
-theme_override_colors/font_color = Color(1, 0.95, 0.9)
+theme_override_colors/font_color = Color(1, 0.95, 0.9, 1)
 
 [node name="AchievementDetailDesc" type="Label" parent="AchievementDetailContent" layout_mode=3]
 autowrap_mode = 2

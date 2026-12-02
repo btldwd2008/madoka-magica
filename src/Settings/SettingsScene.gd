@@ -280,7 +280,7 @@ func _on_mute_bg_toggled(pressed):
 
 func _on_vsync_toggled(pressed):
     Config.Instance.VSyncEnabled = pressed
-    DisplayServer.set_vsync_mode(if pressed: DisplayServer.VSYNC_MODE_ENABLED else: DisplayServer.VSYNC_MODE_DISABLED)
+    DisplayServer.set_vsync_mode(if pressed then DisplayServer.VSYNC_MODE_ENABLED else DisplayServer.VSYNC_MODE_DISABLED)
     Config.Instance.Save()
 
 func _on_frame_rate_changed(idx):
