@@ -197,7 +197,9 @@ func _update_ui():
 	if not current_battle:
 		return
 	
-	var turn_owner_text = "我方行动" if current_battle.CurrentTurnOwner == 0 else "敌方行动"
+	var turn_owner_text = "敌方行动"
+	if current_battle.CurrentTurnOwner == 0:
+		turn_owner_text = "我方行动"
 	turn_info.text = "第 %d 回合 - %s" % [current_battle.Turn, turn_owner_text]
 	
 	sp_label.text = "%d/%d" % [current_battle.PlayerSP, current_battle.MaxSP]
@@ -246,10 +248,10 @@ func _on_skill_used(caster: Dictionary, skill_data: Dictionary):
 func _on_damage_dealt(target: Dictionary, result: Dictionary):
 	var color = "#44ff44"
     if result.Damage > 0:
-        color = = "#ff4444"
+        color = "#ff4444"
 	var crit_text = ""
     if result.IsCritical:
-        crit_text = = "[color=#ffff00] 暴击！[/color]"
+        crit_text = "[color=#ffff00] 暴击！[/color]"
 	var eff_text = ""
 	if result.Effectiveness > 1.0:
 		eff_text = " [color=#00ff00]弱点！[/color]"
@@ -403,7 +405,7 @@ func _select_target(unit_id: String, skill_data: Dictionary):
 	# 检查是否选够了目标
 	var required = 1
     if skill_data.TargetType == 2:
-        required = = skill_data.TargetCount
+        required = skill_data.TargetCount
 	if skill_data.TargetType in [1, 4]: # 全体
 		required = 999
 	
@@ -421,7 +423,7 @@ func _confirm_targets(skill_data: Dictionary):
 		var unit = _find_unit_by_id(unit_id)
 		ui_data["panel"].modulate = Color(0.5, 0.5, 0.5, 0.7)
     if unit.IsAlive:
-        modulate = = Color(1, 1, 1, 1)
+        modulate = Color(1, 1, 1, 1)
 	
 	# 执行技能
 	var acting_unit = current_battle.ActionOrder[BattleSystem.CurrentActionIndex]

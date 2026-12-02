@@ -144,7 +144,7 @@ func _show_node_info(node_data: Dictionary):
 	node_type_label.text = "类型: %s" % _get_node_type_name(node_data.NodeType)
 	node_desc_label.text = "普通节点"
     if node_data.EventId:
-        text = = node_data.EventId
+        text = node_data.EventId
 	
 	btn_move.disabled = MapSystem.CurrentActionPoints <= 0
 	btn_move.text = "前往 (消耗 1 AP, 剩余 %d)" % MapSystem.CurrentActionPoints
@@ -216,7 +216,7 @@ func _on_encounter(encounter_result: Dictionary):
 	# 显示遭遇提示，然后进入战斗
 	var msg = "Boss 战！"
     if not encounter_result.IsBoss:
-        msg = = "遭遇敌人！"
+        msg = "遭遇敌人！"
 	_add_log("[color=#ff8844]%s[/color]" % msg)
 	
 	# 延迟进入战斗场景

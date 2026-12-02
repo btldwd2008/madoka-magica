@@ -187,7 +187,7 @@ func save_settings():
     else:
         config.Language = "ja"
     if language_option.get_selected_id() == 0:
-        Language = = "zh_CN"
+        Language = "zh_CN"
     config.TextSpeed = text_speed_slider.value
     config.AutoPlayDelay = auto_play_slider.value
     config.SkipReadText = skip_read_check.button_pressed
