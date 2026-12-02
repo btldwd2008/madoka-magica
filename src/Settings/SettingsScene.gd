@@ -280,7 +280,7 @@ func _on_mute_bg_toggled(pressed):
 
 func _on_vsync_toggled(pressed):
     Config.Instance.VSyncEnabled = pressed
-    DisplayServer.window_set_vsync_enabled(pressed)
+    DisplayServer.set_vsync_mode(if pressed: DisplayServer.VSYNC_MODE_ENABLED else: DisplayServer.VSYNC_MODE_DISABLED)
     Config.Instance.Save()
 
 func _on_frame_rate_changed(idx):
@@ -294,17 +294,19 @@ func _on_frame_rate_changed(idx):
 func _on_render_scale_changed(idx):
     Config.Instance.RenderScale = idx
     match idx:
-        0: RenderingServer.set_target_size_multiplier(1.0)
-        1: RenderingServer.set_target_size_multiplier(0.75)
-        2: RenderingServer.set_target_size_multiplier(0.5)
+        0: RenderingServer.target_size_multiplier = 1.0
+        1: RenderingServer.target_size_multiplier = 0.75
+        2: RenderingServer.target_size_multiplier = 0.5
     Config.Instance.Save()
 
 func _on_bloom_toggled(pressed):
     Config.Instance.BloomEnabled = pressed
     # 应用到 WorldEnvironment
-    var env = RenderingServer.get_environment()
-    if env.is_valid():
-        RenderingServer.environment_set_bloom_enabled(env, pressed)
+    var world_env = get_tree().get_first_node_in_group("world_environment")
+    if world_env:
+        var env = world_env.environment
+        if env:
+            env.bloom_enabled = pressed
     Config.Instance.Save()
 
 func _on_llm_endpoint_changed(text):
