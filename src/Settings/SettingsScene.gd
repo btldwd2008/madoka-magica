@@ -345,8 +345,8 @@ func _on_llm_max_tokens_changed(value):
 
 func _on_test_llm_pressed():
     show_notification("正在测试连接...")
-    await LLMManager.Instance.ChatAsync("madoka", "测试连接，请回复'连接成功'")
-    show_notification("连接测试完成")
+    LLMManager.Instance.llm_response_received.connect(_on_llm_test_response, CONNECT_ONE_SHOT)
+    LLMManager.Instance.request_chat_async("madoka", "测试连接，请回复'连接成功'")
 
 func _on_encryption_toggled(pressed):
     Config.Instance.EnableEncryption = pressed
@@ -452,3 +452,6 @@ func show_notification(message: String):
     var tween = create_tween()
     tween.tween_property(panel, "modulate:a", 0, 2.0).set_delay(1.5)
     tween.finished.connect(Callable(panel, "queue_free"))
+
+func _on_llm_test_response(response: String):
+    show_notification("连接测试完成: " + response)
