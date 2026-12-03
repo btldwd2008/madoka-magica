@@ -70,6 +70,8 @@ jobs:
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: ${{ env.DOTNET_VERSION }}
+      - name: Set DOTNET_ROOT env
+        run: echo "DOTNET_ROOT=$(dirname $(which dotnet))" >> $GITHUB_ENV
 
       # ===== Setup Godot =====
       - name: Setup Godot
@@ -165,20 +167,19 @@ jobs:
       # ===== Export Android APK =====
       - name: Export Android APK
         env:
-          DOTNET_ROOT: /usr/share/dotnet
+          DOTNET_ROOT: ${{ env.DOTNET_ROOT }}
         run: |
           export PATH="/usr/share/dotnet:$PATH"
           mkdir -p build
           echo "=== .NET info for Godot ==="
           which dotnet
           dotnet --version
+          dotnet --info 2>&1 | head -20
           echo "DOTNET_ROOT=$DOTNET_ROOT"
-          echo "=== Godot C# build (bindings) ==="
-          godot --headless --path . --build || true
-          echo "=== Rebuild C# ==="
+          echo "=== Build C# ==="
           dotnet build -c Release
-          echo "=== Pre-export DLL check ==="
-          find .godot -name "MadokaMagica.dll" 2>/dev/null || echo "MadokaMagica.dll not found before export"
+          echo "=== DLL check ==="
+          find .godot -name "MadokaMagica.dll" 2>/dev/null || echo "MadokaMagica.dll not found"
           godot --headless --path . --export-release "Android" build/MadokaMagica-release.apk
 
       # ===== Verify APK =====
