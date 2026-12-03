@@ -173,7 +173,9 @@ jobs:
           which dotnet
           dotnet --version
           echo "DOTNET_ROOT=$DOTNET_ROOT"
-          echo "=== Rebuild C# before export ==="
+          echo "=== Init Godot Mono env ==="
+          godot --headless --path . --quit || true
+          echo "=== Rebuild C# after Godot init ==="
           dotnet build -c Release
           echo "=== Pre-export DLL check ==="
           find .godot -name "MadokaMagica.dll" 2>/dev/null || echo "MadokaMagica.dll not found before export"
