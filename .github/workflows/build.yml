@@ -166,8 +166,8 @@ jobs:
       - name: Export Android APK
         env:
           DOTNET_ROOT: /usr/share/dotnet
-          PATH: /usr/share/dotnet:${{ env.PATH }}
         run: |
+          export PATH="/usr/share/dotnet:$PATH"
           mkdir -p build
           echo "=== .NET info for Godot ==="
           which dotnet
