@@ -153,8 +153,7 @@ jobs:
       # ===== Build C# project =====
       - name: Build C# project
         run: |
-          COMPlus_GCHeapHardLimit=536870912 dotnet build -c Release --no-restore
-          COMPlus_GCHeapHardLimit=536870912 dotnet build -c Debug --no-restore
+          dotnet build -c Release
           echo "=== C# DLL locations ==="
           find .godot -name "MadokaMagica.dll" 2>/dev/null || echo "MadokaMagica.dll not found"
           find .godot -name "*.dll" 2>/dev/null | head -20 || echo "No DLLs found"
@@ -172,6 +171,8 @@ jobs:
           echo "=== .NET info for Godot ==="
           which dotnet
           echo "DOTNET_ROOT=$DOTNET_ROOT"
+          echo "=== Pre-export DLL check ==="
+          find .godot -name "MadokaMagica.dll" 2>/dev/null || echo "MadokaMagica.dll not found before export"
           godot --headless --export-release "Android" build/MadokaMagica-release.apk
 
       # ===== Verify APK =====
