@@ -173,13 +173,11 @@ jobs:
           which dotnet
           dotnet --version
           echo "DOTNET_ROOT=$DOTNET_ROOT"
-          echo "=== Build C# via Godot ==="
-          godot --headless --path . --build --quit || true
-          echo "=== Rebuild C# after Godot build ==="
+          echo "=== Build C# ==="
           dotnet build -c Release
-          echo "=== Pre-export DLL check ==="
-          find .godot -name "MadokaMagica.dll" 2>/dev/null || echo "MadokaMagica.dll not found before export"
-          godot --headless --path . --export-release "Android" build/MadokaMagica-release.apk
+          echo "=== DLL check ==="
+          find .godot -name "MadokaMagica.dll" 2>/dev/null || echo "MadokaMagica.dll not found"
+          godot --headless --export-release "Android" build/MadokaMagica-release.apk
 
       # ===== Verify APK =====
       - name: Verify APK
