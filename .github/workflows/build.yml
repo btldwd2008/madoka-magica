@@ -169,6 +169,8 @@ jobs:
           echo "=== .NET info for Godot ==="
           which dotnet
           dotnet --version
+          echo "=== Generate Godot C# bindings ==="
+          godot --headless --path . --build || true
           echo "=== Build C# ==="
           dotnet build -c Release
           echo "=== DLL check ==="
