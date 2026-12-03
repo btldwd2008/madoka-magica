@@ -71,7 +71,15 @@ jobs:
         with:
           dotnet-version: ${{ env.DOTNET_VERSION }}
       - name: Set DOTNET_ROOT env
-        run: echo "DOTNET_ROOT=$(dirname $(which dotnet))" >> $GITHUB_ENV
+        run: |
+          # Find dotnet SDK installed by setup-dotnet (prefer non-system path)
+          DOTNET_PATH=$(which -a dotnet 2>/dev/null | grep -v "/usr/share/dotnet" | head -1)
+          if [ -z "$DOTNET_PATH" ]; then
+            DOTNET_PATH=$(which dotnet)
+          fi
+          echo "DOTNET_ROOT=$(dirname $(dirname "$DOTNET_PATH"))" >> $GITHUB_ENV
+          echo "DOTNET_ROOT=$DOTNET_ROOT"
+          dotnet --version
 
       # ===== Setup Godot =====
       - name: Setup Godot
