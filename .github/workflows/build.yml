@@ -166,14 +166,18 @@ jobs:
       - name: Export Android APK
         env:
           DOTNET_ROOT: /usr/share/dotnet
+          GODOT_DOTNET_SDK: /usr/share/dotnet/sdk
         run: |
           mkdir -p build
           echo "=== .NET info for Godot ==="
           which dotnet
+          dotnet --version
           echo "DOTNET_ROOT=$DOTNET_ROOT"
+          echo "=== Rebuild C# before export ==="
+          dotnet build -c Release
           echo "=== Pre-export DLL check ==="
           find .godot -name "MadokaMagica.dll" 2>/dev/null || echo "MadokaMagica.dll not found before export"
-          godot --headless --export-release "Android" build/MadokaMagica-release.apk
+          godot --headless --path . --export-release "Android" build/MadokaMagica-release.apk
 
       # ===== Verify APK =====
       - name: Verify APK
